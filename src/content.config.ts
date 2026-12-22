@@ -13,6 +13,8 @@ const blog = defineCollection({
     z.object({
       title: z.string(),
       date: z.coerce.date(),
+      // For search results and shared links
+      description: z.string().optional(),
       featuredImage: image().optional(),
       tags: z.array(z.string()).default([])
     })
