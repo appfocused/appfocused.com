@@ -1,13 +1,4 @@
----
-import { site } from '../site';
----
-
-<form
-  class="box"
-  id="contact-form"
-  aria-label="Contact"
-  data-email={site.email}
->
+<form class="box" id="contact-form" aria-label="Contact">
   <div class="field">
     <label for="contact-name">Your name</label>
     <input id="contact-name" name="name" autocomplete="name" required />
@@ -72,7 +63,8 @@ import { site } from '../site';
     } catch (error) {
       console.error('Contact form:', error);
       status.dataset.failed = '';
-      status.textContent = `Sorry, your message did not send. Please try again, or email ${form.dataset.email}.`;
+      status.textContent =
+        'Sorry, your message did not send. Please try again, or email or call us.';
     } finally {
       button.disabled = false;
       button.textContent = 'Send';
