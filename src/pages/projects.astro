@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import portfolioInsights from '../assets/screens/portfolio-insights.png';
+import retrospawn from '../assets/screens/retrospawn.png';
+import Layout from '../layouts/Layout.astro';
+
+const image = {
+  widths: [480, 768, 1200, 1600, 2400],
+  sizes: '(min-width: 1240px) 1192px, 94vw'
+};
+---
+
+<Layout
+  title="Projects | Appfocused"
+  description="RetroSpawn, a team retrospective app, and a portfolio app that AI can read but not trade from. Both are our own projects."
+>
+  <div class="wrap page-intro">
+    <h1 class="heading-1">Two we built for ourselves</h1>
+    <p class="lead">
+      We try ideas on our own projects before we suggest them to anyone else.
+      These are not client work, and the screens show sample data.
+    </p>
+  </div>
+
+  <section class="section wrap project" id="retrospawn">
+    <Image
+      {...image}
+      class="box"
+      src={retrospawn}
+      loading="eager"
+      alt="RetroSpawn voting screen: three groups of coloured notes, pixel hearts for votes left, and a countdown"
+    />
+    <div class="columns">
+      <div>
+        <p class="small">RetroSpawn</p>
+        <h2 class="heading-2">
+          Team retrospectives, styled like an arcade game
+        </h2>
+      </div>
+      <div class="text">
+        <p>
+          A retrospective is a meeting where a team looks back at its work and
+          picks what to change. In RetroSpawn, people add notes, group them,
+          vote with a limited number of hearts, and leave with a list of
+          actions.
+        </p>
+        <p class="muted">
+          <strong>What it shows:</strong> software for a whole team at once,
+          with a look of its own.
+        </p>
+        <p>
+          <a href="https://retrospawn.app">Try it at retrospawn.app</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band" id="portfolio-insights">
+    <div class="wrap project">
+      <Image
+        {...image}
+        class="box"
+        src={portfolioInsights}
+        alt="Portfolio insights screen: a glowing chart of money put in against what it is worth, what moved it this month, and a chat answering questions about it"
+      />
+      <div class="columns">
+        <div>
+          <p class="small">Portfolio insights</p>
+          <h2 class="heading-2">Several investment accounts on one page</h2>
+        </div>
+        <div class="text">
+          <p>
+            Each account has its own website and its own way of showing results.
+            This brings them together and shows what went in, what it is worth
+            now, what moved it this month and what needs a look.
+          </p>
+          <p>
+            The AI can read the accounts but cannot trade. A chat is planned,
+            for questions such as “What drove my portfolio this month?”
+          </p>
+          <p class="muted">
+            <strong>What it shows:</strong> AI connected to several outside
+            services, with firm limits on what it can do.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .project {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .project :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+    align-items: start;
+    gap: var(--space-4) var(--space-7);
+  }
+  .text {
+    display: grid;
+    gap: var(--space-3);
+  }
+  strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+</style>

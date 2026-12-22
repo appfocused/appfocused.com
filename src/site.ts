@@ -8,10 +8,10 @@ export const site = {
   address: 'Unit C, Toronto House, Surrey Quays Road, London SE16 7AJ'
 };
 
-// Main menu. These are sections of the home page until the other pages exist.
+// Main menu. Contact goes to the band at the bottom of the current page.
 export const menu = [
-  { label: 'What we do', href: '/#services' },
-  { label: 'Approvals', href: '/#approvals' },
-  { label: 'Our projects', href: '/#projects' },
+  { label: 'Services', href: '/services' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '#contact' }
 ];

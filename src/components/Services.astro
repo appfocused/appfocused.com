@@ -1,50 +1,11 @@
 ---
-const groups = [
-  {
-    name: 'Keep up',
-    angle: '125deg',
-    washAt: '0% 0%',
-    services: [
-      {
-        name: 'AI strategy',
-        text: 'Find where AI is worth the money, what to do first and what to leave alone.'
-      },
-      {
-        name: 'Staying current',
-        text: 'We test new models and tools for you, and tell you when a change is worth making.'
-      }
-    ]
-  },
-  {
-    name: 'Spend less',
-    angle: '145deg',
-    washAt: '50% 0%',
-    services: [
-      {
-        name: 'Cost and software review',
-        text: 'Look at what you pay for and what is still done by hand, then cut what AI can replace.'
-      },
-      {
-        name: 'Operating model',
-        text: 'Decide what agents do, what people approve, and how roles change around them.'
-      }
-    ]
-  },
-  {
-    name: 'Get more done',
-    angle: '165deg',
-    washAt: '100% 0%',
-    services: [
-      {
-        name: 'AI factories',
-        text: 'Turn repeat work such as quotes, invoices or support into a workflow that agents run and your team checks.'
-      },
-      {
-        name: 'Agents and MCP apps',
-        text: 'Connect AI to the software you already use, so it can work from Claude, ChatGPT or your own tools.'
-      }
-    ]
-  }
+import { serviceGroups } from '../services';
+
+// The violet edge and corner wash shift a little from box to box
+const looks = [
+  '--angle: 125deg; --wash-at: 0% 0%',
+  '--angle: 145deg; --wash-at: 50% 0%',
+  '--angle: 165deg; --wash-at: 100% 0%'
 ];
 ---
 
@@ -58,16 +19,13 @@ const groups = [
       </p>
     </div>
     <div class="grid">
-      {groups.map(({ name, angle, washAt, services }) => (
-        <article
-          class="box box--pad"
-          style={`--angle: ${angle}; --wash-at: ${washAt}`}
-        >
+      {serviceGroups.map(({ name, services }, i) => (
+        <article class="box box--pad" style={looks[i]}>
           <h3 class="heading-2">{name}</h3>
           {services.map((service) => (
             <div>
               <h4 class="heading-3">{service.name}</h4>
-              <p class="muted">{service.text}</p>
+              <p class="muted">{service.summary}</p>
             </div>
           ))}
         </article>

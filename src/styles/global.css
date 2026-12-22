@@ -92,6 +92,24 @@ a:hover {
   background: var(--band);
 }
 
+/* Link that leads on from a section */
+.more {
+  margin-top: var(--space-5);
+  font-weight: 600;
+}
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+}
+
+/* First section of an inner page */
+.page-intro {
+  padding-top: var(--space-6);
+  display: grid;
+  gap: var(--space-4);
+}
+
 /* Box: a one-pixel edge that runs violet to mint, over a soft corner wash.
    Set --angle, --wash-at or --fill to vary it. */
 .box {
