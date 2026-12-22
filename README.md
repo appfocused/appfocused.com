@@ -26,8 +26,8 @@ npm run format   # format the source
 ## Deployment
 
 Every merge to `master` builds the site and puts it live. It is hosted on AWS: an
-S3 bucket behind CloudFront. `/api/*`, which the contact form uses, goes to a
-separate service and is not part of a deployment.
+S3 bucket behind CloudFront. `/api/*` goes to a separate service and is not part
+of a deployment.
 
 GitHub signs in to AWS for each deployment, so no AWS keys are stored anywhere.
 To set that up, run `infrastructure/setup-deploy-access.sh` once in AWS
