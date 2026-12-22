@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { serviceGroups } from '../services';
+import { services } from '../structured-data';
 
 const questions = [
   {
@@ -27,8 +28,9 @@ const questions = [
 ---
 
 <Layout
-  title="Services | Appfocused"
-  description="AI strategy, cost and software reviews, AI factories, agents and MCP apps for small and medium-sized businesses."
+  title="AI consulting services for small businesses | Appfocused"
+  description="AI strategy, software cost reviews, workflows run by agents, and MCP apps that connect AI to your software. For small and medium-sized businesses."
+  structuredData={services}
 >
   <div class="wrap page-intro">
     <h1 class="heading-1">Start with one job that eats your week</h1>
@@ -39,12 +41,12 @@ const questions = [
   </div>
 
   <div class="section wrap groups">
-    {serviceGroups.map(({ name, services }) => (
+    {serviceGroups.map((group) => (
       <section>
-        <h2 class="heading-2">{name}</h2>
+        <h2 class="heading-2">{group.name}</h2>
         <div class="services">
-          {services.map((service) => (
-            <div class="box box--pad">
+          {group.services.map((service) => (
+            <div class="box box--pad" id={service.id}>
               <h3 class="heading-3">{service.name}</h3>
               <p class="muted">{service.detail}</p>
             </div>
