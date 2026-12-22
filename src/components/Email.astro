@@ -1,0 +1,21 @@
+---
+import { site } from '../site';
+
+// The address is encoded in the page and only put together in the browser, so
+// simple address harvesters don't find it. Always show the address with this.
+const encoded = Buffer.from(site.email).toString('base64');
+---
+
+<a data-email={encoded}>
+  <noscript>(turn on JavaScript to see our email address)</noscript>
+</a>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    'a[data-email]'
+  )) {
+    const email = atob(link.dataset.email!);
+    link.href = `mailto:${email}`;
+    link.textContent = email;
+  }
+</script>
