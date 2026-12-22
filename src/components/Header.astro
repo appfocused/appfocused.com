@@ -1,7 +1,5 @@
 ---
 import { menu } from '../site';
-
-const path = Astro.url.pathname.replace(/\/$/, '');
 ---
 
 <header class="header wrap">
@@ -12,7 +10,10 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     <ul>
       {menu.map(({ label, href }) => (
         <li>
-          <a href={href} aria-current={href === path ? 'page' : undefined}>
+          <a
+            href={href}
+            aria-current={href === Astro.url.pathname ? 'page' : undefined}
+          >
             {label}
           </a>
         </li>

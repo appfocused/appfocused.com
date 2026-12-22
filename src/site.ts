@@ -10,8 +10,8 @@ export const site = {
 
 // Main menu. Contact goes to the band at the bottom of the current page.
 export const menu = [
-  { label: 'Services', href: '/services' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'About', href: '/about/' },
   { label: 'Contact', href: '#contact' }
 ];

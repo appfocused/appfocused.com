@@ -1,3 +1,4 @@
+import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
 // Font files live in the repository, so neither the build nor a visitor's
@@ -14,9 +15,12 @@ const localFont = (name, cssVariable, file, weight, fallbacks) => ({
 
 export default defineConfig({
   site: 'https://www.appfocused.com',
+  // Addresses end in a slash, as the hosting serves them
+  trailingSlash: 'always',
+  integrations: [sitemap()],
   redirects: {
     // Page on the previous site
-    '/front-end-development': '/services'
+    '/front-end-development': '/services/'
   },
   fonts: [
     localFont('Sora', '--font-display', 'sora-latin-400-normal.woff2', '400', [

@@ -20,6 +20,8 @@
     "format": "prettier --write \"src/**/*.{astro,css,ts}\" astro.config.mjs"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.3"
   },
   "devDependencies": {

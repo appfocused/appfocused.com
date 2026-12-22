@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
+---
+
+<Layout
+  title="Privacy | Appfocused"
+  description="What Appfocused does with the messages you send us, and what this site records."
+>
+  <div class="wrap page-intro">
+    <h1 class="heading-1">Privacy</h1>
+    <p class="lead">
+      What happens to your details when you use this site. {site.legalName} is
+      responsible for them.
+    </p>
+  </div>
+
+  <div class="section wrap text">
+    <section>
+      <h2 class="heading-3">When you send us a message</h2>
+      <p>
+        The contact form sends us your name, your email address and what you
+        write. We use them to reply and to discuss the work you ask about, and
+        for nothing else. We keep them for as long as we need to for that.
+      </p>
+      <p>
+        We rely on our legitimate interest in answering people who contact us.
+        The same applies if you email or call.
+      </p>
+    </section>
+    <section>
+      <h2 class="heading-3">When you visit</h2>
+      <p>
+        This site sets no cookies and keeps no visitor statistics. It is hosted
+        by Amazon Web Services, which handles technical details such as your IP
+        address in order to deliver the pages.
+      </p>
+    </section>
+    <section>
+      <h2 class="heading-3">Your rights</h2>
+      <p>
+        You can ask for a copy of what we hold about you, ask us to correct or
+        delete it, or object to how we use it. Email{' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a>. If you are unhappy
+        with our answer, you can complain to the{' '}
+        <a href="https://ico.org.uk/make-a-complaint/">
+          Information Commissioner’s Office
+        </a>
+        .
+      </p>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .text,
+  section {
+    display: grid;
+    gap: var(--space-5);
+  }
+  section {
+    gap: var(--space-3);
+    max-width: 36em;
+  }
+</style>
