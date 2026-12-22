@@ -12,13 +12,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: live-site
+  cancel-in-progress: false
+
 jobs:
   restore:
     uses: ./.github/workflows/publish.yml
     permissions:
-      actions: read
       contents: read
       id-token: write
     with:
-      artifact: previous-site
-      run-id: ${{ inputs.run-id }}
+      undo-run: ${{ inputs.run-id }}

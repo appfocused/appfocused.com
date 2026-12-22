@@ -31,15 +31,20 @@ separate service and is not part of a deployment.
 
 GitHub signs in to AWS for each deployment, so no AWS keys are stored anywhere.
 To set that up, run `infrastructure/setup-deploy-access.sh` once in AWS
-CloudShell and save the four values it prints as
+CloudShell and save the five values it prints as
 [repository variables](https://github.com/appfocused/appfocused.com/settings/variables/actions).
+
+Deployments only change or remove files that a deployment published. Anything
+else in the bucket stays, including files left from the old Gatsby site. The
+backup bucket lists those in `other-files.txt`.
 
 ### Going back
 
 - **Quickly:** open the deployment to undo under
   [Actions](https://github.com/appfocused/appfocused.com/actions), and copy the
   number at the end of its address. Then run "Restore an earlier site" with that
-  number. Each deployment saves the site it replaces, for 90 days.
+  number. Each deployment first saves the bucket in a private backup bucket in
+  the same AWS account, for 90 days.
 - **For good:** also revert the pull request on GitHub and merge the revert.
   Otherwise the next merge brings the change back.
 

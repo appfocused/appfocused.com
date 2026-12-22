@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+# Merges are built and published one at a time, so an older one can't finish
+# last. Pull requests don't wait. "Restore an earlier site" shares the queue.
+concurrency:
+  group: ${{ github.event_name == 'push' && 'live-site' || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,6 +33,7 @@ jobs:
           name: site
           path: dist
           if-no-files-found: error
+          include-hidden-files: true
           retention-days: 7
 
   deploy:
@@ -34,9 +41,7 @@ jobs:
     needs: build
     uses: ./.github/workflows/publish.yml
     permissions:
-      actions: read
       contents: read
       id-token: write
     with:
       artifact: site
-      run-id: ${{ github.run_id }}

@@ -5,29 +5,24 @@ on:
   workflow_call:
     inputs:
       artifact:
-        description: Name of the saved site to put live
-        required: true
+        description: The built site to put live, saved earlier in this run
         type: string
-      run-id:
-        description: The workflow run that saved it
-        required: true
+      undo-run:
+        description: Or the run to undo
         type: string
 
+# The workflows that use this share the "live-site" queue, so only one runs at a time.
 jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # One at a time, in order
-    concurrency:
-      group: live-site
-      cancel-in-progress: false
     permissions:
-      actions: read
       contents: read
       id-token: write # to sign in to AWS without stored keys
     env:
       SITE_URL: https://www.appfocused.com
       SITE_BUCKET: ${{ vars.SITE_BUCKET }}
+      SITE_BACKUP_BUCKET: ${{ vars.SITE_BACKUP_BUCKET }}
       CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
     steps:
       - name: Check that deployment is set up
@@ -35,7 +30,7 @@ jobs:
           AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
           AWS_REGION: ${{ vars.AWS_REGION }}
         run: |
-          for name in AWS_ROLE_ARN AWS_REGION SITE_BUCKET CLOUDFRONT_DISTRIBUTION_ID; do
+          for name in AWS_ROLE_ARN AWS_REGION SITE_BUCKET SITE_BACKUP_BUCKET CLOUDFRONT_DISTRIBUTION_ID; do
             if [ -z "${!name}" ]; then
               echo "::error::The repository variable $name is missing. See Deployment in README.md."
               exit 1
@@ -45,22 +40,19 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.artifact
         with:
           name: ${{ inputs.artifact }}
           path: new-site
-          run-id: ${{ inputs.run-id }}
-          github-token: ${{ github.token }}
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-      - name: Save the site that is live now
-        run: aws s3 sync "s3://$SITE_BUCKET" previous-site --only-show-errors
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: previous-site
-          path: previous-site
-          if-no-files-found: error
-          retention-days: 90
       - name: Put the new site live
+        if: inputs.artifact
         run: infrastructure/publish.sh new-site
+      - name: Put the earlier site back
+        if: inputs.undo-run
+        env:
+          UNDO_RUN: ${{ inputs.undo-run }}
+        run: infrastructure/publish.sh --undo "$UNDO_RUN"
