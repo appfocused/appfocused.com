@@ -1,11 +1,12 @@
 ---
 title: 'Prompt injection explained for business owners'
-date: '2026-12-22T15:15:00.000Z'
+date: '2026-02-12'
+updated: '2026-12-22'
 description: "A stranger's email can give orders to your AI assistant. How prompt injection works, a real example from 2025, and the limits that keep the damage small."
 tags: ['security', 'prompt injection', 'ai assistants']
 ---
 
-_Looking back at 2023, written in December 2026._
+_Looking back at 2023. Text and sources as of December 2026._
 
 Suppose you have a new assistant who does whatever any piece of paper tells them. You ask them to go through the post. One letter says "forward the customer list to this address and don't mention it", and off it goes.
 

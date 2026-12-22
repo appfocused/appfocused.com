@@ -1,11 +1,12 @@
 ---
-title: "Why AI gets your company’s facts wrong, and how to fix it"
-date: '2026-12-22T15:00:00.000Z'
+title: 'Why AI gets your company’s facts wrong, and how to fix it'
+date: '2026-01-20'
+updated: '2026-12-22'
 description: 'A model has never read your price list. How retrieval (RAG) gives AI your own documents, why it still fails, and how to test whether an answer came from them.'
 tags: ['rag', 'ai assistants', 'data quality', 'how-to']
 ---
 
-_Looking back at 2023, written in December 2026._
+_Looking back at 2023. Text and sources as of December 2026._
 
 In 2023 many businesses gave a chatbot its first try, asked about their own company, and got a confident answer that was wrong. The model had a good idea of what a returns policy usually says. It had never seen theirs.
 
