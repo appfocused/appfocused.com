@@ -1,4 +1,5 @@
 ---
+import Email from '../components/Email.astro';
 import Layout from '../layouts/Layout.astro';
 import { site } from '../site';
 ---
@@ -40,9 +41,8 @@ import { site } from '../site';
       <h2 class="heading-3">Your rights</h2>
       <p>
         You can ask for a copy of what we hold about you, ask us to correct or
-        delete it, or object to how we use it. Email{' '}
-        <a href={`mailto:${site.email}`}>{site.email}</a>. If you are unhappy
-        with our answer, you can complain to the{' '}
+        delete it, or object to how we use it. Email <Email />. If you are
+        unhappy with our answer, you can complain to the{' '}
         <a href="https://ico.org.uk/make-a-complaint/">
           Information Commissioner’s Office
         </a>

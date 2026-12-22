@@ -5,20 +5,20 @@ import Projects from '../components/Projects.astro';
 import Services from '../components/Services.astro';
 import Stages from '../components/Stages.astro';
 import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
+import { website } from '../structured-data';
 ---
 
 <Layout
-  title="Appfocused: work out where AI fits, then put it to work"
-  description="We help small and medium-sized businesses choose where AI is worth using, redesign how the work gets done, and build the systems that run it."
+  title="Appfocused: AI consultancy for small and medium-sized businesses"
+  description={site.description}
+  structuredData={[website]}
 >
   <section class="hero wrap">
     <h1 class="display">
       <span>Work out where AI fits.</span> <span>Then put it to work.</span>
     </h1>
-    <p class="lead">
-      We help small and medium-sized businesses choose where AI is worth using,
-      redesign how the work gets done, and build the systems that run it.
-    </p>
+    <p class="lead">{site.description}</p>
     <a class="button" href="#contact">
       Talk through your business
     </a>

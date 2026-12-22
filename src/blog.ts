@@ -12,3 +12,5 @@ export const formatDate = (date: Date) =>
     year: 'numeric',
     timeZone: 'UTC'
   });
+
+export const blogIntro = 'Notes and how-tos from building software.';

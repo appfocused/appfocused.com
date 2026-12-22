@@ -1,17 +1,44 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
+import AgentActivity from '../components/AgentActivity.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Header from '../components/Header.astro';
 import ThemeScript from '../components/ThemeScript.astro';
-import { site } from '../site';
+import pageMorph from '../scripts/page-morph.js?raw';
+import { site, webMcpToken } from '../site';
+import { organization } from '../structured-data';
 
 interface Props {
   title: string;
   description: string;
+  type?: 'website' | 'article';
+  /** Picture for shared links: a full address, or a path on this site */
+  image?: string;
+  imageAlt?: string;
+  /** schema.org items about this page, added to the ones about the business */
+  structuredData?: object[];
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  type = 'website',
+  image,
+  imageAlt,
+  structuredData = []
+} = Astro.props;
+const picture = image
+  ? { url: image, alt: imageAlt }
+  : {
+      url: '/og.jpg',
+      alt: 'The Appfocused AI factory: loose paperwork is sorted by a machine, then approved'
+    };
+// "<" is escaped so that no text can end the script element early
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [organization, ...structuredData]
+}).replaceAll('<', '\\u003c');
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -24,17 +51,16 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0c0519" />
     <ThemeScript />
+    <meta http-equiv="origin-trial" content={webMcpToken} />
     <link rel="canonical" href={url} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
-    <meta
-      property="og:image:alt"
-      content="The Appfocused AI factory: loose paperwork is sorted by a machine, then approved"
-    />
+    <meta property="og:image" content={new URL(picture.url, Astro.site)} />
+    {picture.alt && <meta property="og:image:alt" content={picture.alt} />}
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
     <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="alternate"
@@ -48,6 +74,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-body" preload />
     <Font cssVariable="--font-mono" />
+    <script is:inline set:html={pageMorph} />
   </head>
   <body>
     <a class="skip-link button" href="#main">
@@ -58,5 +85,9 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <ContactBand />
+    <AgentActivity />
+    <script>
+      import '../scripts/edge-light';
+    </script>
   </body>
 </html>

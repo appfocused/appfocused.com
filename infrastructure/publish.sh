@@ -99,8 +99,12 @@ comm -12 "$work/live" "$work/published" | comm -23 - "$work/new" | sed '/^_astro
 invalidation=$(aws cloudfront create-invalidation \
   --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*" \
   --query Invalidation.Id --output text)
-aws cloudfront wait invalidation-completed \
-  --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --id "$invalidation"
+cache_cleared() {
+  aws cloudfront wait invalidation-completed \
+    --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --id "$invalidation"
+}
+# Each wait gives up after 10 minutes, and clearing the cache has taken 8.
+cache_cleared || cache_cleared
 
 failed=0
 while IFS= read -r page; do

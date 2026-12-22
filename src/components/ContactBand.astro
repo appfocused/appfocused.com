@@ -1,6 +1,7 @@
 ---
-import { site } from '../site';
+import { addressLines, site } from '../site';
 import ContactForm from './ContactForm.astro';
+import Email from './Email.astro';
 ---
 
 <footer class="contact" id="contact">
@@ -9,8 +10,7 @@ import ContactForm from './ContactForm.astro';
       <div class="ways">
         <h2 class="heading-contact">Which job would you hand over first?</h2>
         <p>
-          Tell us about it, email{' '}
-          <a href={`mailto:${site.email}`}>{site.email}</a> or call{' '}
+          Tell us about it, email <Email /> or call{' '}
           <a class="phone" href={site.phone.href}>
             {site.phone.label}
           </a>
@@ -20,24 +20,30 @@ import ContactForm from './ContactForm.astro';
       <ContactForm />
     </div>
     <div class="legal">
-      <address>
-        {site.legalName}, {site.address}
-        <br />
+      <div>
+        <strong>{site.legalName}</strong>
+        <address>
+          {/* The space keeps the lines apart for software that reads the text */}
+          {addressLines.map((line) => (
+            <span>{`${line} `}</span>
+          ))}
+        </address>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <Email />
         <a href={site.phone.href}>{site.phone.label}</a>
-      </address>
-      <p>
-        Company No. {site.companyNumber}
-        <br />
-        VAT No. {site.vatNumber}
-      </p>
-      <ul>
-        <li>
-          <a href="/blog/">Blog</a>
-        </li>
-        <li>
-          <a href="/privacy/">Privacy</a>
-        </li>
-      </ul>
+      </div>
+      <div>
+        <strong>Company details</strong>
+        <span>Company No. {site.companyNumber}</span>
+        <span>VAT No. {site.vatNumber}</span>
+      </div>
+      <div>
+        <strong>More</strong>
+        <a href="/blog/">Blog</a>
+        <a href="/privacy/">Privacy</a>
+      </div>
     </div>
   </div>
 </footer>
@@ -73,26 +79,33 @@ import ContactForm from './ContactForm.astro';
     font-size: 20px;
     text-wrap: pretty;
   }
-  a {
+  .contact :global(a) {
     color: inherit;
   }
-  a:hover {
+  .contact :global(a:hover) {
     text-decoration-thickness: 2px;
   }
   .phone {
     white-space: nowrap;
   }
-  address {
-    font-style: normal;
-  }
   .legal {
     margin-top: 78px;
-    padding-top: var(--space-4);
+    padding-top: var(--space-5);
     border-top: 1px solid currentColor;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 32px 20px;
     font-size: 15px;
+  }
+  .legal div,
+  address {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    justify-items: start;
+    font-style: normal;
+  }
+  .legal strong {
+    font-weight: 600;
   }
 </style>

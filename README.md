@@ -20,6 +20,8 @@ npm run format   # format the source
 - `src/styles/tokens.css`: colours, spacing and corners from the design system
 - `src/styles/global.css`: type, layout, box and button styles
 - `src/layouts/Layout.astro`: the frame around every page
+- `src/scripts/factory-scene.ts`: the AI factory picture on the home page
+- `src/scripts/agent-tools.ts`: what a visitor's AI agent can do on the site (WebMCP)
 - `infrastructure`: scripts that set up and run deployment
 - `src/data/blog`: blog articles, one folder each. The folder name is the address
 
@@ -47,9 +49,3 @@ backup bucket lists those in `other-files.txt`.
   the same AWS account, for 90 days.
 - **For good:** also revert the pull request on GitHub and merge the revert.
   Otherwise the next merge brings the change back.
-
-### The old setup
-
-The old `develop` branch still has a Travis configuration that empties the live
-bucket before uploading. Do not push to `develop` until Travis is confirmed to
-have no access to this repository or the bucket.
