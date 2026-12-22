@@ -109,7 +109,7 @@ Now our website is served only via `https` protocol: `http` traffic as well as `
 
 The website code is hosted on github as open source, [we've got nothing to hide](https://github.com/appfocused/appfocused.com).
 
-Every commit to `master` branch triggers a build and deployment to AWS S3. The honours are done by [Travis CI](travis-ci.com). In order for it to work, I had to authorise it to access appfocused repository.
+Every commit to `master` branch triggers a build and deployment to AWS S3. The honours are done by [Travis CI](https://travis-ci.com). In order for it to work, I had to authorise it to access appfocused repository.
 
 Then I added environment variables to Travis CI:
 

@@ -18,6 +18,8 @@ export default defineConfig({
   // Addresses end in a slash, as the hosting serves them
   trailingSlash: 'always',
   integrations: [sitemap()],
+  // The default theme's comments are too faint on our code boxes
+  markdown: { shikiConfig: { theme: 'github-dark-high-contrast' } },
   redirects: {
     // Page on the previous site
     '/front-end-development': '/services/'
