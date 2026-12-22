@@ -1,18 +1,23 @@
 ---
 import { site } from '../site';
+import ContactForm from './ContactForm.astro';
 ---
 
 <footer class="contact" id="contact">
   <div class="wrap">
-    <div class="ways">
-      <h2 class="heading-contact">Which job would you hand over first?</h2>
-      <p>
-        Email <a href={`mailto:${site.email}`}>{site.email}</a> or call{' '}
-        <a class="phone" href={site.phone.href}>
-          {site.phone.label}
-        </a>{' '}
-        and tell us about it.
-      </p>
+    <div class="columns">
+      <div class="ways">
+        <h2 class="heading-contact">Which job would you hand over first?</h2>
+        <p>
+          Tell us about it, email{' '}
+          <a href={`mailto:${site.email}`}>{site.email}</a> or call{' '}
+          <a class="phone" href={site.phone.href}>
+            {site.phone.label}
+          </a>
+          .
+        </p>
+      </div>
+      <ContactForm />
     </div>
     <div class="legal">
       <address>
@@ -49,9 +54,19 @@ import { site } from '../site';
     padding-top: 88px;
     padding-bottom: 40px;
   }
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+    align-items: start;
+    gap: 48px var(--space-7);
+  }
   .ways {
     display: grid;
     gap: 30px;
+  }
+  /* Two columns leave less room than the full-width heading size needs */
+  h2 {
+    font-size: clamp(40px, 4.8vw, 68px);
   }
   .ways p {
     max-width: 26em;
