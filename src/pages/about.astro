@@ -1,4 +1,5 @@
 ---
+import Email from '../components/Email.astro';
 import Layout from '../layouts/Layout.astro';
 import { site } from '../site';
 
@@ -68,7 +69,7 @@ const beliefs = [
           <a href={site.phone.href}>{site.phone.label}</a>
         </p>
         <p>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <Email />
         </p>
       </div>
     </div>
