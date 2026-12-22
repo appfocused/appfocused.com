@@ -1,17 +1,14 @@
 ---
-import { formatDate, getArticles } from '../../blog';
+import { blogIntro, formatDate, getArticles } from '../../blog';
 import Layout from '../../layouts/Layout.astro';
 
 const articles = await getArticles();
 ---
 
-<Layout
-  title="Blog | Appfocused"
-  description="Articles on front-end development from 2018 and 2019."
->
+<Layout title="Blog | Appfocused" description={blogIntro}>
   <div class="wrap page-intro">
     <h1 class="heading-1">Blog</h1>
-    <p class="lead">Articles on front-end development from 2018 and 2019.</p>
+    <p class="lead">{blogIntro}</p>
   </div>
   <ul class="section wrap">
     {articles.map(({ id, data }) => (

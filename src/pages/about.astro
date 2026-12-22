@@ -63,7 +63,7 @@ const beliefs = [
           {site.legalName} is registered in England and Wales. Company No.{' '}
           {site.companyNumber}. VAT No. {site.vatNumber}.
         </p>
-        <address>{site.address}</address>
+        <address>{site.address.join(', ')}</address>
         <p>
           <a href={site.phone.href}>{site.phone.label}</a>
         </p>
