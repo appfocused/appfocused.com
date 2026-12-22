@@ -21,8 +21,9 @@ export default defineConfig({
   // The default theme's comments are too faint on our code boxes
   markdown: { shikiConfig: { theme: 'github-dark-high-contrast' } },
   redirects: {
-    // Page on the previous site
-    '/front-end-development': '/services/'
+    // Pages on the previous site
+    '/front-end-development': '/services/',
+    '/home': '/'
   },
   fonts: [
     localFont('Sora', '--font-display', 'sora-latin-400-normal.woff2', '400', [
