@@ -34,6 +34,10 @@ a:hover {
   outline: 3px solid var(--text);
   outline-offset: 3px;
 }
+/* The skip link moves focus here. A ring around the whole page says nothing. */
+main:focus-visible {
+  outline: none;
+}
 
 /* Type */
 .display,
