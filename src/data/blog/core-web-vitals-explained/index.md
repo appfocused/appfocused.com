@@ -1,6 +1,7 @@
 ---
 title: 'What makes a web page feel slow: Core Web Vitals in plain English'
-date: '2026-12-22T07:00:00.000Z'
+date: '2025-03-04'
+updated: '2026-12-22'
 description: 'What LCP, INP and CLS measure, the thresholds Google uses, and which fixes to try first when your website feels slow. A guide for owners and their developers.'
 tags: ['performance', 'core web vitals', 'seo']
 ---
@@ -9,7 +10,7 @@ _Looking back at 2021._
 
 In 2021 Google began using a set of page experience measurements, the Core Web Vitals, in its search results. For the first time, many business owners had a score for something they'd only been able to describe as "the site feels slow".
 
-The measurements have changed since, and one has been replaced. Here is what they mean as of December 2026, and what we'd fix first.
+The measurements have changed since, and one has been replaced. Here is what each one asks, and what we'd fix first.
 
 ## The three measurements
 
@@ -19,7 +20,7 @@ The measurements have changed since, and one has been replaced. Here is what the
 | INP, Interaction to Next Paint | When I tap something, how soon does the screen react? | 200 milliseconds or less |
 | CLS, Cumulative Layout Shift   | Does the page jump around while I'm reading?          | 0.1 or less              |
 
-These come from [Google's own guide](https://web.dev/articles/vitals). A page passes when at least 75% of visits meet the target, counted separately for phones and computers. So your own fast laptop on office broadband tells you little. The slowest quarter of your visitors decide the result.
+These come from [Google's own guide](https://web.dev/articles/vitals), which is the place to check for changes. A page passes when at least 75% of visits meet the target, counted separately for phones and computers. So your own fast laptop on office broadband tells you little. The slowest quarter of your visitors decide the result.
 
 INP is the newer one. It [replaced an earlier measurement](https://web.dev/blog/inp-cwv-launch), First Input Delay, in March 2024. The old one looked only at the first tap and only at the wait before the page began to respond. INP looks at taps throughout the visit and includes the time until something changes on screen. Sites that passed before can fail now without having changed.
 
@@ -52,6 +53,6 @@ Give every image, advert and embedded video a width and height, so that the brow
 
 Less than useful content does. [Google says](https://developers.google.com/search/docs/appearance/page-experience) its ranking systems use these scores, and also that it shows the most relevant page even when the experience is poor. The better reason is the visitor who taps "Book", sees nothing happen and leaves.
 
-For pages with thousands of live values, the usual advice isn't enough. Related: [benchmarks of React, Canvas and Rust for live screens](/blog/rust-webassembly-egui-benchmarks/).
+For pages with thousands of live values, the usual advice isn't enough. Related: [Rust, WebAssembly and egui for real-time UIs](/blog/rust-webassembly-egui-benchmarks/).
 
 If your site is slow and you can't tell which supplier is responsible, that's a good question for a [cost and software review](/services/#cost-and-software-review). [Send us the address](/#contact).
