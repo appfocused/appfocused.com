@@ -26,3 +26,9 @@ export const menu = [
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '#contact' }
 ];
+
+// Switches WebMCP on in Chrome for this site (see scripts/agent-tools.ts).
+// Not a secret: Chrome only accepts it on www.appfocused.com. Expires 25 May 2027;
+// renew it at https://developer.chrome.com/origintrials/
+export const webMcpToken =
+  'AoNzVLUdECHegjG2pdGJHHv4amAXhuPG+N9YDFXbhHgkAK/hvqd5LxXrzkcDH641f/70SQfSlny+9xRW2S5PJA4AAABSeyJvcmlnaW4iOiJodHRwczovL3d3dy5hcHBmb2N1c2VkLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODExMjAzMjAwfQ==';
