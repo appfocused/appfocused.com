@@ -24,5 +24,8 @@ npm run format   # format the source
 
 ## Deployment
 
-Nothing deploys automatically. The previous Travis setup, which emptied the live
-bucket before each upload, has been removed.
+Nothing on `master` deploys automatically. The previous Travis setup, which
+emptied the live bucket before each upload, has been removed from it.
+
+The old `develop` branch still has that setup. Do not push to `develop` until
+Travis is confirmed to have no access to this repository or the bucket.
