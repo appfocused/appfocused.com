@@ -47,9 +47,3 @@ backup bucket lists those in `other-files.txt`.
   the same AWS account, for 90 days.
 - **For good:** also revert the pull request on GitHub and merge the revert.
   Otherwise the next merge brings the change back.
-
-### The old setup
-
-The old `develop` branch still has a Travis configuration that empties the live
-bucket before uploading. Do not push to `develop` until Travis is confirmed to
-have no access to this repository or the bucket.
