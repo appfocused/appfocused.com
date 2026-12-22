@@ -1,0 +1,40 @@
+{/* Shown when a visitor's AI agent uses the page. See scripts/agent-tools.ts. */}
+<aside class="box" id="agent-activity" aria-label="AI agent activity" hidden>
+  <div role="status">
+    <strong>Your AI agent is using this page</strong>
+    <ul class="small"></ul>
+  </div>
+  <button class="button button--second" type="button">
+    Close
+  </button>
+</aside>
+
+<script>
+  import '../scripts/agent-tools';
+</script>
+
+<style>
+  aside {
+    --fill: var(--ground);
+    position: fixed;
+    z-index: 1;
+    left: var(--space-3);
+    bottom: var(--space-3);
+    width: min(360px, 100% - 2 * var(--space-3));
+    padding: 18px 20px;
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+  aside[hidden] {
+    display: none;
+  }
+  ul {
+    margin-top: 6px;
+  }
+  .button {
+    min-height: var(--tap-min);
+    padding: 0 16px;
+    font-size: 16px;
+  }
+</style>

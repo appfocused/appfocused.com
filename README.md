@@ -20,6 +20,8 @@ npm run format   # format the source
 - `src/styles/tokens.css`: colours, spacing and corners from the design system
 - `src/styles/global.css`: type, layout, box and button styles
 - `src/layouts/Layout.astro`: the frame around every page
+- `src/scripts/factory-scene.ts`: the AI factory picture on the home page
+- `src/scripts/agent-tools.ts`: what a visitor's AI agent can do on the site (WebMCP)
 - `infrastructure`: scripts that set up and run deployment
 - `src/data/blog`: blog articles, one folder each. The folder name is the address
 

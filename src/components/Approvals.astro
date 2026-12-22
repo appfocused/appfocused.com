@@ -5,6 +5,32 @@ const invoices = [
   { name: 'Northfield Print', days: 52, amount: 3860, ticked: true },
   { name: 'Oakley Dental', days: 36, amount: 920, ticked: false }
 ];
+
+// What sits behind the screen, front to back
+const layers = [
+  {
+    name: 'The agent’s plan',
+    items: [
+      'Find invoices over 30 days late',
+      'Check for new payments',
+      'Write the reminders',
+      'Ask a person'
+    ]
+  },
+  {
+    name: 'The tools it calls',
+    code: true,
+    items: ['list_invoices', 'check_payments', 'draft_email', 'send_email']
+  },
+  {
+    name: 'The limits it works within',
+    items: [
+      'Reads invoices and payments',
+      'Sends only what you approve',
+      'Never moves money'
+    ]
+  }
+];
 const pounds = (amount: number) => `£${amount.toLocaleString('en-GB')}`;
 const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
 ---
@@ -22,32 +48,86 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
         use. That is what gets a new way of working adopted.
       </p>
     </div>
-    <form class="box" id="approval-example" autocomplete="off">
-      <div class="row">
-        <h3>{invoices.length} invoices are overdue</h3>
-        <span class="small">Sample data</span>
-      </div>
-      <div>
-        {invoices.map(({ name, days, amount, ticked }, i) => (
-          <label style={{ '--row': i }}>
-            <input type="checkbox" value={amount} checked={ticked} />
-            <span class="name">{name}</span>
-            <span class="days">{days} days</span>
-            <span class="amount">{pounds(amount)}</span>
-          </label>
+    <div class="example">
+      <label class="inside" for="look-inside">
+        <span>Look inside this screen</span>
+        <input
+          id="look-inside"
+          type="range"
+          min="0"
+          max={layers.length}
+          step="0.02"
+          value="0"
+          autocomplete="off"
+        />
+      </label>
+      <div class="stack">
+        <form class="box" id="approval-example" autocomplete="off">
+          <div class="row">
+            <h3>{invoices.length} invoices are overdue</h3>
+            <span class="small">Sample data</span>
+          </div>
+          <div>
+            {invoices.map(({ name, days, amount, ticked }, i) => (
+              <label style={{ '--row': i }}>
+                <input type="checkbox" value={amount} checked={ticked} />
+                <span class="name">{name}</span>
+                <span class="days">{days} days</span>
+                <span class="amount">{pounds(amount)}</span>
+              </label>
+            ))}
+          </div>
+          <div class="row">
+            <output>{pounds(total)} to chase</output>
+            <button class="button" type="submit">
+              Approve reminders
+            </button>
+          </div>
+        </form>
+        {layers.map(({ name, items, code }, i) => (
+          <div class="box layer" style={{ '--layer': i + 1 }}>
+            <h3>{name}</h3>
+            <ul class:list={{ code }}>
+              {items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
-      <div class="row">
-        <output>{pounds(total)} to chase</output>
-        <button class="button" type="submit">
-          Approve reminders
-        </button>
-      </div>
-    </form>
+    </div>
   </div>
 </section>
 
 <script>
+  const slider = document.querySelector<HTMLInputElement>('#look-inside')!;
+  const stack = document.querySelector<HTMLElement>('.stack')!;
+  const names = [...stack.querySelectorAll('.layer h3')].map(
+    (heading) => heading.textContent
+  );
+
+  const separate = () => {
+    const open = Number(slider.value);
+    const shown = Math.round(open);
+    stack.style.setProperty('--open', String(open));
+    slider.setAttribute(
+      'aria-valuetext',
+      shown ? `Showing ${names.slice(0, shown).join(', ')}` : 'Screen only'
+    );
+  };
+  slider.addEventListener('input', separate);
+  // The arrow keys go one whole layer at a time
+  slider.addEventListener('keydown', (event) => {
+    const up = ['ArrowUp', 'ArrowRight'].includes(event.key);
+    const down = ['ArrowDown', 'ArrowLeft'].includes(event.key);
+    if (!up && !down) return;
+    event.preventDefault();
+    const open = Number(slider.value);
+    slider.value = String(up ? Math.floor(open + 1) : Math.ceil(open - 1));
+    separate();
+  });
+  separate();
+
   // Nothing is sent anywhere. Approving only changes what the example shows.
   const form = document.querySelector<HTMLFormElement>('#approval-example')!;
   const boxes = [
@@ -88,7 +168,7 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
   .wrap {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     gap: 48px var(--space-7);
   }
   .copy {
@@ -97,10 +177,92 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     display: grid;
     gap: 22px;
   }
-  form {
-    --fill: var(--ground);
+  .example {
     flex: 1 1 480px;
     min-width: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  .inside {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px var(--space-3);
+    font-weight: 600;
+  }
+  .inside input {
+    flex: 1 1 200px;
+    height: var(--tap-min);
+    margin: 0;
+    accent-color: var(--lilac);
+    cursor: ew-resize;
+  }
+
+  /* The slider only works with scripts */
+  @media (scripting: none) {
+    .inside {
+      display: none;
+    }
+  }
+
+  /* The screen with three layers behind it. --open runs from 0 to 3, and each
+     layer slides out from under the one in front during its own third. */
+  .stack {
+    --height: 128px;
+    --tilt: calc(min(var(--open), 1) * 1deg);
+    transform: perspective(1500px) rotateX(calc(var(--tilt) * 9))
+      rotateY(calc(var(--tilt) * -9));
+    transform-origin: 50% 0;
+    transform-style: preserve-3d;
+    transition: --open 0.25s ease-out;
+  }
+  /* While dragged, the layers move with the slider itself */
+  .inside:has(:active) + .stack {
+    transition: none;
+  }
+  .layer {
+    --out: clamp(0, var(--open) - var(--layer) + 1, 1);
+    --fill: var(--panel);
+    --wash-at: 100% 100%;
+    height: var(--height);
+    margin-top: calc((var(--out) - 1) * var(--height));
+    padding: 0 clamp(18px, 2.4vw, 32px) 16px;
+    display: grid;
+    align-content: end;
+    gap: 8px;
+    transform: translateZ(calc(var(--layer) * (-1px - var(--open) * 12px)));
+    opacity: min(1, var(--out) * 4);
+  }
+  .layer h3 {
+    font: 600 18px/1.25 var(--font-body);
+    letter-spacing: 0;
+  }
+  .layer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .layer .code {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--mint);
+  }
+  @media (max-width: 560px) {
+    .stack {
+      --height: 168px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stack {
+      transform: none;
+      transition: none;
+    }
+  }
+  form {
+    --fill: var(--ground);
     padding: clamp(18px, 2.4vw, 32px);
     display: grid;
     gap: 20px;
@@ -116,7 +278,7 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     font: 400 26px/1.15 var(--font-display);
     letter-spacing: -0.04em;
   }
-  label {
+  form label {
     position: relative;
     display: grid;
     grid-template-columns: 22px 1fr auto auto;
@@ -127,7 +289,7 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     cursor: pointer;
   }
   /* Approving runs a mint line along each ticked row, one after the other */
-  label::before {
+  form label::before {
     content: '';
     position: absolute;
     inset: -1px 0 auto;
@@ -151,7 +313,7 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
       transition: color 0.3s calc(var(--row) * 0.12s + 0.4s);
     }
   }
-  input {
+  form input {
     width: 22px;
     height: 22px;
     margin: 0;
@@ -179,11 +341,11 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
   }
   /* On phones the days sit under the name */
   @media (max-width: 480px) {
-    label {
+    form label {
       grid-template-columns: 22px 1fr auto;
       padding-block: 12px;
     }
-    input,
+    form input,
     .amount {
       grid-row: 1 / 3;
     }

@@ -47,7 +47,9 @@ const structuredData = JSON.stringify({
       <a class="back" href="/blog/">
         All articles
       </a>
-      <h1 class="heading-1">{title}</h1>
+      <h1 class="heading-1" data-morph={`title-${article.id}`}>
+        {title}
+      </h1>
       <time class="small" datetime={date.toISOString()}>
         {formatDate(date)}
       </time>

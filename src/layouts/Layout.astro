@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
+import AgentActivity from '../components/AgentActivity.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Header from '../components/Header.astro';
 import pageMorph from '../scripts/page-morph.js?raw';
@@ -81,6 +82,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <ContactBand />
+    <AgentActivity />
     <script>
       import '../scripts/edge-light';
     </script>

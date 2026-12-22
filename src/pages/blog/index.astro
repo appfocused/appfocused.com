@@ -20,7 +20,9 @@ const articles = await getArticles();
           {formatDate(data.date)}
         </time>
         <h2 class="heading-3">
-          <a href={`/blog/${id}/`}>{data.title}</a>
+          <a href={`/blog/${id}/`} data-morph={`title-${id}`}>
+            {data.title}
+          </a>
         </h2>
       </li>
     ))}
@@ -28,6 +30,10 @@ const articles = await getArticles();
 </Layout>
 
 <style>
+  /* A block, so the whole title travels to the article as one piece */
+  a {
+    display: inline-block;
+  }
   li {
     border-top: 1px solid var(--line);
     padding-block: 20px;
