@@ -1,0 +1,24 @@
+# Puts back the site that was live before a chosen deployment.
+name: Restore an earlier site
+
+on:
+  workflow_dispatch:
+    inputs:
+      run-id:
+        description: The number at the end of the web address of the deployment to undo
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  restore:
+    uses: ./.github/workflows/publish.yml
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    with:
+      artifact: previous-site
+      run-id: ${{ inputs.run-id }}
