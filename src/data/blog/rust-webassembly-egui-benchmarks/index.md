@@ -1,6 +1,7 @@
 ---
 title: 'Rust, WebAssembly and egui for real-time UIs: benchmarks against React and Canvas'
-date: '2026-12-22T13:00:00.000Z'
+date: '2025-11-18'
+updated: '2026-12-22'
 description: 'We drew the same live table and chart in React, plain DOM, Canvas and egui, and timed every frame. What Rust and WebAssembly sped up, and what they did not.'
 tags: ['rust', 'webassembly', 'egui', 'performance', 'ui']
 ---
@@ -22,7 +23,7 @@ The two screens were:
 
 Every version gets the same made-up data. We measured the time from the start of a frame until the browser had finished its rendering work, took the median of 60 frames after a warm-up, and ran the whole set twice in opposite orders. Where the runs differed you'll see both figures.
 
-One warning before the tables. The test machine was a cloud server with a 2.1 GHz Intel Xeon and no graphics card, so Chrome 159 did all the drawing in software. That's hard on egui, which is designed for a graphics card. Expect it to do better on a normal laptop. Compare the methods with each other here, and don't treat the milliseconds as what your users will see.
+One warning before the tables. We took these measurements in December 2026, on egui 0.38, React 19 and Chrome 159. The test machine was a cloud server with a 2.1 GHz Intel Xeon and no graphics card, so Chrome did all the drawing in software. That's hard on egui, which is designed for a graphics card. Expect it to do better on a normal laptop. Compare the methods with each other here, and don't treat the milliseconds as what your users will see.
 
 ## The live table
 

@@ -13,6 +13,8 @@ const blog = defineCollection({
     z.object({
       title: z.string(),
       date: z.coerce.date(),
+      // Shown next to the date when the text has changed since
+      updated: z.coerce.date().optional(),
       // For search results and shared links
       description: z.string().optional(),
       featuredImage: image().optional(),

@@ -1,13 +1,14 @@
 ---
 title: 'WebMCP explained: how to let AI agents use your website'
-date: '2026-12-22T12:00:00.000Z'
+date: '2026-06-09'
+updated: '2026-12-22'
 description: 'AI agents already click through websites, slowly and with mistakes. What WebMCP changes, which browsers support it in December 2026, and code we tested in Chrome.'
 tags: ['webmcp', 'ai agents', 'computer use', 'web development']
 ---
 
 People have started asking AI assistants to do things on websites for them: compare quotes, book a table, fill in a form. If your site takes bookings or enquiries, some of its visitors are now software acting for a customer.
 
-There are three ways for that software to work with yours, and they differ a lot in cost and reliability. WebMCP is the newest. We tried it on a small quote form to see what's ready and what isn't.
+There are three ways for that software to work with yours, and they differ a lot in cost and reliability. WebMCP is the newest. We tried it on a small quote form in December 2026 to see what's ready and what isn't.
 
 ## Three ways an agent can use your software
 
