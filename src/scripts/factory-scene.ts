@@ -7,6 +7,7 @@ type Point = [x: number, y: number, depth: number];
 const COLOURS = {
   sheet: '#8f5bff',
   approved: '#5ef7ce',
+  followed: '#f6f1ff',
   frame: '#cbb8ff',
   glass: '#7b4dff',
   ink: '#0c0519',
@@ -19,6 +20,16 @@ const GAP = 0.52;
 const SPEED = 0.32;
 const MACHINE = { left: -1.35, right: 0.55, height: 0.98, depth: 1.02 };
 const GATE_X = 2.05;
+
+// Where a followed sheet stands at each stage of its job. The line stops at the
+// last one until the sheet is approved.
+const JOB_STOPS = [-2.4, -0.9, 0.25, GATE_X - 0.27];
+const JOB_WAIT = JOB_STOPS.length - 1;
+const JOB_DONE = JOB_STOPS.length;
+const JOB_START_X = -TRACK / 2 + 0.1;
+const JOB_END_X = 3.4;
+// The line runs faster while a sheet is followed, to keep the wait short
+const JOB_PACE = 1.7;
 
 // How far loose sheets keep away from the mouse, and how hard they are pushed
 const PUSH_REACH = 1.5;
@@ -53,7 +64,27 @@ const sheets = Array.from({ length: 9 }, (_, lane) =>
   .flat()
   .map((sheet, i) => ({ ...sheet, seed: i + 1 }));
 
-export function factoryScene(canvas: HTMLCanvasElement) {
+type Sheet = (typeof sheets)[number];
+
+const laneX = (sheet: Sheet, time: number) =>
+  ((sheet.offset + time * SPEED) % TRACK) - TRACK / 2;
+
+/** Where the followed sheet is on the canvas, and how far its job has got:
+    0 to 2 while agents work, 3 while it waits for approval, 4 once approved */
+export interface JobPlace {
+  /** Goes up by one with every sheet followed */
+  job: number;
+  x: number;
+  y: number;
+  stage: number;
+}
+
+/** `onJob` is called whenever the followed sheet moves, and with null when
+    there is none any more */
+export function factoryScene(
+  canvas: HTMLCanvasElement,
+  onJob: (place: JobPlace | null) => void
+) {
   const g = canvas.getContext('2d');
   if (!g) return null;
 
@@ -73,6 +104,15 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     push.y += (mouse.y - push.y) * ease;
     push.strength += (Number(mouse.over) - push.strength) * ease * 0.6;
   };
+
+  // The sheet nearest to the mouse, which a click would follow
+  let caughtSheet: Sheet | null = null;
+
+  // The sheet being followed. `waitAt` is the time at which it reaches the gate.
+  let job: { sheet: Sheet; waitAt: number; approved: boolean } | null = null;
+  let jobs = 0;
+  let waiting = false;
+  let sinceWaiting = 0;
 
   const project = (x: number, y: number, z: number): Point => {
     const x1 = x * COS_TURN + z * SIN_TURN;
@@ -154,7 +194,10 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     // The gate lights up as each row of sheets goes through, then fades
     const travelled = time * SPEED - TRACK / 2 - GATE_X;
     const sinceRow = (((travelled % GAP) + GAP) % GAP) / GAP;
-    const glow = Math.exp(-sinceRow * 4) * Math.min(1, sinceRow * 12);
+    // While a sheet waits there, it glows steadily to ask for an answer
+    const glow = waiting
+      ? 0.8 + 0.3 * Math.sin(sinceWaiting * 3)
+      : Math.exp(-sinceRow * 4) * Math.min(1, sinceRow * 12);
     g.shadowColor = COLOURS.approved;
     g.shadowBlur = glow * unit * 0.4;
 
@@ -173,9 +216,11 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     g.shadowBlur = 0;
   };
 
-  const placeSheet = (sheet: (typeof sheets)[number], time: number) => {
+  const placeSheet = (sheet: Sheet, time: number) => {
     const { seed } = sheet;
-    const x = ((sheet.offset + time * SPEED) % TRACK) - TRACK / 2;
+    const followed = sheet === job?.sheet;
+    const caught = sheet === caughtSheet;
+    const x = laneX(sheet, time);
 
     // 1 on the far left, easing to 0 as the sheet reaches the machine
     const t = clamp((-0.7 - x) / 2.9, 0, 1);
@@ -187,9 +232,10 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     let cz = sheet.z + mess * noise(seed + 50) * 1.3;
     let roll = mess * (noise(seed + 7) * 2.2 + Math.sin(drift * 0.7) * 0.5);
 
-    // Loose sheets make way for the mouse. Sorted ones hold their place.
-    if (mess * push.strength > 0.001) {
-      const [sx, sy] = project(cx, cy, cz);
+    // Loose sheets make way for the mouse. Sorted ones hold their place, and so
+    // does the one the mouse has caught, so that it can be clicked.
+    const [sx, sy] = project(cx, cy, cz);
+    if (!followed && !caught && mess * push.strength > 0.001) {
       const dx = (sx - push.x) / unit;
       const dy = (sy - push.y) / unit;
       const distance = Math.hypot(dx, dy) || 1;
@@ -212,6 +258,11 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     };
 
     return {
+      sheet,
+      followed,
+      caught,
+      x,
+      home: [sx, sy],
       at,
       approved: cx > GATE_X,
       depth: project(cx, cy, cz)[2],
@@ -220,26 +271,39 @@ export function factoryScene(canvas: HTMLCanvasElement) {
   };
 
   const drawSheet = ({
+    followed,
+    caught,
     at,
     approved,
     depth,
     fade
   }: ReturnType<typeof placeSheet>) => {
     const shade = clamp(0.72 - depth * 0.17, 0.32, 1);
-    const corners = [
-      at(-0.19, -0.14),
-      at(0.19, -0.14),
-      at(0.19, 0.14),
-      at(-0.19, 0.14)
-    ];
+    const size = followed ? 1.35 : 1;
+    const [w, h] = [0.19 * size, 0.14 * size];
+    const corners = [at(-w, -h), at(w, -h), at(w, h), at(-w, h)];
+
+    if (followed) {
+      const colour = approved ? COLOURS.approved : COLOURS.followed;
+      g.globalAlpha = 1;
+      g.shadowColor = colour;
+      g.shadowBlur = unit * 0.35;
+      fill(corners, colour);
+      g.shadowBlur = 0;
+    }
     // An opaque base first, so sheets further back do not show through
     g.globalAlpha = fade;
-    fill(corners, COLOURS.ground);
+    if (!followed) fill(corners, COLOURS.ground);
     g.globalAlpha = fade * shade;
-    fill(corners, approved ? COLOURS.approved : COLOURS.sheet);
+    if (!followed) {
+      fill(corners, approved ? COLOURS.approved : COLOURS.sheet);
+    }
 
     g.globalAlpha = fade * Math.min(1, shade + 0.15);
     const pen = Math.max(1, unit * 0.02);
+    if (caught && !followed) {
+      stroke([...corners, corners[0]], COLOURS.followed, pen * 1.3);
+    }
     if (approved) {
       const tick = [at(-0.07, 0.005), at(-0.015, 0.06), at(0.085, -0.055)];
       stroke(tick, COLOURS.ink, pen * 1.3);
@@ -266,25 +330,101 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     g.clearRect(0, 0, width, height);
 
     drawMachine(false, time);
-    sheets
+    // Furthest first. A followed sheet goes on top so it is never lost.
+    placed = sheets
       .map((sheet) => placeSheet(sheet, time))
-      .sort((a, b) => b.depth - a.depth)
-      .forEach(drawSheet);
+      .sort(
+        (a, b) => Number(a.followed) - Number(b.followed) || b.depth - a.depth
+      );
+    placed.forEach(drawSheet);
+
+    // Sheets move under a still mouse, so this is checked on every frame
+    const { x, y } = mouse;
+    caughtSheet = mouse.over ? sheetAt(x, y) : null;
+    canvas.style.cursor =
+      caughtSheet || (waiting && isGate(x, y)) ? 'pointer' : '';
     drawMachine(true, time);
     g.globalAlpha = 1;
+    reportJob();
+  };
+
+  let placed: ReturnType<typeof placeSheet>[] = [];
+
+  const jobStage = (x: number) => {
+    if (job?.approved) return JOB_DONE;
+    if (waiting) return JOB_WAIT;
+    if (x < MACHINE.left) return 0;
+    return x < (MACHINE.left + MACHINE.right) / 2 ? 1 : 2;
+  };
+  const reportJob = () => {
+    const place = placed.find((item) => item.followed);
+    if (!place) return;
+    if (place.x > JOB_END_X || place.x < JOB_START_X) return endJob();
+    const [x, y] = place.at(0, 0);
+    onJob({ job: jobs, x, y, stage: jobStage(place.x) });
+  };
+  const endJob = () => {
+    job = null;
+    waiting = false;
+    onJob(null);
+  };
+
+  // The sheet nearest to a point on the canvas, if it has yet to be approved
+  const sheetAt = (x: number, y: number) => {
+    let nearest: Sheet | null = null;
+    let reach = unit * 0.35;
+    for (const { sheet, home, fade, x: along } of placed) {
+      const tooLate = along > JOB_STOPS[JOB_WAIT] - 0.3;
+      if (fade < 0.6 || along < JOB_START_X + 0.2 || tooLate) continue;
+      // Hold on to the caught sheet a little, so the choice does not flicker
+      const grip = sheet === caughtSheet ? 0.7 : 1;
+      const distance = Math.hypot(home[0] - x, home[1] - y) * grip;
+      if (distance < reach) {
+        nearest = sheet;
+        reach = distance;
+      }
+    }
+    return nearest;
+  };
+  const isGate = (x: number, y: number) => {
+    const edges = [-MACHINE.depth, MACHINE.depth].flatMap((z) =>
+      [-MACHINE.height, MACHINE.height].map((h) => project(GATE_X, h, z))
+    );
+    const xs = edges.map(([edge]) => edge);
+    const ys = edges.map(([, edge]) => edge);
+    return (
+      x > Math.min(...xs) - 16 &&
+      x < Math.max(...xs) + 16 &&
+      y > Math.min(...ys) &&
+      y < Math.max(...ys)
+    );
   };
 
   let frame = 0;
   let onScreen = true;
   let playing = true;
   let clock = 0;
+  let pace = 1;
   let last = 0;
 
-  const drawNow = () => draw(lessMotion.matches ? STILL_TIME : clock);
+  const drawNow = () => draw(lessMotion.matches && !job ? STILL_TIME : clock);
+
+  // Moves the line on, slowing to a stop if a followed sheet reaches the gate
+  const advance = (seconds: number) => {
+    pace += ((job ? JOB_PACE : 1) - pace) * (1 - Math.exp(-seconds * 3));
+    if (!job || job.approved) {
+      clock += seconds * pace;
+      return;
+    }
+    const left = job.waitAt - clock;
+    clock += Math.min(left, seconds * pace * Math.min(1, left / 1.2 + 0.04));
+    waiting = job.waitAt - clock < 0.01;
+    sinceWaiting = waiting ? sinceWaiting + seconds : 0;
+  };
   const tick = (ms: number) => {
     if (last) {
       const seconds = Math.min(0.1, (ms - last) / 1000);
-      clock += seconds;
+      advance(seconds);
       followMouse(seconds);
     }
     last = ms;
@@ -322,9 +462,59 @@ export function factoryScene(canvas: HTMLCanvasElement) {
   canvas.addEventListener('pointerleave', () => (mouse.over = false));
   update();
 
+  const follow = (sheet: Sheet) => {
+    if (lessMotion.matches && !job) clock = STILL_TIME;
+    waiting = false;
+    jobs++;
+    job = {
+      sheet,
+      waitAt: clock + (JOB_STOPS[JOB_WAIT] - laneX(sheet, clock)) / SPEED,
+      approved: false
+    };
+    update();
+  };
+  const approve = () => {
+    if (!job || !waiting) return;
+    job.approved = true;
+    waiting = false;
+    if (lessMotion.matches)
+      clock += (GATE_X + 0.7 - JOB_STOPS[JOB_WAIT]) / SPEED;
+    update();
+  };
+
+  canvas.addEventListener('click', ({ offsetX: x, offsetY: y }) => {
+    const sheet = sheetAt(x, y);
+    if (waiting && isGate(x, y)) approve();
+    else if (sheet) follow(sheet);
+  });
+
   return {
     setPlaying(value: boolean) {
       playing = value;
+      update();
+    },
+    /** Follows a sheet that is about to go into the machine */
+    followNext() {
+      const time = lessMotion.matches ? STILL_TIME : clock;
+      const distance = (sheet: Sheet) =>
+        Math.abs(laneX(sheet, time) - JOB_STOPS[0]);
+      // The middle lane at the front, where nothing hides the sheet
+      const lane = sheets.filter(({ y, z }) => y === 0 && z < 0);
+      follow(lane.reduce((a, b) => (distance(a) < distance(b) ? a : b)));
+    },
+    approve,
+    stopFollowing() {
+      endJob();
+      update();
+    },
+    /** For visitors who ask for less motion: jumps to the next stage */
+    nextStop() {
+      if (!job) return;
+      const x = laneX(job.sheet, clock);
+      const next = JOB_STOPS.findIndex((stop) => stop > x + 0.01);
+      if (next === -1) return;
+      clock += (JOB_STOPS[next] - x) / SPEED;
+      waiting = next === JOB_WAIT;
       update();
     }
   };
