@@ -1,6 +1,7 @@
 ---
 title: 'Never trust data at the edge of your app, including what AI sends back'
-date: '2026-12-22T10:00:00.000Z'
+date: '2025-12-09'
+updated: '2026-12-22'
 description: "TypeScript can't check data that arrives while your app is running. How to validate API and AI responses with Zod, and what a schema still won't catch."
 tags: ['typescript', 'validation', 'ai agents', 'how-to']
 ---
@@ -19,7 +20,7 @@ If the reply has a different shape, nothing fails here. It fails later, somewher
 
 ## Check once, where the data comes in
 
-The edge of your app is any place where data arrives from outside: an API, a form, a spreadsheet import, a message queue. Describe what you expect there and test the data against it. Our examples use [Zod](https://zod.dev), version 4, and we ran them in December 2026:
+The edge of your app is any place where data arrives from outside: an API, a form, a spreadsheet import, a message queue. Describe what you expect there and test the data against it. Our examples use [Zod](https://zod.dev), version 4:
 
 ```ts
 import { z } from 'zod';
@@ -43,14 +44,14 @@ You write the description once and get both the check and the TypeScript type. A
 
 ## The same habit protects you from AI output
 
-A language model is another outside source, and a creative one. Suppose you ask it to read an invoice and return JSON. We ran a typical reply through the check above:
+A language model is another outside source, and a creative one. Suppose you ask it to read an invoice and return JSON. It might send you this:
 
 ```json
 {
   "number": "INV-204",
   "customerId": "C-17",
   "total": "1,240.00",
-  "due": "31/01/2027"
+  "due": "31/01/2026"
 }
 ```
 
@@ -65,7 +66,7 @@ It looks fine to a person. The check says:
 
 Those messages are useful in themselves. Send them back to the model, and it has what it needs to correct the reply. Allow one or two attempts and then pass the job to a person, so that a bad scan can't keep the model busy all night.
 
-Many AI services now offer structured output, where you supply the schema with the request. Use it, and keep your own check. [Anthropic's documentation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) says that a refusal or a reply cut off at its length limit may not match the schema. As of December 2026, it also says that its newest models don't guarantee a match.
+Many AI services now offer structured output, where you supply the schema with the request. Use it, and keep your own check. [Anthropic's documentation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) says that a refusal or a reply cut off at its length limit may not match the schema.
 
 ## A valid answer can still be wrong
 
@@ -76,7 +77,7 @@ This reply passes every check:
   "number": "INV-204",
   "customerId": "C-17",
   "total": 12400,
-  "due": "2027-01-31"
+  "due": "2026-01-31"
 }
 ```
 

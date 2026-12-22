@@ -1,13 +1,14 @@
 ---
 title: 'MCP went stateless: how to move your server off sessions'
-date: '2026-12-22T11:00:00.000Z'
+date: '2026-10-08'
+updated: '2026-12-22'
 description: 'The July 2026 version of MCP removed sessions. What breaks in an existing server, how to keep state with a handle, and how to serve old and new clients.'
 tags: ['mcp', 'typescript', 'ai agents', 'how-to']
 ---
 
 MCP is the standard that lets AI assistants use your software. Its [July 2026 version](https://blog.modelcontextprotocol.io/posts/2026-07-28/) removed sessions, and with them the opening handshake that every connection used to start with.
 
-If you run an MCP server that remembers anything between calls, you'll have to change it. In December 2026 we built a small one with version 2.6 of the TypeScript package, `@modelcontextprotocol/server`, to see what's involved.
+If you run an MCP server that remembers anything between calls, you'll have to change it. The examples here use version 2 of the TypeScript package, `@modelcontextprotocol/server`.
 
 ## Why sessions went
 
@@ -71,7 +72,7 @@ export const handler = createMcpHandler(createServer);
 
 `quotes` stands for your own storage, and it has to be shared by all copies of the server. A `Map` in memory puts you back where you started.
 
-We ran two copies side by side, started a quote on the first and added a line on the second. It worked with no special routing.
+The test that matters is to run two copies side by side, start a quote on the first and add a line on the second. It should work with no special routing. Added later: [this server going through that test](/test-results/#an-mcp-server-without-sessions) and the checks below.
 
 ## An ID isn't a permission
 
@@ -81,18 +82,13 @@ Watch out for repeats too. A client may send a request again if the reply got lo
 
 ## Headers now have to match
 
-Requests must name the method and the tool in their headers as well as in the body, so that a gateway can route them without opening the message. We left the tool name out on purpose, and the server refused:
-
-```text
-400 Bad Request
-the request headers and body disagree: ... the required Mcp-Name header is absent
-```
+Requests must name the method and the tool in their headers as well as in the body, so that a gateway can route them without opening the message. If the two disagree, or the tool name is missing from the headers, the server refuses with a 400 error.
 
 The official packages add the headers for you. You'll run into this if you've written your own client, or if a proxy in front of your server removes headers it doesn't recognise. Check the proxy first.
 
 ## Serving old clients and new ones
 
-Your users won't all update on the same day. `createMcpHandler` answers both kinds by default. We sent it an old-style hello and an old-style tool call, and both worked. The old client got no session ID back, so anything that depended on one will still break.
+Your users won't all update on the same day. `createMcpHandler` answers both kinds by default. An old client gets no session ID back, though, so anything that depended on one will still break.
 
 If you'd rather refuse old clients, there's a setting:
 
@@ -100,7 +96,7 @@ If you'd rather refuse old clients, there's a setting:
 createMcpHandler(createServer, { legacy: 'reject' });
 ```
 
-They then get a 400 error that lists the versions you support. If some of your clients still need real sessions, the [migration guide from the Agentic AI Foundation](https://aaif.io/blog/migrate-sessions-to-stateless-requests-with-mcp-2026-07-28) suggests running the old server next to the new one for a while.
+They then get an error instead of an answer. If some of your clients still need real sessions, the [migration guide from the Agentic AI Foundation](https://aaif.io/blog/migrate-sessions-to-stateless-requests-with-mcp-2026-07-28) suggests running the old server next to the new one for a while.
 
 ## A sensible order
 
