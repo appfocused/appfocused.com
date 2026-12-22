@@ -1,0 +1,74 @@
+---
+import { serviceGroups } from '../services';
+
+// The violet edge and corner wash shift a little from box to box
+const looks = [
+  '--angle: 125deg; --wash-at: 0% 0%',
+  '--angle: 145deg; --wash-at: 50% 0%',
+  '--angle: 165deg; --wash-at: 100% 0%'
+];
+---
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="intro">
+      <h2 class="heading-1">Keep up with AI, spend less and get more done</h2>
+      <p class="lead">
+        New tools appear every week, and most of them are not for you. We help
+        you find the ones that are, and put them to work in your business.
+      </p>
+    </div>
+    <div class="grid">
+      {serviceGroups.map(({ name, services }, i) => (
+        <article class="box box--pad" style={looks[i]}>
+          <h3 class="heading-2">{name}</h3>
+          {services.map((service) => (
+            <div>
+              <h4 class="heading-3">{service.name}</h4>
+              <p class="muted">{service.summary}</p>
+            </div>
+          ))}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 64px;
+    margin-bottom: var(--space-6);
+  }
+  h2 {
+    flex: 1 1 560px;
+    min-width: 0;
+    max-width: 13em;
+  }
+  .lead {
+    flex: 1 1 320px;
+    max-width: 32em;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: var(--space-3);
+  }
+  /* Three rows shared by all the boxes, so the services line up across them */
+  article {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    gap: 26px;
+  }
+  article > div {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+</style>

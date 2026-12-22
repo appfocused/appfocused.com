@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
+
+const beliefs = [
+  {
+    name: 'Start with the job, not the tool',
+    text: 'If a spreadsheet does it well, keep the spreadsheet.'
+  },
+  {
+    name: 'Keep a person in charge',
+    text: 'Agents prepare the work, and people decide.'
+  },
+  {
+    name: 'Avoid lock-in',
+    text: 'Models change every few months, so we build in a way that lets you swap them.'
+  }
+];
+---
+
+<Layout
+  title="About | Appfocused"
+  description="Appfocused is a software company in London. We started in 2016, building interfaces, and now help businesses put AI to work."
+>
+  <div class="wrap page-intro">
+    <h1 class="heading-1">We make complicated software easy to use</h1>
+    <p class="lead">
+      Appfocused is a software company in London. We started in 2016, building
+      interfaces for web products and writing about how we did it.
+    </p>
+    <p class="lead">
+      That matters more with AI, not less. An agent only helps if the people
+      beside it can see what it is doing and step in when they need to. So we
+      work on both parts: the system that does the job, and the screens your
+      team uses to run it.
+    </p>
+    <p class="lead">
+      We build for ourselves too. RetroSpawn and our portfolio app are where we
+      try ideas first.
+    </p>
+    <p>
+      <a href="/projects/">See our projects</a>
+    </p>
+  </div>
+
+  <section class="section wrap">
+    <h2 class="heading-1">How we think about AI</h2>
+    <ul>
+      {beliefs.map(({ name, text }) => (
+        <li class="box box--pad">
+          <h3 class="heading-3">{name}</h3>
+          <p class="muted">{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section section--band">
+    <div class="wrap details">
+      <h2 class="heading-2">Company details</h2>
+      <div>
+        <p>
+          {site.legalName} is registered in England and Wales. Company No.{' '}
+          {site.companyNumber}. VAT No. {site.vatNumber}.
+        </p>
+        <address>{site.address}</address>
+        <p>
+          <a href={site.phone.href}>{site.phone.label}</a>
+        </p>
+        <p>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  h1 {
+    max-width: 14em;
+  }
+  ul {
+    margin-top: var(--space-6);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: var(--space-3);
+  }
+  li {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+  .details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+    gap: var(--space-4) var(--space-7);
+  }
+  .details > div {
+    display: grid;
+    gap: var(--space-2);
+  }
+  address {
+    font-style: normal;
+  }
+</style>

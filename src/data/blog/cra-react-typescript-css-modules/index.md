@@ -23,13 +23,13 @@ For typescript react app I chose a popular version of react scripts that was sta
 
 
 
-# React / TypeScript / CSS Modules
+## React / TypeScript / CSS Modules
 
 ```bash
 npx create-react-app react-ts --scripts-version=react-scripts-ts@next
 ```
 
-# Jest
+## Jest
 
 
 
@@ -39,7 +39,7 @@ npx create-react-app react-ts --scripts-version=react-scripts-ts@next
 
 <center><small>package.json</small></center>
 
-# Enzyme
+## Enzyme
 
 ```bash
 npm install enzyme enzyme-adapter-react-16 react-test-renderer -S

@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import portfolioInsights from '../assets/screens/portfolio-insights.png';
+import retrospawn from '../assets/screens/retrospawn.png';
+
+const image = {
+  widths: [480, 768, 1160, 1600],
+  sizes: '(min-width: 1240px) 580px, (min-width: 920px) 47vw, 92vw'
+};
+---
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <h2 class="heading-1">Two we built for ourselves</h2>
+    <div class="grid">
+      <figure>
+        <Image
+          {...image}
+          class="box"
+          src={retrospawn}
+          alt="RetroSpawn voting screen: three groups of coloured notes, pixel hearts for votes left, and a countdown"
+        />
+        <figcaption>
+          <h3 class="heading-3">RetroSpawn</h3>
+          <p class="muted">
+            Team retrospectives styled like an arcade game. Teams write cards
+            anonymously, group them, vote, and leave with actions that have
+            owners.{' '}
+            <a href="https://retrospawn.app">Try it at retrospawn.app</a>
+          </p>
+        </figcaption>
+      </figure>
+      <figure>
+        <Image
+          {...image}
+          class="box"
+          src={portfolioInsights}
+          alt="Portfolio insights screen: a glowing chart of money put in against what it is worth, what moved it this month, and a chat answering questions about it"
+        />
+        <figcaption>
+          <h3 class="heading-3">Portfolio insights</h3>
+          <p class="muted">
+            Several investment accounts on one page, showing what moved and what
+            needs a look. The AI can read the accounts but never trade. The chat
+            is planned.
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="more">
+      <a href="/projects/">More about both</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 40px 32px;
+    margin-top: var(--space-6);
+  }
+  figure {
+    display: grid;
+    gap: 18px;
+    align-content: start;
+  }
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    display: grid;
+    gap: 6px;
+  }
+</style>

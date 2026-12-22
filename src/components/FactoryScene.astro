@@ -1,0 +1,55 @@
+<div class="scene">
+  <canvas
+    role="img"
+    aria-label="An AI factory. Loose paperwork flies in from the left, passes through a machine that puts it in order, then through a gate where a person approves it."
+  ></canvas>
+  <button class="button button--second" type="button" hidden>
+    Pause
+  </button>
+</div>
+
+<script>
+  import { factoryScene } from '../scripts/factory-scene';
+
+  const scene = document.querySelector('.scene')!;
+  const button = scene.querySelector('button')!;
+  const factory = factoryScene(scene.querySelector('canvas')!);
+
+  if (factory) {
+    // Nothing moves for visitors who ask for less motion, so nothing to pause
+    const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const showButton = () => (button.hidden = lessMotion.matches);
+    lessMotion.addEventListener('change', showButton);
+    showButton();
+
+    let playing = true;
+    button.addEventListener('click', () => {
+      playing = !playing;
+      factory.setPlaying(playing);
+      button.textContent = playing ? 'Pause' : 'Play';
+    });
+  }
+</script>
+
+<style>
+  .scene {
+    position: relative;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 34vw, 500px);
+  }
+  button {
+    position: absolute;
+    right: max(var(--space-4), (100% - var(--page-max)) / 2 + var(--space-4));
+    bottom: var(--space-3);
+    min-height: var(--tap-min);
+    padding: 0 16px;
+    background: var(--ground);
+    font-size: 16px;
+  }
+  button[hidden] {
+    display: none;
+  }
+</style>

@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { serviceGroups } from '../services';
+
+const questions = [
+  {
+    question: 'Do we need to replace our software?',
+    answer:
+      'Usually not. Most of the work is connecting AI to what you already have.'
+  },
+  {
+    question: 'What happens when the AI gets it wrong?',
+    answer:
+      'A person approves anything that matters before it goes out, and you can see what was done at each step.'
+  },
+  {
+    question: 'Where does our data go?',
+    answer:
+      'That depends on the tools you choose. We explain which company would handle your data, and on what terms, before anything is connected.'
+  },
+  {
+    question: 'How much does it cost?',
+    answer:
+      'It depends on the job. We agree a price for each piece of work before it starts.'
+  }
+];
+---
+
+<Layout
+  title="Services | Appfocused"
+  description="AI strategy, cost and software reviews, AI factories, agents and MCP apps for small and medium-sized businesses."
+>
+  <div class="wrap page-intro">
+    <h1 class="heading-1">Start with one job that eats your week</h1>
+    <p class="lead">
+      Take one service on its own, or start with a strategy and build from
+      there.
+    </p>
+  </div>
+
+  <div class="section wrap groups">
+    {serviceGroups.map(({ name, services }) => (
+      <section>
+        <h2 class="heading-2">{name}</h2>
+        <div class="services">
+          {services.map((service) => (
+            <div class="box box--pad">
+              <h3 class="heading-3">{service.name}</h3>
+              <p class="muted">{service.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="section section--band">
+    <div class="wrap split">
+      <div>
+        <p class="small">How we work together</p>
+        <h2 class="heading-1">Every project is different</h2>
+      </div>
+      <div class="text">
+        <p class="lead">
+          You may need a plan, one workflow built, or a second opinion on a tool
+          you are about to buy. So we have no set process. We start with a
+          conversation about the job, then agree what makes sense for your
+          business.
+        </p>
+        <p class="lead">
+          As an example, a first project could be one small workflow, tested on
+          real work with a person checking every result, before you decide what
+          to do next.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap split">
+    <h2 class="heading-1">Questions people ask</h2>
+    <dl>
+      {questions.map(({ question, answer }) => (
+        <div>
+          <dt class="heading-3">{question}</dt>
+          <dd class="muted">{answer}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</Layout>
+
+<style>
+  .groups {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .groups section {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+    gap: var(--space-3);
+  }
+  .services > div {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+    align-items: start;
+    gap: var(--space-4) var(--space-7);
+  }
+  .text {
+    display: grid;
+    gap: 22px;
+  }
+  dl {
+    margin: 0;
+  }
+  dl > div {
+    border-top: 1px solid var(--line);
+    padding-block: 20px;
+    display: grid;
+    gap: var(--space-2);
+  }
+  dd {
+    margin: 0;
+  }
+</style>

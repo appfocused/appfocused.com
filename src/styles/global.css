@@ -1,0 +1,196 @@
+@import './tokens.css';
+
+/* Reset. :where() keeps it weaker than any class. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:where(body, h1, h2, h3, h4, p, ul, figure) {
+  margin: 0;
+  padding: 0;
+}
+:where(ul) {
+  list-style: none;
+}
+
+html {
+  color-scheme: dark;
+  scroll-padding-top: var(--space-4);
+}
+body {
+  font: 400 17px/1.5 var(--font-body);
+  color: var(--text);
+  background: var(--ground);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: var(--mint);
+}
+a:hover {
+  color: var(--text);
+}
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+/* The skip link moves focus here. A ring around the whole page says nothing. */
+main:focus-visible {
+  outline: none;
+}
+
+/* Type */
+.display,
+.heading-contact,
+.heading-1,
+.heading-2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.display {
+  font-size: clamp(42px, 7.1vw, 102px);
+  line-height: 1;
+}
+.heading-contact {
+  font-size: clamp(40px, 5.8vw, 84px);
+  line-height: 1;
+}
+.heading-1 {
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 1.05;
+}
+.heading-2 {
+  font-size: clamp(30px, 2.8vw, 40px);
+  line-height: 1.1;
+}
+.heading-3 {
+  font: 600 21px/1.25 var(--font-body);
+}
+.lead {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 36em;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Layout */
+.wrap {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+.section {
+  padding-block: clamp(var(--space-7), 7vw, var(--space-8));
+}
+.section--band {
+  background: var(--band);
+}
+
+/* Link that leads on from a section */
+.more {
+  margin-top: var(--space-5);
+  font-weight: 600;
+}
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+}
+
+/* First section of an inner page */
+.page-intro {
+  padding-top: var(--space-6);
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Box: a one-pixel edge that runs violet to mint, over a soft corner wash.
+   Set --angle, --wash-at or --fill to vary it. */
+.box {
+  --angle: 135deg;
+  --wash-at: 0% 0%;
+  --fill: var(--panel);
+  border: 1px solid transparent;
+  border-radius: var(--corners-box);
+  background:
+    radial-gradient(120% 90% at var(--wash-at), var(--wash), transparent 70%)
+      padding-box,
+    linear-gradient(var(--fill), var(--fill)) padding-box,
+    linear-gradient(
+        var(--angle),
+        var(--lilac),
+        var(--line) 42%,
+        var(--line) 62%,
+        var(--mint)
+      )
+      border-box;
+}
+.box--pad {
+  padding: clamp(var(--space-4), 2.4vw, var(--space-5));
+}
+
+/* Button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: var(--corners-button);
+  background: var(--mint);
+  color: var(--on-mint);
+  font: 600 17px/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--text);
+  color: var(--on-mint);
+}
+.button--second {
+  background: transparent;
+  border-color: var(--control);
+  color: var(--text);
+}
+.button--on-mint {
+  background: var(--on-mint);
+  color: var(--text);
+}
+.button--second:hover,
+.button--on-mint:hover {
+  background: var(--wash);
+  color: var(--text);
+}
+.button:disabled {
+  background: transparent;
+  border: 1px dashed var(--control);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* Skip link, visible once focused */
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-2);
+  left: var(--space-4);
+}
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}

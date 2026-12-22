@@ -1,0 +1,37 @@
+---
+import { formatDate, getArticles } from '../../blog';
+import Layout from '../../layouts/Layout.astro';
+
+const articles = await getArticles();
+---
+
+<Layout
+  title="Blog | Appfocused"
+  description="Articles on front-end development from 2018 and 2019."
+>
+  <div class="wrap page-intro">
+    <h1 class="heading-1">Blog</h1>
+    <p class="lead">Articles on front-end development from 2018 and 2019.</p>
+  </div>
+  <ul class="section wrap">
+    {articles.map(({ id, data }) => (
+      <li>
+        <time class="small" datetime={data.date.toISOString()}>
+          {formatDate(data.date)}
+        </time>
+        <h2 class="heading-3">
+          <a href={`/blog/${id}/`}>{data.title}</a>
+        </h2>
+      </li>
+    ))}
+  </ul>
+</Layout>
+
+<style>
+  li {
+    border-top: 1px solid var(--line);
+    padding-block: 20px;
+    display: grid;
+    gap: var(--space-1);
+  }
+</style>

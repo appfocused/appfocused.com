@@ -2,7 +2,7 @@
 title: Never use an absolute path for your APIs again
 date: "2018-11-23T19:53:21.111Z"
 featuredImage: "./caleb-jones-131206-unsplash.jpg"
-tags: ["ui dev", "api", "reverse proxy", serverless", "cloudfront"]
+tags: ["ui dev", "api", "reverse proxy", "serverless", "cloudfront"]
 
 ---
 

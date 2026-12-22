@@ -1,0 +1,170 @@
+---
+// Invented names and amounts
+const invoices = [
+  { name: 'Harbour Café', days: 41, amount: 1240, ticked: true },
+  { name: 'Northfield Print', days: 52, amount: 3860, ticked: true },
+  { name: 'Oakley Dental', days: 36, amount: 920, ticked: false }
+];
+const pounds = (amount: number) => `£${amount.toLocaleString('en-GB')}`;
+const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
+---
+
+<section class="section section--band" id="approvals">
+  <div class="wrap">
+    <div class="copy">
+      <h2 class="heading-1">Your people stay in charge</h2>
+      <p class="lead">
+        The agent does the chasing. A person sees what it plans to send, changes
+        anything they disagree with, and approves it.
+      </p>
+      <p class="lead">
+        We began in interface design, so these screens are clear and quick to
+        use. That is what gets a new way of working adopted.
+      </p>
+    </div>
+    <form class="box" id="approval-example" autocomplete="off">
+      <div class="row">
+        <h3>{invoices.length} invoices are overdue</h3>
+        <span class="small">Sample data</span>
+      </div>
+      <div>
+        {invoices.map(({ name, days, amount, ticked }) => (
+          <label>
+            <input type="checkbox" value={amount} checked={ticked} />
+            <span class="name">{name}</span>
+            <span class="days">{days} days</span>
+            <span class="amount">{pounds(amount)}</span>
+          </label>
+        ))}
+      </div>
+      <div class="row">
+        <output>{pounds(total)} to chase</output>
+        <button class="button" type="submit">
+          Approve reminders
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Nothing is sent anywhere. Approving only changes what the example shows.
+  const form = document.querySelector<HTMLFormElement>('#approval-example')!;
+  const boxes = [
+    ...form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')
+  ];
+  const summary = form.querySelector('output')!;
+  const button = form.querySelector('button')!;
+  let approved = false;
+
+  const update = () => {
+    const ticked = boxes.filter((box) => box.checked);
+    const total = ticked.reduce((sum, box) => sum + Number(box.value), 0);
+
+    button.disabled = ticked.length === 0;
+    button.textContent = approved ? 'Undo' : 'Approve reminders';
+    if (approved) {
+      summary.textContent = `${ticked.length} ${ticked.length === 1 ? 'reminder' : 'reminders'} approved`;
+    } else if (ticked.length === 0) {
+      summary.textContent = 'Tick an invoice to chase it';
+    } else {
+      summary.textContent = `£${total.toLocaleString('en-GB')} to chase`;
+    }
+  };
+
+  form.addEventListener('change', () => {
+    approved = false;
+    update();
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    approved = !approved;
+    update();
+  });
+</script>
+
+<style>
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px var(--space-7);
+  }
+  .copy {
+    flex: 1 1 400px;
+    min-width: 0;
+    display: grid;
+    gap: 22px;
+  }
+  form {
+    --fill: var(--ground);
+    flex: 1 1 480px;
+    min-width: 0;
+    padding: clamp(18px, 2.4vw, 32px);
+    display: grid;
+    gap: 20px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+  h3 {
+    font: 400 26px/1.15 var(--font-display);
+    letter-spacing: -0.04em;
+  }
+  label {
+    display: grid;
+    grid-template-columns: 22px 1fr auto auto;
+    align-items: center;
+    gap: 0 14px;
+    min-height: 60px;
+    border-top: 1px solid var(--line);
+    cursor: pointer;
+  }
+  input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--mint);
+  }
+  .name {
+    font-weight: 500;
+  }
+  .days {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .amount {
+    min-width: 62px;
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  output {
+    font-size: 18px;
+  }
+  .row .button {
+    min-height: 50px;
+    padding-inline: 24px;
+  }
+  /* On phones the days sit under the name */
+  @media (max-width: 480px) {
+    label {
+      grid-template-columns: 22px 1fr auto;
+      padding-block: 12px;
+    }
+    input,
+    .amount {
+      grid-row: 1 / 3;
+    }
+    .days {
+      grid-area: 2 / 2;
+    }
+    .amount {
+      grid-column: 3;
+    }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+import { menu } from '../site';
+---
+
+<header class="header wrap">
+  <a class="wordmark" href="/">
+    app.<b>focused</b>()
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      {menu.map(({ label, href }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={href === Astro.url.pathname ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .header {
+    min-height: 84px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 32px;
+  }
+  .wordmark {
+    font: 400 20px/1.2 var(--font-mono);
+    color: var(--text);
+    text-decoration: none;
+    min-height: var(--tap-min);
+    display: flex;
+    align-items: center;
+  }
+  .wordmark b {
+    font-weight: 400;
+    color: var(--mint);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    min-height: var(--tap-min);
+    display: flex;
+    align-items: center;
+  }
+  nav a:hover {
+    color: var(--mint);
+  }
+  nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--mint);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+</style>

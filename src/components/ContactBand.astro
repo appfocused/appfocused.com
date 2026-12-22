@@ -1,0 +1,83 @@
+---
+import { site } from '../site';
+---
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="ways">
+      <h2 class="heading-contact">Which job would you hand over first?</h2>
+      <p>
+        Email <a href={`mailto:${site.email}`}>{site.email}</a> or call{' '}
+        <a class="phone" href={site.phone.href}>
+          {site.phone.label}
+        </a>{' '}
+        and tell us about it.
+      </p>
+    </div>
+    <div class="legal">
+      <address>
+        {site.legalName}, {site.address}
+        <br />
+        <a href={site.phone.href}>{site.phone.label}</a>
+      </address>
+      <p>
+        Company No. {site.companyNumber}
+        <br />
+        VAT No. {site.vatNumber}
+      </p>
+      <ul>
+        <li>
+          <a href="/blog/">Blog</a>
+        </li>
+        <li>
+          <a href="/privacy/">Privacy</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    background: var(--mint);
+    color: var(--on-mint);
+  }
+  .contact :focus-visible {
+    outline-color: var(--on-mint);
+  }
+  .wrap {
+    padding-top: 88px;
+    padding-bottom: 40px;
+  }
+  .ways {
+    display: grid;
+    gap: 30px;
+  }
+  .ways p {
+    max-width: 26em;
+    font-size: 20px;
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .phone {
+    white-space: nowrap;
+  }
+  address {
+    font-style: normal;
+  }
+  .legal {
+    margin-top: 78px;
+    padding-top: var(--space-4);
+    border-top: 1px solid currentColor;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    font-size: 15px;
+  }
+</style>
