@@ -1,13 +1,14 @@
 ---
 title: 'MCP went stateless: how to move your server off sessions'
-date: '2026-12-22T16:45:00.000Z'
+date: '2026-10-22'
+updated: '2026-12-22'
 description: 'The July 2026 version of MCP removed sessions. What breaks in an existing server, how to keep state with a handle, and how to serve old and new clients.'
 tags: ['mcp', 'typescript', 'ai agents', 'how-to']
 ---
 
 MCP is the standard that lets AI assistants use your software. Its [July 2026 version](https://blog.modelcontextprotocol.io/posts/2026-07-28/) removed sessions, and with them the opening handshake that every connection used to start with.
 
-If you run an MCP server that remembers anything between calls, you'll have to change it. We built a small one with the new TypeScript package, version 2.6 of `@modelcontextprotocol/server`, to see what's involved.
+If you run an MCP server that remembers anything between calls, you'll have to change it. In December 2026 we built a small one with version 2.6 of the TypeScript package, `@modelcontextprotocol/server`, to see what's involved.
 
 ## Why sessions went
 

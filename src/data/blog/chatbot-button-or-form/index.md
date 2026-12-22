@@ -1,11 +1,12 @@
 ---
 title: 'Chatbot, button or form? How to choose the right interface for AI'
-date: '2026-12-22T14:30:00.000Z'
+date: '2025-08-28'
+updated: '2026-12-22'
 description: 'A blank chat box asks your customer to do the hard part. When chat helps, when a button or form is better, and how to combine them in one product.'
 tags: ['ux', 'chatbots', 'ai agents', 'product design']
 ---
 
-_Looking back at 2022, written in December 2026._
+_Looking back at 2022. Text and sources as of December 2026._
 
 ChatGPT opened to the public on 30 November 2022, and within months it seemed that every product had a chat box in the corner. The box had proved itself in one place, so people assumed that it would work in all of them.
 
@@ -41,7 +42,7 @@ Words in, form out. The customer writes "our boiler is leaking and we need someo
 
 AI with no box at all. Sometimes the best place for it is out of sight. A supplier's invoice arrives, the details are filled in, and a person sees a finished draft. Nobody had to ask for anything.
 
-A small screen inside the chat. If your customers already use an assistant such as Claude or ChatGPT, your software can [show buttons and forms in the conversation](/blog/mcp-apps-interface-inside-ai-chat/).
+A small screen inside the chat. If your customers already use an assistant such as Claude or ChatGPT, your software has been able, since early 2026, to [show buttons and forms in the conversation](/blog/mcp-apps-interface-inside-ai-chat/).
 
 ## If you already have a chatbot
 

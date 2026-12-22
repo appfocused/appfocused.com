@@ -1,11 +1,12 @@
 ---
 title: 'What does an AI agent cost to run? A worked example'
-date: '2026-12-22T16:15:00.000Z'
+date: '2026-12-03'
+updated: '2026-12-22'
 description: "Why a ten-step agent costs far more than one question, how to estimate the bill before you build, and the cost that's usually bigger than the AI itself."
 tags: ['ai agents', 'costs', 'ai strategy']
 ---
 
-_Looking back at 2025, written in December 2026._
+_Looking back at 2025. Text and sources as of December 2026._
 
 In 2025 companies moved from trying agents to paying for them, and some of the bills were a surprise. One question to a model costs a fraction of a penny, so how expensive can an agent be?
 
@@ -21,7 +22,7 @@ Anthropic [reported in 2025](https://www.anthropic.com/engineering/multi-agent-r
 
 ## A worked example
 
-Say an agent starts with 5,000 tokens of instructions and tools. Each step adds 1,000 tokens, of which 300 are written by the model. It takes ten steps. We've used the [December 2026 prices](https://platform.claude.com/docs/en/about-claude/pricing) for Claude Sonnet 5.6: 2 dollars per million tokens read and 10 dollars per million written.
+Say an agent starts with 5,000 tokens of instructions and tools. Each step adds 1,000 tokens, of which 300 are written by the model. It takes ten steps. We've used the [prices](https://platform.claude.com/docs/en/about-claude/pricing) for Claude Sonnet 5.5, checked in December 2026: 2 dollars per million tokens read and 10 dollars per million written.
 
 |                             | Tokens read                     | Tokens written | Cost per job |
 | --------------------------- | ------------------------------- | -------------- | ------------ |

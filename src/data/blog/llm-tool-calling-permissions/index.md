@@ -1,11 +1,12 @@
 ---
 title: 'How LLM tool calling works, and where your permission checks belong'
-date: '2026-12-22T14:45:00.000Z'
+date: '2025-10-07'
+updated: '2026-12-22'
 description: 'The model only asks for an action. Your code decides whether it happens. A plain guide to tool calling, with a permission check you can copy.'
 tags: ['tool calling', 'ai agents', 'security', 'how-to']
 ---
 
-_Looking back at 2023, written in December 2026._
+_Looking back at 2023. Text and sources as of December 2026._
 
 Until 2023 a language model could write you an email but couldn't send it. On 13 June that year OpenAI [added function calling](https://openai.com/index/function-calling-and-other-api-updates/) to its service. Others followed, and it's now usually called tool calling. Every AI agent is built on it.
 

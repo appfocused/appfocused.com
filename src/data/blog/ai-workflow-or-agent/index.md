@@ -1,11 +1,12 @@
 ---
 title: 'AI workflow or AI agent? Start with the boring one'
-date: '2026-12-22T15:45:00.000Z'
+date: '2026-05-14'
+updated: '2026-12-22'
 description: "Most business jobs need fixed steps with a little AI inside, and don't need an agent. How to tell the difference, with one job worked through both ways."
 tags: ['ai agents', 'automation', 'ai strategy']
 ---
 
-_Looking back at 2024, written in December 2026._
+_Looking back at 2024. Text and sources as of December 2026._
 
 By the end of 2024 everything was being sold as an agent. In December that year Anthropic published [a guide to building them](https://www.anthropic.com/engineering/building-effective-agents) that opened with calmer advice: use the simplest thing that works, and add complexity only when you need it.
 
