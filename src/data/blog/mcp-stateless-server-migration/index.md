@@ -1,7 +1,6 @@
 ---
 title: 'MCP went stateless: how to move your server off sessions'
-date: '2026-10-22'
-updated: '2026-12-22'
+date: '2026-12-22T11:00:00.000Z'
 description: 'The July 2026 version of MCP removed sessions. What breaks in an existing server, how to keep state with a handle, and how to serve old and new clients.'
 tags: ['mcp', 'typescript', 'ai agents', 'how-to']
 ---

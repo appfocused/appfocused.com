@@ -47,15 +47,9 @@ const posting = {
       <h1 class="heading-1" data-morph={`title-${article.id}`}>
         {title}
       </h1>
-      <p class="small">
-        <time datetime={date.toISOString()}>{formatDate(date)}</time>
-        {updated && (
-          <>
-            {' · Updated '}
-            <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
-          </>
-        )}
-      </p>
+      <time class="small" datetime={date.toISOString()}>
+        {formatDate(date)}
+      </time>
     </header>
     {featuredImage && (
       <Image

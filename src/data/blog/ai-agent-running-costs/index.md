@@ -1,12 +1,11 @@
 ---
 title: 'What does an AI agent cost to run? A worked example'
-date: '2026-12-03'
-updated: '2026-12-22'
+date: '2026-12-22T09:00:00.000Z'
 description: "Why a ten-step agent costs far more than one question, how to estimate the bill before you build, and the cost that's usually bigger than the AI itself."
 tags: ['ai agents', 'costs', 'ai strategy']
 ---
 
-_Looking back at 2025. Text and sources as of December 2026._
+_Looking back at 2025._
 
 In 2025 companies moved from trying agents to paying for them, and some of the bills were a surprise. One question to a model costs a fraction of a penny, so how expensive can an agent be?
 

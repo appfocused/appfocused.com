@@ -1,12 +1,12 @@
 ---
 title: 'How to test an AI agent on last month’s work'
-date: '2026-08-13'
+date: '2026-05-28'
 updated: '2026-12-22'
 description: 'You already have the best test for an AI agent: jobs you finished last month. How to build a small test set, mark it fairly and read the results.'
 tags: ['ai agents', 'evaluation', 'testing', 'how-to']
 ---
 
-_Looking back at 2025. Text and sources as of December 2026._
+_Looking back at 2025._
 
 A demo shows that an agent can do a job once, with an example the supplier picked. What you need to know is how it will do on your work, on a normal Tuesday.
 

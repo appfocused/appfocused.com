@@ -1,7 +1,6 @@
 ---
 title: 'MCP Apps: how to put a working screen inside Claude or ChatGPT'
-date: '2026-03-12'
-updated: '2026-12-22'
+date: '2026-12-22T12:00:00.000Z'
 description: 'MCP Apps let your software show buttons, forms and charts inside an AI chat. How the iframe works, code from a working example, and where it goes wrong.'
 tags: ['mcp apps', 'mcp', 'ai agents', 'ui']
 ---

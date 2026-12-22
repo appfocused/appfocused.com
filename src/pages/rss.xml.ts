@@ -7,9 +7,11 @@ export const GET = async (context: APIContext) =>
     title: 'Appfocused',
     description: blogIntro,
     site: context.site!,
+    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
     items: (await getArticles()).map(({ id, data }) => ({
       title: data.title,
       pubDate: data.date,
-      link: `/blog/${id}/`
+      link: `/blog/${id}/`,
+      customData: `<atom:updated>${(data.updated ?? data.date).toISOString()}</atom:updated>`
     }))
   });
