@@ -1,0 +1,30 @@
+/* Values from the Appfocused design system. Dark is the only theme. */
+:root {
+  --ground: #0c0519; /* page background */
+  --band: #160b2d; /* full-width section that stands apart */
+  --panel: #190d33; /* fill of every box */
+  --wash: #2c1560; /* soft glow in one corner of a box, never a flat fill */
+  --text: #f6f1ff;
+  --muted: #bfb0dc;
+  --mint: #5ef7ce; /* approved, positive, or "press this" */
+  --on-mint: #0c0519;
+  --violet: #8f5bff; /* work in progress: shapes and lines, not small text */
+  --lilac: #a47bff; /* violet end of a box's gradient edge */
+  --line: #3d2b66; /* decorative hairlines */
+  --control: #8a6fc6; /* borders of fields and secondary buttons */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 34px;
+  --space-6: 44px;
+  --space-7: 72px;
+  --space-8: 96px;
+  --page-max: 1240px;
+  --tap-min: 44px;
+
+  /* Two large corners (top left, bottom right) and two small ones */
+  --corners-box: 32px 8px 32px 8px;
+  --corners-button: 14px 4px 14px 4px;
+}

@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Appfocused: work out where AI fits, then put it to work"
+  description="We help small and medium-sized businesses choose where AI is worth using, redesign how the work gets done, and build the systems that run it."
+>
+  <section class="hero wrap">
+    <h1 class="display">
+      <span>Work out where AI fits.</span> <span>Then put it to work.</span>
+    </h1>
+    <p class="lead">
+      We help small and medium-sized businesses choose where AI is worth using,
+      redesign how the work gets done, and build the systems that run it.
+    </p>
+    <a class="button" href="#contact">
+      Talk through your business
+    </a>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-7);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px 64px;
+  }
+  h1 {
+    flex: 1 1 100%;
+  }
+  h1 span {
+    display: block;
+    text-wrap: balance;
+  }
+  .lead {
+    flex: 1 1 300px;
+  }
+</style>

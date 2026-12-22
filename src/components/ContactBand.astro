@@ -1,0 +1,49 @@
+---
+import { site } from '../site';
+---
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="heading-contact">Which job would you hand over first?</h2>
+    <a class="button button--on-mint" href={`mailto:${site.email}`}>
+      {site.email}
+    </a>
+    <div class="legal">
+      <span>
+        {site.legalName}, {site.city}
+      </span>
+      <span>Company No. {site.companyNumber}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    background: var(--mint);
+    color: var(--on-mint);
+  }
+  .contact :focus-visible {
+    outline-color: var(--on-mint);
+  }
+  .wrap {
+    padding-top: 88px;
+    padding-bottom: 40px;
+    display: grid;
+    justify-items: start;
+    gap: 30px;
+  }
+  h2 {
+    max-width: 12em;
+  }
+  .legal {
+    width: 100%;
+    margin-top: 48px;
+    padding-top: var(--space-4);
+    border-top: 1px solid currentColor;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    font-size: 15px;
+  }
+</style>
