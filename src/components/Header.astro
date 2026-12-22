@@ -15,6 +15,9 @@ import { menu } from '../site';
             aria-current={href === Astro.url.pathname ? 'page' : undefined}
           >
             {label}
+            {href === Astro.url.pathname && (
+              <span class="mark" data-morph="current-page" />
+            )}
           </a>
         </li>
       ))}
@@ -50,7 +53,20 @@ import { menu } from '../site';
     font-size: 16px;
     font-weight: 500;
   }
+  /* The name comes into focus */
+  @media (prefers-reduced-motion: no-preference) {
+    .wordmark:hover b {
+      animation: focus 0.5s ease-out;
+    }
+  }
+  @keyframes focus {
+    from {
+      filter: blur(4px);
+      opacity: 0.6;
+    }
+  }
   nav a {
+    position: relative;
     color: var(--text);
     text-decoration: none;
     min-height: var(--tap-min);
@@ -60,10 +76,11 @@ import { menu } from '../site';
   nav a:hover {
     color: var(--mint);
   }
-  nav a[aria-current] {
-    text-decoration: underline;
-    text-decoration-color: var(--mint);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 8px;
+  /* An element, not an underline, so it can slide to the next page's link */
+  .mark {
+    position: absolute;
+    inset: auto 0 4px;
+    height: 2px;
+    background: var(--mint);
   }
 </style>

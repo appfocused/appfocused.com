@@ -3,6 +3,7 @@ import { Font } from 'astro:assets';
 import '../styles/global.css';
 import ContactBand from '../components/ContactBand.astro';
 import Header from '../components/Header.astro';
+import pageMorph from '../scripts/page-morph.js?raw';
 import { site } from '../site';
 
 interface Props {
@@ -46,6 +47,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-body" preload />
     <Font cssVariable="--font-mono" />
+    <script is:inline set:html={pageMorph} />
   </head>
   <body>
     <a class="skip-link button" href="#main">
@@ -56,5 +58,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <ContactBand />
+    <script>
+      import '../scripts/edge-light';
+    </script>
   </body>
 </html>
