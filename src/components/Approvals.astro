@@ -220,7 +220,12 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
   .inside:has(:active) + .stack {
     transition: none;
   }
+  /* On its own plane in front, so that hidden layers never cover its buttons */
+  .stack form {
+    transform: translateZ(0);
+  }
   .layer {
+    pointer-events: none;
     --out: clamp(0, var(--open) - var(--layer) + 1, 1);
     --fill: var(--panel);
     --wash-at: 100% 100%;
