@@ -1,6 +1,6 @@
-/* Values from the Appfocused design system. Dark is the original theme. Each
+/* Values from the Appfocused design system. Dark is the default theme. Each
    colour is light-dark(light theme, dark theme). The ground colours are also in
-   the theme-color tags in Layout.astro. */
+   Layout.astro and ThemeScript.astro, for the theme-color tag. */
 :root {
   --ground: light-dark(#fbf9ff, #0c0519); /* page background */
   --band: light-dark(

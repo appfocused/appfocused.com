@@ -22,18 +22,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta
-      name="theme-color"
-      content="#fbf9ff"
-      media="(prefers-color-scheme: light)"
-      data-for="light"
-    />
-    <meta
-      name="theme-color"
-      content="#0c0519"
-      media="(prefers-color-scheme: dark)"
-      data-for="dark"
-    />
+    <meta name="theme-color" content="#0c0519" />
     <ThemeScript />
     <link rel="canonical" href={url} />
     <meta property="og:type" content="website" />
