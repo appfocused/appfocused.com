@@ -28,8 +28,8 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
         <span class="small">Sample data</span>
       </div>
       <div>
-        {invoices.map(({ name, days, amount, ticked }) => (
-          <label>
+        {invoices.map(({ name, days, amount, ticked }, i) => (
+          <label style={{ '--row': i }}>
             <input type="checkbox" value={amount} checked={ticked} />
             <span class="name">{name}</span>
             <span class="days">{days} days</span>
@@ -61,6 +61,7 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     const ticked = boxes.filter((box) => box.checked);
     const total = ticked.reduce((sum, box) => sum + Number(box.value), 0);
 
+    form.toggleAttribute('data-approved', approved);
     button.disabled = ticked.length === 0;
     button.textContent = approved ? 'Undo' : 'Approve reminders';
     if (approved) {
@@ -116,6 +117,7 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     letter-spacing: -0.04em;
   }
   label {
+    position: relative;
     display: grid;
     grid-template-columns: 22px 1fr auto auto;
     align-items: center;
@@ -123,6 +125,31 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     min-height: 60px;
     border-top: 1px solid var(--line);
     cursor: pointer;
+  }
+  /* Approving runs a mint line along each ticked row, one after the other */
+  label::before {
+    content: '';
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: var(--mint);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  form[data-approved] label:has(:checked)::before {
+    transform: none;
+  }
+  form[data-approved] label:has(:checked) .amount {
+    color: var(--mint);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    form[data-approved] label::before {
+      transition: transform 0.6s cubic-bezier(0.3, 0, 0.1, 1)
+        calc(var(--row) * 0.12s);
+    }
+    form[data-approved] .amount {
+      transition: color 0.3s calc(var(--row) * 0.12s + 0.4s);
+    }
   }
   input {
     width: 22px;

@@ -114,6 +114,14 @@ main:focus-visible {
   gap: var(--space-4);
 }
 
+/* Light that follows the mouse along the edges of boxes. scripts/edge-light.ts
+   places it. Registered as a colour so that it can fade. */
+@property --edge-light {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
 /* Box: a one-pixel edge that runs violet to mint, over a soft corner wash.
    Set --angle, --wash-at or --fill to vary it. */
 .box {
@@ -126,6 +134,12 @@ main:focus-visible {
     radial-gradient(120% 90% at var(--wash-at), var(--wash), transparent 70%)
       padding-box,
     linear-gradient(var(--fill), var(--fill)) padding-box,
+    radial-gradient(
+        300px circle at var(--light-x, 0) var(--light-y, 0),
+        var(--edge-light),
+        transparent
+      )
+      border-box,
     linear-gradient(
         var(--angle),
         var(--lilac),
@@ -134,6 +148,10 @@ main:focus-visible {
         var(--mint)
       )
       border-box;
+  transition: --edge-light 0.4s;
+}
+.box[data-lit] {
+  --edge-light: var(--text);
 }
 .box--pad {
   padding: clamp(var(--space-4), 2.4vw, var(--space-5));
@@ -193,4 +211,25 @@ main:focus-visible {
   min-height: 0;
   padding: 0;
   overflow: hidden;
+}
+
+/* Moving between pages: a short cross-fade, and anything marked data-morph
+   travels to its place on the next page (see scripts/page-morph.js). Browsers
+   without support just load the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-group(*) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+/* Something with no place on the next page leaves before it gets in the way */
+::view-transition-old(*):only-child {
+  animation-duration: 0.12s;
 }
