@@ -1,7 +1,6 @@
 ---
 title: 'What makes a web page feel slow: Core Web Vitals in plain English'
-date: '2025-03-04'
-updated: '2026-12-22'
+date: '2026-12-22T07:00:00.000Z'
 description: 'What LCP, INP and CLS measure, the thresholds Google uses, and which fixes to try first when your website feels slow. A guide for owners and their developers.'
 tags: ['performance', 'core web vitals', 'seo']
 ---
@@ -10,7 +9,7 @@ _Looking back at 2021._
 
 In 2021 Google began using a set of page experience measurements, the Core Web Vitals, in its search results. For the first time, many business owners had a score for something they'd only been able to describe as "the site feels slow".
 
-The measurements have changed since, and one has been replaced. Here is what they mean now, and what we'd fix first.
+The measurements have changed since, and one has been replaced. Here is what they mean as of December 2026, and what we'd fix first.
 
 ## The three measurements
 
