@@ -52,3 +52,23 @@
   --corners-box: 32px 8px 32px 8px;
   --corners-button: 14px 4px 14px 4px;
 }
+
+/* Browsers from before 2024 do not know light-dark(). They get the dark theme,
+   and ThemeToggle.astro hides the button. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --ground: #0c0519;
+    --band: #160b2d;
+    --panel: #190d33;
+    --wash: #2c1560;
+    --text: #f6f1ff;
+    --muted: #bfb0dc;
+    --mint: #5ef7ce;
+    --on-mint: #0c0519;
+    --violet: #8f5bff;
+    --lilac: #a47bff;
+    --line: #3d2b66;
+    --control: #8a6fc6;
+    --loss: #ff8fb8;
+  }
+}

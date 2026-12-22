@@ -40,6 +40,12 @@
   :global([data-theme='dark']) .to-dark {
     display: none;
   }
+  /* These browsers only get the dark theme. See tokens.css. */
+  @supports not (color: light-dark(#000, #fff)) {
+    button {
+      display: none;
+    }
+  }
   svg {
     display: block;
     width: 22px;
