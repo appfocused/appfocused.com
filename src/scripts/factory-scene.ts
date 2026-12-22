@@ -4,13 +4,23 @@
 
 type Point = [x: number, y: number, depth: number];
 
-const COLOURS = {
-  sheet: '#8f5bff',
-  approved: '#5ef7ce',
-  frame: '#cbb8ff',
-  glass: '#7b4dff',
-  ink: '#0c0519',
-  ground: '#0c0519'
+const THEMES = {
+  dark: {
+    sheet: '#8f5bff',
+    approved: '#5ef7ce',
+    frame: '#cbb8ff',
+    glass: '#7b4dff',
+    ink: '#0c0519',
+    ground: '#0c0519'
+  },
+  light: {
+    sheet: '#7a45f0',
+    approved: '#006b55',
+    frame: '#6a45c8',
+    glass: '#a98bff',
+    ink: '#ffffff',
+    ground: '#fbf9ff'
+  }
 };
 
 // World units. The scene is centred on x = 0 and sheets travel left to right.
@@ -54,6 +64,8 @@ export function factoryScene(canvas: HTMLCanvasElement) {
   if (!g) return null;
 
   const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  let colours = THEMES.dark;
   let width = 0;
   let height = 0;
   let unit = 0;
@@ -99,7 +111,7 @@ export function factoryScene(canvas: HTMLCanvasElement) {
         project(right, h, z),
         project(left, h, z)
       ],
-      COLOURS.glass
+      colours.glass
     );
     g.globalAlpha = front ? 0.34 : 0.3;
     fill(
@@ -109,7 +121,7 @@ export function factoryScene(canvas: HTMLCanvasElement) {
         project(right, level, d),
         project(left, level, d)
       ],
-      COLOURS.glass
+      colours.glass
     );
 
     g.globalAlpha = front ? 1 : 0.45;
@@ -117,17 +129,17 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     for (let i = 0; i < 5; i++) {
       const x = left + ((right - left) * i) / 4;
       const lineWidth = i % 4 ? thin * 0.6 : thin * 1.5;
-      stroke([project(x, -h, z), project(x, h, z)], COLOURS.frame, lineWidth);
+      stroke([project(x, -h, z), project(x, h, z)], colours.frame, lineWidth);
       stroke(
         [project(x, level, -d), project(x, level, d)],
-        COLOURS.frame,
+        colours.frame,
         lineWidth
       );
     }
     for (const y of [-h, h]) {
       stroke(
         [project(left, y, z), project(right, y, z)],
-        COLOURS.frame,
+        colours.frame,
         thin * 1.5
       );
     }
@@ -137,12 +149,12 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     g.lineCap = 'round';
     stroke(
       [project(GATE_X, -h, z), project(GATE_X, h, z)],
-      COLOURS.approved,
+      colours.approved,
       gate
     );
     stroke(
       [project(GATE_X, level, -d), project(GATE_X, level, d)],
-      COLOURS.approved,
+      colours.approved,
       gate
     );
     g.lineCap = 'butt';
@@ -193,18 +205,18 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     ];
     // An opaque base first, so sheets further back do not show through
     g.globalAlpha = fade;
-    fill(corners, COLOURS.ground);
+    fill(corners, colours.ground);
     g.globalAlpha = fade * shade;
-    fill(corners, approved ? COLOURS.approved : COLOURS.sheet);
+    fill(corners, approved ? colours.approved : colours.sheet);
 
     g.globalAlpha = fade * Math.min(1, shade + 0.15);
     const pen = Math.max(1, unit * 0.02);
     if (approved) {
       const tick = [at(-0.07, 0.005), at(-0.015, 0.06), at(0.085, -0.055)];
-      stroke(tick, COLOURS.ink, pen * 1.3);
+      stroke(tick, colours.ink, pen * 1.3);
     } else {
-      stroke([at(-0.13, -0.05), at(0.09, -0.05)], COLOURS.ink, pen);
-      stroke([at(-0.13, 0.03), at(0.02, 0.03)], COLOURS.ink, pen);
+      stroke([at(-0.13, -0.05), at(0.09, -0.05)], colours.ink, pen);
+      stroke([at(-0.13, 0.03), at(0.02, 0.03)], colours.ink, pen);
     }
   };
 
@@ -212,6 +224,7 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width) return;
+    colours = root.dataset.theme === 'light' ? THEMES.light : THEMES.dark;
 
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     const pixelWidth = Math.round(width * ratio);
@@ -261,6 +274,9 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     update();
   }).observe(canvas);
   new ResizeObserver(drawNow).observe(canvas);
+  new MutationObserver(drawNow).observe(root, {
+    attributeFilter: ['data-theme']
+  });
   lessMotion.addEventListener('change', update);
   update();
 
