@@ -6,5 +6,10 @@ export const site = {
   email: 'info@appfocused.com'
 };
 
-// Main menu. Add a page here only once it exists.
-export const menu = [{ label: 'Contact', href: '#contact' }];
+// Main menu. These are sections of the home page until the other pages exist.
+export const menu = [
+  { label: 'What we do', href: '/#services' },
+  { label: 'Approvals', href: '/#approvals' },
+  { label: 'Our projects', href: '/#projects' },
+  { label: 'Contact', href: '#contact' }
+];

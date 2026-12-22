@@ -1,0 +1,116 @@
+---
+const groups = [
+  {
+    name: 'Keep up',
+    angle: '125deg',
+    washAt: '0% 0%',
+    services: [
+      {
+        name: 'AI strategy',
+        text: 'Find where AI is worth the money, what to do first and what to leave alone.'
+      },
+      {
+        name: 'Staying current',
+        text: 'We test new models and tools for you, and tell you when a change is worth making.'
+      }
+    ]
+  },
+  {
+    name: 'Spend less',
+    angle: '145deg',
+    washAt: '50% 0%',
+    services: [
+      {
+        name: 'Cost and software review',
+        text: 'Look at what you pay for and what is still done by hand, then cut what AI can replace.'
+      },
+      {
+        name: 'Operating model',
+        text: 'Decide what agents do, what people approve, and how roles change around them.'
+      }
+    ]
+  },
+  {
+    name: 'Get more done',
+    angle: '165deg',
+    washAt: '100% 0%',
+    services: [
+      {
+        name: 'AI factories',
+        text: 'Turn repeat work such as quotes, invoices or support into a workflow that agents run and your team checks.'
+      },
+      {
+        name: 'Agents and MCP apps',
+        text: 'Connect AI to the software you already use, so it can work from Claude, ChatGPT or your own tools.'
+      }
+    ]
+  }
+];
+---
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="intro">
+      <h2 class="heading-1">Keep up with AI, spend less and get more done</h2>
+      <p class="lead">
+        New tools appear every week, and most of them are not for you. We help
+        you find the ones that are, and put them to work in your business.
+      </p>
+    </div>
+    <div class="grid">
+      {groups.map(({ name, angle, washAt, services }) => (
+        <article
+          class="box box--pad"
+          style={`--angle: ${angle}; --wash-at: ${washAt}`}
+        >
+          <h3 class="heading-2">{name}</h3>
+          {services.map((service) => (
+            <div>
+              <h4 class="heading-3">{service.name}</h4>
+              <p class="muted">{service.text}</p>
+            </div>
+          ))}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 64px;
+    margin-bottom: var(--space-6);
+  }
+  h2 {
+    flex: 1 1 560px;
+    min-width: 0;
+    max-width: 13em;
+  }
+  .lead {
+    flex: 1 1 320px;
+    max-width: 32em;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: var(--space-3);
+  }
+  /* Three rows shared by all the boxes, so the services line up across them */
+  article {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    gap: 26px;
+  }
+  article > div {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+</style>

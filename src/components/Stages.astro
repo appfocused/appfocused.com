@@ -1,0 +1,50 @@
+---
+const stages = [
+  {
+    name: 'Work comes in',
+    text: 'Quotes, invoices, emails and orders, in whatever state they arrive.',
+    colour: 'var(--line)'
+  },
+  {
+    name: 'Your AI factory sorts it',
+    text: 'Agents do the routine steps, the same way every time.',
+    colour: 'var(--violet)'
+  },
+  {
+    name: 'Your team approves',
+    text: 'Nothing goes out until a person says yes.',
+    colour: 'var(--mint)'
+  }
+];
+---
+
+<ol class="wrap">
+  {stages.map(({ name, text, colour }) => (
+    <li style={{ borderColor: colour }}>
+      <strong>{name}</strong>
+      <p class="small">{text}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    margin-block: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 24px 32px;
+    padding-bottom: var(--space-7);
+  }
+  li {
+    border-top: 2px solid;
+    padding-top: 14px;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  strong {
+    font-size: 19px;
+    font-weight: 600;
+  }
+</style>
