@@ -1,5 +1,5 @@
 ---
-import { site } from '../site';
+import { addressLines, site } from '../site';
 import ContactForm from './ContactForm.astro';
 import Email from './Email.astro';
 ---
@@ -23,8 +23,9 @@ import Email from './Email.astro';
       <div>
         <strong>{site.legalName}</strong>
         <address>
-          {site.address.map((line) => (
-            <span>{line}</span>
+          {/* The space keeps the lines apart for software that reads the text */}
+          {addressLines.map((line) => (
+            <span>{`${line} `}</span>
           ))}
         </address>
       </div>

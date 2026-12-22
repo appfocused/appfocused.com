@@ -1,7 +1,7 @@
 ---
 import Email from '../components/Email.astro';
 import Layout from '../layouts/Layout.astro';
-import { site } from '../site';
+import { addressLines, site } from '../site';
 
 const beliefs = [
   {
@@ -20,8 +20,8 @@ const beliefs = [
 ---
 
 <Layout
-  title="About | Appfocused"
-  description="Appfocused is a software company in London. We started in 2016, building interfaces, and now help businesses put AI to work."
+  title="About Appfocused, a software company in London"
+  description="Appfocused has built software in London since 2016. Read how we think about AI: start with the job, keep a person in charge and avoid lock-in."
 >
   <div class="wrap page-intro">
     <h1 class="heading-1">We make complicated software easy to use</h1>
@@ -64,7 +64,7 @@ const beliefs = [
           {site.legalName} is registered in England and Wales. Company No.{' '}
           {site.companyNumber}. VAT No. {site.vatNumber}.
         </p>
-        <address>{site.address.join(', ')}</address>
+        <address>{addressLines.join(', ')}</address>
         <p>
           <a href={site.phone.href}>{site.phone.label}</a>
         </p>
