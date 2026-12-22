@@ -12,13 +12,13 @@ export const getStaticPaths = async () =>
 
 const { article } = Astro.props;
 const { title, date, featuredImage } = article.data;
+const description =
+  article.data.description ??
+  `${title}. An article from ${date.getUTCFullYear()}.`;
 const { Content } = await render(article);
 ---
 
-<Layout
-  title={`${title} | Appfocused`}
-  description={`${title}. An article from ${date.getUTCFullYear()}.`}
->
+<Layout title={`${title} | Appfocused`} description={description}>
   <article class="wrap">
     <header>
       <a class="back" href="/blog/">
@@ -132,6 +132,25 @@ const { Content } = await render(article);
     overflow-x: auto;
     font-size: 16px;
     line-height: 1.5;
+  }
+  .prose table {
+    /* Lets a wide table scroll by itself on a phone */
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+  .prose :is(th, td) {
+    padding: 10px 20px 10px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose th {
+    font-weight: 600;
+  }
+  /* Plain text, such as a prompt, can wrap. Code scrolls instead. */
+  .prose pre[data-language='text'] {
+    white-space: pre-wrap;
   }
   .prose small {
     font-size: 15px;
