@@ -1,7 +1,6 @@
 ---
 title: 'Rust, WebAssembly and egui for real-time UIs: benchmarks against React and Canvas'
-date: '2025-11-18'
-updated: '2026-12-22'
+date: '2026-12-22T14:00:00.000Z'
 description: 'We drew the same live table and chart in React, plain DOM, Canvas and egui, and timed every frame. What Rust and WebAssembly sped up, and what they did not.'
 tags: ['rust', 'webassembly', 'egui', 'performance', 'ui']
 ---

@@ -1,12 +1,12 @@
 ---
 title: 'The Air Canada chatbot case: what it means if your business uses one'
-date: '2026-04-21'
+date: '2025-07-24'
 updated: '2026-12-22'
 description: 'In 2024 a tribunal held Air Canada responsible for wrong advice from its chatbot. What happened, and what to check before your own chatbot talks to customers.'
 tags: ['chatbots', 'risk', 'customer service']
 ---
 
-_Looking back at 2024. Text and sources as of December 2026._
+_Looking back at 2024._
 
 In February 2024 a small claims decision in Canada told every business with a chatbot something important. The sum involved was 812 Canadian dollars.
 

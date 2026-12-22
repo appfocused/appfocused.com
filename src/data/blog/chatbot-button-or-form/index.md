@@ -1,12 +1,12 @@
 ---
 title: 'Chatbot, button or form? How to choose the right interface for AI'
-date: '2025-08-28'
+date: '2026-04-21'
 updated: '2026-12-22'
 description: 'A blank chat box asks your customer to do the hard part. When chat helps, when a button or form is better, and how to combine them in one product.'
 tags: ['ux', 'chatbots', 'ai agents', 'product design']
 ---
 
-_Looking back at 2022. Text and sources as of December 2026._
+_Looking back at 2022._
 
 ChatGPT opened to the public on 30 November 2022, and within months it seemed that every product had a chat box in the corner. The box had proved itself in one place, so people assumed that it would work in all of them.
 

@@ -1,11 +1,11 @@
 ---
-title: "Why our 2020 website wouldn’t build in 2026"
-date: '2026-12-22T13:15:00.000Z'
+title: 'Why our 2020 website wouldn’t build in 2026'
+date: '2026-12-22T08:00:00.000Z'
 description: "We tried to rebuild a six-year-old Gatsby site from its original code. What broke, why pinned versions weren't enough, and how to keep a project buildable."
 tags: ['maintenance', 'npm', 'web development']
 ---
 
-_Looking back at 2020, written in December 2026._
+_Looking back at 2020._
 
 The last change to our old website was made in March 2020. In December 2026, with its replacement already live, we went back to the old code to see whether it would still build.
 

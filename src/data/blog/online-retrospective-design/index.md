@@ -6,7 +6,7 @@ description: 'Anonymous cards, hidden votes and actions with an owner: the desig
 tags: ['product design', 'remote work', 'retrospectives']
 ---
 
-_Looking back at 2020. Text and sources as of December 2026._
+_Looking back at 2020._
 
 In 2020 a lot of meetings moved from a room to a screen, and many of them were copied across unchanged. The whiteboard became a shared whiteboard app, and everyone waited for somebody else to go first.
 

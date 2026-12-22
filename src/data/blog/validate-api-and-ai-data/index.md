@@ -1,12 +1,11 @@
 ---
 title: 'Never trust data at the edge of your app, including what AI sends back'
-date: '2025-12-09'
-updated: '2026-12-22'
+date: '2026-12-22T10:00:00.000Z'
 description: "TypeScript can't check data that arrives while your app is running. How to validate API and AI responses with Zod, and what a schema still won't catch."
 tags: ['typescript', 'validation', 'ai agents', 'how-to']
 ---
 
-_Looking back at 2022. Text and sources as of December 2026._
+_Looking back at 2022._
 
 By 2022 TypeScript had become a normal choice for web projects, and it gave many teams a false sense of safety. TypeScript checks the code you write. It has no idea what another company's server will send you next Tuesday.
 

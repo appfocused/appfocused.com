@@ -1,12 +1,12 @@
 ---
 title: 'How to review AI-generated code before it reaches customers'
-date: '2025-07-24'
+date: '2026-07-02'
 updated: '2026-12-22'
 description: 'Coding assistants arrived in 2021 and moved the work from writing to reviewing. What to check in AI-written code, and how to keep review from becoming a queue.'
 tags: ['ai coding', 'code review', 'software delivery']
 ---
 
-_Looking back at 2021. Text and sources as of December 2026._
+_Looking back at 2021._
 
 On 29 June 2021 GitHub [announced a preview of Copilot](https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/). It could suggest whole lines or entire functions as you typed. For routine code it was startling.
 

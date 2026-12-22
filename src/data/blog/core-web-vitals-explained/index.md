@@ -6,11 +6,11 @@ description: 'What LCP, INP and CLS measure, the thresholds Google uses, and whi
 tags: ['performance', 'core web vitals', 'seo']
 ---
 
-_Looking back at 2021. Text and sources as of December 2026._
+_Looking back at 2021._
 
 In 2021 Google began using a set of page experience measurements, the Core Web Vitals, in its search results. For the first time, many business owners had a score for something they'd only been able to describe as "the site feels slow".
 
-The measurements have changed since, and one has been replaced. Here is what they mean as of December 2026, and what we'd fix first.
+The measurements have changed since, and one has been replaced. Here is what they mean now, and what we'd fix first.
 
 ## The three measurements
 
@@ -53,6 +53,6 @@ Give every image, advert and embedded video a width and height, so that the brow
 
 Less than useful content does. [Google says](https://developers.google.com/search/docs/appearance/page-experience) its ranking systems use these scores, and also that it shows the most relevant page even when the experience is poor. The better reason is the visitor who taps "Book", sees nothing happen and leaves.
 
-For pages with thousands of live values, the usual advice isn't enough. We later [benchmarked React, Canvas and Rust](/blog/rust-webassembly-egui-benchmarks/) for that case.
+For pages with thousands of live values, the usual advice isn't enough. Related: [benchmarks of React, Canvas and Rust for live screens](/blog/rust-webassembly-egui-benchmarks/).
 
 If your site is slow and you can't tell which supplier is responsible, that's a good question for a [cost and software review](/services/#cost-and-software-review). [Send us the address](/#contact).

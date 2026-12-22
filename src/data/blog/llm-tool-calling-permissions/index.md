@@ -1,12 +1,12 @@
 ---
 title: 'How LLM tool calling works, and where your permission checks belong'
-date: '2025-10-07'
+date: '2025-11-18'
 updated: '2026-12-22'
 description: 'The model only asks for an action. Your code decides whether it happens. A plain guide to tool calling, with a permission check you can copy.'
 tags: ['tool calling', 'ai agents', 'security', 'how-to']
 ---
 
-_Looking back at 2023. Text and sources as of December 2026._
+_Looking back at 2023._
 
 Until 2023 a language model could write you an email but couldn't send it. On 13 June that year OpenAI [added function calling](https://openai.com/index/function-calling-and-other-api-updates/) to its service. Others followed, and it's now usually called tool calling. Every AI agent is built on it.
 
@@ -68,7 +68,7 @@ Prefer narrow tools as well. `refund_order` can be checked. `run_sql` can do any
 
 ## Tool results are input too
 
-When a tool returns an email, a web page or a customer's note, that text goes to the model, and it may contain instructions. OpenAI's announcement warned about this on the first day. We've written about it in [prompt injection for business owners](/blog/prompt-injection-explained/).
+When a tool returns an email, a web page or a customer's note, that text goes to the model, and it may contain instructions. OpenAI's announcement warned about this on the first day. Related: [prompt injection explained for business owners](/blog/prompt-injection-explained/).
 
 ## A quick test
 

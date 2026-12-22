@@ -1,7 +1,6 @@
 ---
 title: 'WebMCP explained: how to let AI agents use your website'
-date: '2026-06-09'
-updated: '2026-12-22'
+date: '2026-12-22T13:00:00.000Z'
 description: 'AI agents already click through websites, slowly and with mistakes. What WebMCP changes, which browsers support it in December 2026, and code we tested in Chrome.'
 tags: ['webmcp', 'ai agents', 'computer use', 'web development']
 ---
