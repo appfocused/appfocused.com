@@ -23,8 +23,9 @@ import Email from './Email.astro';
       <div>
         <strong>{site.legalName}</strong>
         <address>
+          {/* The space keeps the lines apart for software that reads the text */}
           {addressLines.map((line) => (
-            <span>{line}</span>
+            <span>{`${line} `}</span>
           ))}
         </address>
       </div>
