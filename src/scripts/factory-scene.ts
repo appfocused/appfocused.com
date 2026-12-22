@@ -20,6 +20,10 @@ const SPEED = 0.32;
 const MACHINE = { left: -1.35, right: 0.55, height: 0.98, depth: 1.02 };
 const GATE_X = 2.05;
 
+// How far loose sheets keep away from the mouse, and how hard they are pushed
+const PUSH_REACH = 1.5;
+const PUSH = 0.55;
+
 // The frame shown to visitors who ask for less motion
 const STILL_TIME = 4;
 
@@ -58,6 +62,18 @@ export function factoryScene(canvas: HTMLCanvasElement) {
   let height = 0;
   let unit = 0;
 
+  // The mouse on the canvas. The scene follows it with a delay, and `strength`
+  // eases from 0 to 1 and back as it comes and goes.
+  const mouse = { x: 0, y: 0, over: false };
+  const push = { x: 0, y: 0, strength: 0 };
+
+  const followMouse = (seconds: number) => {
+    const ease = 1 - Math.exp(-seconds * 7);
+    push.x += (mouse.x - push.x) * ease;
+    push.y += (mouse.y - push.y) * ease;
+    push.strength += (Number(mouse.over) - push.strength) * ease * 0.6;
+  };
+
   const project = (x: number, y: number, z: number): Point => {
     const x1 = x * COS_TURN + z * SIN_TURN;
     const z1 = -x * SIN_TURN + z * COS_TURN;
@@ -86,7 +102,7 @@ export function factoryScene(canvas: HTMLCanvasElement) {
 
   // The machine and gate are drawn in two halves, with the sheets in between.
   // The back half includes the floor and the front half includes the roof.
-  const drawMachine = (front: boolean) => {
+  const drawMachine = (front: boolean, time: number) => {
     const { left, right, height: h, depth: d } = MACHINE;
     const z = front ? -d : d;
     const level = front ? -h : h;
@@ -133,8 +149,16 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     }
 
     const gate = Math.max(3, unit * 0.05);
-    g.globalAlpha = 1;
     g.lineCap = 'round';
+
+    // The gate lights up as each row of sheets goes through, then fades
+    const travelled = time * SPEED - TRACK / 2 - GATE_X;
+    const sinceRow = (((travelled % GAP) + GAP) % GAP) / GAP;
+    const glow = Math.exp(-sinceRow * 4) * Math.min(1, sinceRow * 12);
+    g.shadowColor = COLOURS.approved;
+    g.shadowBlur = glow * unit * 0.4;
+
+    g.globalAlpha = 1;
     stroke(
       [project(GATE_X, -h, z), project(GATE_X, h, z)],
       COLOURS.approved,
@@ -146,6 +170,7 @@ export function factoryScene(canvas: HTMLCanvasElement) {
       gate
     );
     g.lineCap = 'butt';
+    g.shadowBlur = 0;
   };
 
   const placeSheet = (sheet: (typeof sheets)[number], time: number) => {
@@ -157,10 +182,26 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     const mess = t * t * (3 - 2 * t);
 
     const drift = time * 0.35 + seed;
-    const cx = x + mess * noise(seed + 90) * 0.5;
-    const cy = sheet.y + mess * (noise(seed) + Math.sin(drift) * 0.14);
-    const cz = sheet.z + mess * noise(seed + 50) * 1.3;
-    const roll = mess * (noise(seed + 7) * 2.2 + Math.sin(drift * 0.7) * 0.5);
+    let cx = x + mess * noise(seed + 90) * 0.5;
+    let cy = sheet.y + mess * (noise(seed) + Math.sin(drift) * 0.14);
+    let cz = sheet.z + mess * noise(seed + 50) * 1.3;
+    let roll = mess * (noise(seed + 7) * 2.2 + Math.sin(drift * 0.7) * 0.5);
+
+    // Loose sheets make way for the mouse. Sorted ones hold their place.
+    if (mess * push.strength > 0.001) {
+      const [sx, sy] = project(cx, cy, cz);
+      const dx = (sx - push.x) / unit;
+      const dy = (sy - push.y) / unit;
+      const distance = Math.hypot(dx, dy) || 1;
+      const near = clamp(1 - distance / PUSH_REACH, 0, 1);
+      const force = near * near * (3 - 2 * near) * mess * push.strength * PUSH;
+      const across = (dx / distance) * force;
+      cx += across * COS_TURN;
+      cz += across * SIN_TURN;
+      cy += (dy / distance) * force;
+      roll += across * 1.2;
+    }
+
     const yaw = mess * (noise(seed + 23) * 1.4 + Math.cos(drift * 0.6) * 0.4);
 
     // Turns a point on the sheet into a point on the canvas
@@ -224,12 +265,12 @@ export function factoryScene(canvas: HTMLCanvasElement) {
     g.setTransform(ratio, 0, 0, ratio, 0, 0);
     g.clearRect(0, 0, width, height);
 
-    drawMachine(false);
+    drawMachine(false, time);
     sheets
       .map((sheet) => placeSheet(sheet, time))
       .sort((a, b) => b.depth - a.depth)
       .forEach(drawSheet);
-    drawMachine(true);
+    drawMachine(true, time);
     g.globalAlpha = 1;
   };
 
@@ -241,7 +282,11 @@ export function factoryScene(canvas: HTMLCanvasElement) {
 
   const drawNow = () => draw(lessMotion.matches ? STILL_TIME : clock);
   const tick = (ms: number) => {
-    if (last) clock += Math.min(0.1, (ms - last) / 1000);
+    if (last) {
+      const seconds = Math.min(0.1, (ms - last) / 1000);
+      clock += seconds;
+      followMouse(seconds);
+    }
     last = ms;
     draw(clock);
     frame = requestAnimationFrame(tick);
@@ -262,6 +307,19 @@ export function factoryScene(canvas: HTMLCanvasElement) {
   }).observe(canvas);
   new ResizeObserver(drawNow).observe(canvas);
   lessMotion.addEventListener('change', update);
+
+  canvas.addEventListener('pointermove', (event) => {
+    // A finger on the canvas is scrolling the page
+    if (event.pointerType === 'touch') return;
+    mouse.x = event.offsetX;
+    mouse.y = event.offsetY;
+    if (!mouse.over && push.strength < 0.05) {
+      push.x = mouse.x;
+      push.y = mouse.y;
+    }
+    mouse.over = true;
+  });
+  canvas.addEventListener('pointerleave', () => (mouse.over = false));
   update();
 
   return {
