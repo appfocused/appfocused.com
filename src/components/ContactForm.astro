@@ -1,0 +1,138 @@
+---
+import { site } from '../site';
+---
+
+<form
+  class="box"
+  id="contact-form"
+  aria-label="Contact"
+  data-email={site.email}
+>
+  <div class="field">
+    <label for="contact-name">Your name</label>
+    <input id="contact-name" name="name" autocomplete="name" required />
+  </div>
+  <div class="field">
+    <label for="contact-email">Your email</label>
+    <input
+      id="contact-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+    />
+  </div>
+  <div class="field">
+    <label for="contact-content">What would you like to hand over?</label>
+    <textarea
+      id="contact-content"
+      name="content"
+      rows="4"
+      placeholder="For example, chasing late invoices"
+      required
+    ></textarea>
+  </div>
+  <div class="send">
+    <button class="button" type="submit">
+      Send
+    </button>
+    <p role="status"></p>
+  </div>
+</form>
+
+<script>
+  // The same service and fields as the form on the previous site
+  const ENDPOINT = '/api/email/send';
+  const TIMEOUT_MS = 20_000;
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+  const button = form.querySelector('button')!;
+  const status = form.querySelector<HTMLElement>('[role="status"]')!;
+
+  // The browser checks the fields first, so this only runs when they are valid
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const message = Object.fromEntries(new FormData(form));
+
+    button.disabled = true;
+    button.textContent = 'Sending';
+    status.textContent = '';
+    delete status.dataset.failed;
+
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(message),
+        signal: AbortSignal.timeout(TIMEOUT_MS)
+      });
+      if (!response.ok) throw new Error(`Status ${response.status}`);
+      form.reset();
+      status.textContent = 'Thank you. Your message is on its way to us.';
+    } catch (error) {
+      console.error('Contact form:', error);
+      status.dataset.failed = '';
+      status.textContent = `Sorry, your message did not send. Please try again, or email ${form.dataset.email}.`;
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send';
+    }
+  });
+</script>
+
+<style>
+  form {
+    --fill: var(--ground);
+    width: 100%;
+    color: var(--text);
+    padding: clamp(var(--space-4), 2.4vw, var(--space-5));
+    display: grid;
+    gap: 20px;
+  }
+  /* Without scripts the form cannot send. The email address is beside it. */
+  @media (scripting: none) {
+    form {
+      display: none;
+    }
+  }
+  form :focus-visible {
+    outline-color: var(--text);
+  }
+  .field {
+    display: grid;
+    gap: var(--space-2);
+  }
+  label {
+    font-weight: 600;
+  }
+  input,
+  textarea {
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 18px;
+    background: var(--ground);
+    color: var(--text);
+    border: 1px solid var(--control);
+    border-radius: var(--corners-button);
+    font: inherit;
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  [role='status'] {
+    flex: 1 1 200px;
+  }
+  [role='status'][data-failed] {
+    color: var(--loss);
+  }
+</style>
