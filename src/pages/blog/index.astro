@@ -5,7 +5,10 @@ import Layout from '../../layouts/Layout.astro';
 const articles = await getArticles();
 ---
 
-<Layout title="Blog | Appfocused" description={blogIntro}>
+<Layout
+  title="Blog: notes and how-tos on software | Appfocused"
+  description={blogIntro}
+>
   <div class="wrap page-intro">
     <h1 class="heading-1">Blog</h1>
     <p class="lead">{blogIntro}</p>

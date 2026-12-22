@@ -1,10 +1,12 @@
 // The six services, in the three groups shown on the home and Services pages.
 // `summary` is for the home page and `detail` for the Services page.
+// Other pages link to `id`, so keep it when a service is renamed.
 export const serviceGroups = [
   {
     name: 'Keep up',
     services: [
       {
+        id: 'ai-strategy',
         name: 'AI strategy',
         summary:
           'Find where AI is worth the money, what to do first and what to leave alone.',
@@ -12,6 +14,7 @@ export const serviceGroups = [
           'We talk to the people who do the work, list the jobs AI could take on, and rank them by what they would save and how hard they are to change. You get a short plan: what to do first, what can wait, and what to leave alone.'
       },
       {
+        id: 'staying-current',
         name: 'Staying current',
         summary:
           'We test new models and tools for you, and tell you when a change is worth making.',
@@ -24,6 +27,7 @@ export const serviceGroups = [
     name: 'Spend less',
     services: [
       {
+        id: 'cost-and-software-review',
         name: 'Cost and software review',
         summary:
           'Look at what you pay for and what is still done by hand, then cut what AI can replace.',
@@ -31,6 +35,7 @@ export const serviceGroups = [
           'We go through your subscriptions and the work still done by hand between them. You get a list of what to keep, what to cancel and what AI could take over, with the running cost of each option.'
       },
       {
+        id: 'operating-model',
         name: 'Operating model',
         summary:
           'Decide what agents do, what people approve, and how roles change around them.',
@@ -43,6 +48,7 @@ export const serviceGroups = [
     name: 'Get more done',
     services: [
       {
+        id: 'ai-factories',
         name: 'AI factories',
         summary:
           'Turn repeat work such as quotes, invoices or support into a workflow that agents run and your team checks.',
@@ -50,6 +56,7 @@ export const serviceGroups = [
           'An AI factory is a repeatable workflow. Work comes in, agents do the routine steps in the same order every time, and a person approves the result. We design it, build it and run it alongside your current process until you trust it.'
       },
       {
+        id: 'agents-and-mcp-apps',
         name: 'Agents and MCP apps',
         summary:
           'Connect AI to the software you already use, so it can work from Claude, ChatGPT or your own tools.',
