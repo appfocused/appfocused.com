@@ -14,6 +14,10 @@ const localFont = (name, cssVariable, file, weight, fallbacks) => ({
 
 export default defineConfig({
   site: 'https://www.appfocused.com',
+  redirects: {
+    // Page on the previous site
+    '/front-end-development': '/services'
+  },
   fonts: [
     localFont('Sora', '--font-display', 'sora-latin-400-normal.woff2', '400', [
       'system-ui',

@@ -20,7 +20,7 @@ npm run format   # format the source
 - `src/styles/tokens.css`: colours, spacing and corners from the design system
 - `src/styles/global.css`: type, layout, box and button styles
 - `src/layouts/Layout.astro`: the frame around every page
-- `src/data/blog`: articles from the previous site, not built yet
+- `src/data/blog`: blog articles, one folder each. The folder name is the address
 
 ## Deployment
 
