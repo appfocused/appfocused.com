@@ -1,18 +1,35 @@
 ---
 import { site } from '../site';
+import ContactForm from './ContactForm.astro';
 ---
 
 <footer class="contact" id="contact">
   <div class="wrap">
-    <h2 class="heading-contact">Which job would you hand over first?</h2>
-    <a class="button button--on-mint" href={`mailto:${site.email}`}>
-      {site.email}
-    </a>
+    <div class="columns">
+      <div class="ways">
+        <h2 class="heading-contact">Which job would you hand over first?</h2>
+        <p>
+          Tell us about it, email{' '}
+          <a href={`mailto:${site.email}`}>{site.email}</a> or call{' '}
+          <a class="phone" href={site.phone.href}>
+            {site.phone.label}
+          </a>
+          .
+        </p>
+      </div>
+      <ContactForm />
+    </div>
     <div class="legal">
-      <span>
-        {site.legalName}, {site.city}
-      </span>
-      <span>Company No. {site.companyNumber}</span>
+      <address>
+        {site.legalName}, {site.address}
+        <br />
+        <a href={site.phone.href}>{site.phone.label}</a>
+      </address>
+      <p>
+        Company No. {site.companyNumber}
+        <br />
+        VAT No. {site.vatNumber}
+      </p>
     </div>
   </div>
 </footer>
@@ -28,16 +45,40 @@ import { site } from '../site';
   .wrap {
     padding-top: 88px;
     padding-bottom: 40px;
+  }
+  .columns {
     display: grid;
-    justify-items: start;
+    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+    align-items: start;
+    gap: 48px var(--space-7);
+  }
+  .ways {
+    display: grid;
     gap: 30px;
   }
+  /* Two columns leave less room than the full-width heading size needs */
   h2 {
-    max-width: 12em;
+    font-size: clamp(40px, 4.8vw, 68px);
+  }
+  .ways p {
+    max-width: 26em;
+    font-size: 20px;
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .phone {
+    white-space: nowrap;
+  }
+  address {
+    font-style: normal;
   }
   .legal {
-    width: 100%;
-    margin-top: 48px;
+    margin-top: 78px;
     padding-top: var(--space-4);
     border-top: 1px solid currentColor;
     display: flex;

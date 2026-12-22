@@ -12,6 +12,7 @@
   --lilac: #a47bff; /* violet end of a box's gradient edge */
   --line: #3d2b66; /* decorative hairlines */
   --control: #8a6fc6; /* borders of fields and secondary buttons */
+  --loss: #ff8fb8; /* errors and negative values, always with words or a sign */
 
   --space-1: 4px;
   --space-2: 8px;
