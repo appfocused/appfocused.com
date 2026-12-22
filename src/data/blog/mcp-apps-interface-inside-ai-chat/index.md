@@ -1,6 +1,7 @@
 ---
 title: 'MCP Apps: how to put a working screen inside Claude or ChatGPT'
-date: '2026-12-22T11:00:00.000Z'
+date: '2026-03-12'
+updated: '2026-12-22'
 description: 'MCP Apps let your software show buttons, forms and charts inside an AI chat. How the iframe works, code from a working example, and where it goes wrong.'
 tags: ['mcp apps', 'mcp', 'ai agents', 'ui']
 ---
@@ -13,7 +14,7 @@ We built one to see how it holds up. It lists overdue invoices and lets you choo
 
 ![A chat with an embedded panel listing three overdue invoices, two of them ticked, and an Approve reminders button](./overdue-invoices-mcp-app.png)
 
-This is running in a small test page of ours that plays the part of the chat, with made-up customers. Claude, ChatGPT and VS Code each put their own frame around the same thing.
+This is the version we ran in December 2026, in a small test page of ours that plays the part of the chat, with made-up customers. Claude, ChatGPT and VS Code each put their own frame around the same thing.
 
 ## How it works
 
@@ -56,7 +57,7 @@ app.ontoolresult = (result) => {
 app.connect();
 ```
 
-The examples use version 2 of the `@modelcontextprotocol/ext-apps` package. It moved to new MCP packages, so some tutorials from early 2026 import from places that no longer match.
+The examples use version 2 of the `@modelcontextprotocol/ext-apps` package. It moved to new MCP packages, so tutorials written for version 1 import from places that no longer match.
 
 ## Keep the send button away from the model
 

@@ -1,6 +1,7 @@
 ---
 title: '7 MCP server mistakes to avoid when connecting AI to business data'
-date: '2026-12-22T10:00:00.000Z'
+date: '2026-09-17'
+updated: '2026-12-22'
 description: 'What to get right before Claude or ChatGPT reads your business data through MCP: permissions, old figures, unclear names, cut-off lists and data leaks.'
 tags: ['mcp', 'ai agents', 'security', 'how-to']
 ---
