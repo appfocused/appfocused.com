@@ -1,18 +1,15 @@
 ---
-import { Image } from 'astro:assets';
 import portfolioInsights from '../assets/screens/portfolio-insights.png';
 import retrospawn from '../assets/screens/retrospawn.png';
+import BrowserWindow from '../components/BrowserWindow.astro';
 import Layout from '../layouts/Layout.astro';
 
-const image = {
-  widths: [480, 768, 1200, 1600, 2400],
-  sizes: '(min-width: 1240px) 1192px, 94vw'
-};
+const sizes = '(min-width: 560px) 520px, 92vw';
 ---
 
 <Layout
   title="Projects: RetroSpawn and Portfolio insights | Appfocused"
-  description="RetroSpawn, a team retrospective app, and a portfolio app that AI can read but not trade from. Both are our own projects."
+  description="RetroSpawn, a team retrospective app that AI agents can take part in, and a portfolio app that AI can read but not trade from. Both are our own projects."
 >
   <div class="wrap page-intro">
     <h1 class="heading-1">Featured projects</h1>
@@ -20,34 +17,45 @@ const image = {
       We try ideas on our own projects before we suggest them to anyone else.
       These are not client work, and the screens show sample data.
     </p>
+    <p class="principle">
+      <strong>One principle runs through both: bring your own AI agent.</strong>{' '}
+      The apps open their data and tools to the assistant you already use, such
+      as ChatGPT, Claude or Gemini.
+    </p>
   </div>
 
   <section class="section wrap project" id="retrospawn">
-    <Image
-      {...image}
-      class="box"
+    <BrowserWindow
+      {sizes}
       src={retrospawn}
-      data-morph="retrospawn"
+      morph="retrospawn"
+      address="retrospawn.app"
       loading="eager"
       alt="RetroSpawn voting screen: three groups of coloured notes, pixel hearts for votes left, and a countdown"
     />
-    <div class="columns">
+    <div class="text">
       <div>
         <p class="small">RetroSpawn</p>
-        <h2 class="heading-2">
-          Team retrospectives, styled like an arcade game
-        </h2>
+        <h2 class="heading-2">Team retrospectives that AI agents can join</h2>
       </div>
       <div class="text">
         <p>
           A retrospective is a meeting where a team looks back at its work and
-          picks what to change. In RetroSpawn, people add notes, group them,
-          vote with a limited number of hearts, and leave with a list of
-          actions.
+          picks what to change. People write the cards and vote. An AI agent can
+          take on the admin around them:
+        </p>
+        <ul>
+          <li>grouping similar cards into themes</li>
+          <li>logging the actions the team agrees</li>
+          <li>summing up the meeting</li>
+        </ul>
+        <p>
+          You choose the agent. It connects through the app’s own MCP tools. MCP
+          is an open standard that lets AI assistants use other software.
         </p>
         <p class="muted">
-          <strong>What it shows:</strong> software for a whole team at once,
-          with a look of its own.
+          <strong>What it shows:</strong> people and AI agents working in the
+          same app, each with their own part.
         </p>
         <p>
           <a href="https://retrospawn.app">Try it at retrospawn.app</a>
@@ -58,27 +66,34 @@ const image = {
 
   <section class="section section--band" id="portfolio-insights">
     <div class="wrap project">
-      <Image
-        {...image}
-        class="box"
+      <BrowserWindow
+        {sizes}
         src={portfolioInsights}
-        data-morph="portfolio-insights"
-        alt="Portfolio insights screen: a glowing chart of money put in against what it is worth, what moved it this month, and a chat answering questions about it"
+        morph="portfolio-insights"
+        address="Portfolio insights"
+        alt="Portfolio insights screen: key figures, a chart of money put in against worth, a map of holdings, what moved this month, and a chat answering questions about it"
       />
-      <div class="columns">
+      <div class="text">
         <div>
           <p class="small">Portfolio insights</p>
-          <h2 class="heading-2">Several investment accounts on one page</h2>
+          <h2 class="heading-2">Ask AI about all your investment accounts</h2>
         </div>
         <div class="text">
           <p>
-            Each account has its own website and its own way of showing results.
-            This brings them together and shows what went in, what it is worth
-            now, what moved it this month and what needs a look.
+            The app brings several accounts together, so you can ask one
+            question across all of them, such as “What drove my portfolio this
+            month?” The AI:
           </p>
+          <ul>
+            <li>explains what is behind a price move</li>
+            <li>picks out the news that affects what you hold</li>
+            <li>shows the answer quickly, as a chart or a few lines</li>
+            <li>sets out options for you to weigh up</li>
+          </ul>
           <p>
-            The AI can read the accounts but cannot trade. You can also ask it
-            questions, such as “What drove my portfolio this month?”
+            Ask in the app’s own chat, or connect the agent you already use.
+            Either way it can read the accounts but cannot trade, so every
+            decision stays with you.
           </p>
           <p class="muted">
             <strong>What it shows:</strong> AI connected to several outside
@@ -93,22 +108,30 @@ const image = {
 <style>
   .project {
     display: grid;
-    gap: var(--space-5);
-  }
-  .project :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .columns {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+    grid-template-columns: minmax(0, 520px);
     align-items: start;
-    gap: var(--space-4) var(--space-7);
+    gap: var(--space-5) var(--space-7);
+  }
+  @media (min-width: 920px) {
+    .project {
+      grid-template-columns: minmax(0, 520px) 1fr;
+    }
   }
   .text {
     display: grid;
     gap: var(--space-3);
+  }
+  .principle {
+    max-width: 640px;
+  }
+  ul {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: 20px;
+    list-style: disc;
+  }
+  li::marker {
+    color: var(--violet);
   }
   strong {
     font-weight: 600;

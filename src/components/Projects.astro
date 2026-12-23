@@ -1,53 +1,56 @@
 ---
-import { Image } from 'astro:assets';
 import portfolioInsights from '../assets/screens/portfolio-insights.png';
 import retrospawn from '../assets/screens/retrospawn.png';
+import BrowserWindow from './BrowserWindow.astro';
 
-const image = {
-  widths: [480, 768, 1160, 1600],
-  sizes: '(min-width: 1240px) 580px, (min-width: 920px) 47vw, 92vw'
-};
+const sizes = '(min-width: 1240px) 376px, (min-width: 700px) 46vw, 92vw';
 ---
 
 <section class="section" id="projects">
-  <div class="wrap">
-    <h2 class="heading-1">Featured projects</h2>
-    <div class="grid">
-      <figure>
-        <Image
-          {...image}
-          class="box"
-          src={retrospawn}
-          data-morph="retrospawn"
-          alt="RetroSpawn voting screen: three groups of coloured notes, pixel hearts for votes left, and a countdown"
-        />
-        <figcaption>
-          <h3 class="heading-3">RetroSpawn</h3>
-          <p class="muted">
-            Team retrospectives styled like an arcade game. Teams write cards
-            anonymously, group them, vote, and leave with actions that have
-            owners.{' '}
-            <a href="https://retrospawn.app">Try it at retrospawn.app</a>
-          </p>
-        </figcaption>
-      </figure>
-      <figure>
-        <Image
-          {...image}
-          class="box"
-          src={portfolioInsights}
-          data-morph="portfolio-insights"
-          alt="Portfolio insights screen: a glowing chart of money put in against what it is worth, what moved it this month, and a chat answering questions about it"
-        />
-        <figcaption>
-          <h3 class="heading-3">Portfolio insights</h3>
-          <p class="muted">
-            Several investment accounts on one page, showing what moved and what
-            needs a look. The AI can read the accounts but never trade.
-          </p>
-        </figcaption>
-      </figure>
+  <div class="wrap grid">
+    <div class="intro">
+      <h2 class="heading-1">Featured projects</h2>
+      <p>
+        <strong>Bring your own AI agent.</strong> Both apps open their data and
+        tools to the assistant you already use, such as ChatGPT, Claude or
+        Gemini.
+      </p>
     </div>
+    <figure>
+      <BrowserWindow
+        {sizes}
+        src={retrospawn}
+        morph="retrospawn"
+        address="retrospawn.app"
+        alt="RetroSpawn voting screen: three groups of coloured notes, pixel hearts for votes left, and a countdown"
+      />
+      <figcaption>
+        <h3 class="heading-3">RetroSpawn</h3>
+        <p class="muted">
+          Team retrospectives where AI agents take part. Through the app’s MCP
+          tools, an agent can group cards into themes, log the actions and sum
+          up the meeting.{' '}
+          <a href="https://retrospawn.app">Try it at retrospawn.app</a>
+        </p>
+      </figcaption>
+    </figure>
+    <figure>
+      <BrowserWindow
+        {sizes}
+        src={portfolioInsights}
+        morph="portfolio-insights"
+        address="Portfolio insights"
+        alt="Portfolio insights screen: key figures, a chart of money put in against worth, a map of holdings, what moved this month, and a chat answering questions about it"
+      />
+      <figcaption>
+        <h3 class="heading-3">Portfolio insights</h3>
+        <p class="muted">
+          Several investment accounts that AI can read but never trade. It
+          explains price moves, picks out the news that matters and sets out
+          options to weigh up.
+        </p>
+      </figcaption>
+    </figure>
     <p class="more">
       <a href="/projects/">More about both</a>
     </p>
@@ -57,19 +60,51 @@ const image = {
 <style>
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
     gap: 40px 32px;
-    margin-top: var(--space-6);
+  }
+  .grid > .more {
+    margin-top: 0;
+  }
+  @media (min-width: 700px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .intro,
+    .more {
+      grid-column: 1 / -1;
+    }
+  }
+  /* Heading and link on the left, the two windows beside them */
+  @media (min-width: 920px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto 1fr;
+      row-gap: var(--space-4);
+    }
+    .intro,
+    .more {
+      grid-column: 1;
+    }
+    .more {
+      grid-row: 2;
+    }
+    figure {
+      grid-row: 1 / 3;
+    }
   }
   figure {
     display: grid;
     gap: 18px;
     align-content: start;
   }
-  figure :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
+  .intro {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    max-width: 560px;
+  }
+  strong {
+    font-weight: 600;
   }
   figcaption {
     display: grid;
