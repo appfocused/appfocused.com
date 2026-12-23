@@ -1,4 +1,6 @@
 ---
+import { FOLDS } from '../scripts/paper-sheet';
+
 // Invented names and amounts
 const invoices = [
   { name: 'Harbour Café', days: 41, amount: 1240, ticked: true },
@@ -6,7 +8,7 @@ const invoices = [
   { name: 'Oakley Dental', days: 36, amount: 920, ticked: false }
 ];
 
-// What sits behind the screen, from the top panel of the sheet down
+// What sits behind the screen, from the top of the sheet down
 const layers = [
   {
     name: 'The agent’s plan',
@@ -54,7 +56,7 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
           class="button button--second"
           type="button"
           aria-expanded="false"
-          aria-controls="inside-layers"
+          aria-controls="inside-sheet"
         >
           Look inside this screen
         </button>
@@ -63,7 +65,7 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
           type="range"
           aria-label="Layers shown"
           min="0"
-          max={layers.length}
+          max={FOLDS}
           step="0.01"
           value="0"
           autocomplete="off"
@@ -92,20 +94,20 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
             </button>
           </div>
         </form>
-        <div class="layers" id="inside-layers">
-          {layers.map(({ name, items, code }, i) => (
-            <div class="layer" style={{ '--layer': i }}>
-              <div class="box front">
+        <div class="paper">
+          <div class="sheet" id="inside-sheet">
+            {layers.map(({ name, items, code }) => (
+              <div class="layer">
                 <h3>{name}</h3>
                 <ul class:list={{ code }}>
-                  {items.map((item, j) => (
-                    <li style={{ '--item': j }}>{item}</li>
+                  {items.map((item) => (
+                    <li>{item}</li>
                   ))}
                 </ul>
               </div>
-              <div class="box back" />
-            </div>
-          ))}
+            ))}
+          </div>
+          <div class="folded" aria-hidden="true" hidden />
         </div>
       </div>
     </div>
@@ -113,30 +115,37 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
 </section>
 
 <script>
+  import { FOLDS, paperSheet } from '../scripts/paper-sheet';
+
   const slider = document.querySelector<HTMLInputElement>('#look-inside')!;
   const stack = document.querySelector<HTMLElement>('.stack')!;
   const form = document.querySelector<HTMLFormElement>('#approval-example')!;
-  const names = [...stack.querySelectorAll('.layer h3')].map(
+  const paper = paperSheet(
+    stack.querySelector<HTMLElement>('.sheet')!,
+    stack.querySelector<HTMLElement>('.folded')!
+  );
+  const names = [...stack.querySelectorAll('.sheet h3')].map(
     (heading) => heading.textContent
   );
-
-  const layerCount = Number(slider.max);
+  // What can be read with no fold open, one and both
+  const views = [
+    'Screen only',
+    `Showing ${names[0]}`,
+    `Showing ${names.join(', ')}`
+  ];
   const inside = document.querySelector<HTMLButtonElement>('.inside button')!;
   const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const MS_PER_LAYER = 850;
+  const MS_PER_FOLD = 1500;
   let frame = 0;
   let target = 0;
 
-  // Shows the sheet unfolded this far, from 0 to the number of layers
+  // Shows the sheet unfolded this far, from 0 to the number of folds
   const unfoldTo = (open: number) => {
-    const shown = Math.round(open);
     slider.value = String(open);
-    slider.setAttribute(
-      'aria-valuetext',
-      shown ? `Showing ${names.slice(0, shown).join(', ')}` : 'Screen only'
-    );
+    slider.setAttribute('aria-valuetext', views[Math.round(open)]);
+    paper.unfold(open);
     stack.style.setProperty('--open', String(open));
-    // The layers cover the screen, so its controls wait until they are back
+    // The sheet covers the screen, so its controls wait until it is folded away
     form.inert = open > 0;
   };
   const setTarget = (open: number) => {
@@ -151,7 +160,7 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     const from = Number(slider.value);
     // Folding away is quicker than unfolding
     const speed = open > from ? 1 : 0.5;
-    const duration = Math.abs(open - from) * MS_PER_LAYER * speed;
+    const duration = Math.abs(open - from) * MS_PER_FOLD * speed;
     if (lessMotion.matches || duration === 0) return unfoldTo(open);
 
     let start = 0;
@@ -164,21 +173,21 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     frame = requestAnimationFrame(tick);
   };
 
-  inside.addEventListener('click', () => play(target > 0 ? 0 : layerCount));
+  inside.addEventListener('click', () => play(target > 0 ? 0 : FOLDS));
   slider.addEventListener('input', () => {
     cancelAnimationFrame(frame);
     const open = Number(slider.value);
     setTarget(open);
     unfoldTo(open);
   });
-  // The arrow keys go one whole layer at a time
+  // The arrow keys go one whole fold at a time
   slider.addEventListener('keydown', (event) => {
     const up = ['ArrowUp', 'ArrowRight'].includes(event.key);
     const down = ['ArrowDown', 'ArrowLeft'].includes(event.key);
     if (!up && !down) return;
     event.preventDefault();
     const next = up ? Math.floor(target + 1) : Math.ceil(target - 1);
-    play(Math.min(layerCount, Math.max(0, next)));
+    play(Math.min(FOLDS, Math.max(0, next)));
   });
 
   // Nothing is sent anywhere. Approving only changes what the example shows.
@@ -263,14 +272,14 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     }
   }
 
-  /* The screen, and a sheet that unfolds in front of it. --open runs from 0 to
-     3, and each panel of the sheet takes its own third. All of it happens
-     within the height of the screen. */
+  /* The screen, and a sheet of paper that unfolds in front of it. --open runs
+     from 0 to 2, one for each fold. All of it happens within the height of the
+     screen. The folding itself is in scripts/paper-sheet.ts. */
   .stack {
     --open: 0;
     position: relative;
-    perspective: 900px;
-    perspective-origin: 50% 20%;
+    perspective: 800px;
+    perspective-origin: 50% 30%;
   }
   .stack form {
     --back: min(var(--open), 1);
@@ -278,67 +287,46 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
       rotateX(calc(var(--back) * 7deg));
     opacity: calc(1 - var(--back) * 0.5);
   }
-  /* Its rows fade as the layers cover them. The title stays in view. */
+  /* Its rows fade as the sheet covers them. The title stays in view. */
   .stack form > :not(:first-child) {
-    opacity: calc(1 - var(--open) / 3);
+    opacity: calc(1 - var(--open) / 2);
   }
-  .layers {
+  .paper {
+    /* Paper is light in both themes */
+    color-scheme: light;
     position: absolute;
-    inset: 0;
-    padding: 0 20px 14px;
-    display: grid;
-    align-content: end;
+    inset: auto 18px 12px;
+    color: var(--text);
     pointer-events: none;
-    /* Held at an angle at first, and square to the visitor once unfolded */
-    --turned: calc(1 - var(--open) / 3);
     transform-style: preserve-3d;
-    transform: rotateY(calc(var(--turned) * -11deg))
-      rotateZ(calc(var(--turned) * -1.5deg));
   }
-  /* One panel. It starts folded up over the panel above, face down, and swings
-     towards the visitor on its top edge until it lies flat. */
-  .layer {
-    --out: clamp(0, var(--open) - var(--layer), 1);
-    --swing: clamp(0, var(--out) / 0.65, 1);
-    --eased: calc(var(--swing) * var(--swing) * (3 - 2 * var(--swing)));
-    position: relative;
-    transform-origin: 50% 0;
-    transform-style: preserve-3d;
-    transform: rotateX(calc((1 - var(--eased)) * 180deg));
+  .sheet {
+    opacity: 0;
   }
-  .front,
-  .back {
-    border-radius: 0;
-    backface-visibility: hidden;
-    opacity: min(1, var(--out) * 14);
-  }
-  .layer:first-child > * {
-    border-radius: 32px 8px 0 0;
-  }
-  .layer:last-child > * {
-    border-radius: 0 0 32px 8px;
-  }
-  .front {
-    --wash-at: 100% 100%;
-    padding: 13px 18px 14px;
+  .paper :global(.sheet) {
     display: grid;
+    grid-auto-rows: 1fr;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    /* The folds leave a mark: a dip on one side and a ridge on the other */
+    background:
+      linear-gradient(
+        transparent calc(100% / 3 - 9px),
+        rgb(64 38 120 / 0.13) calc(100% / 3 - 1px),
+        white calc(100% / 3),
+        transparent calc(100% / 3 + 7px),
+        transparent calc(200% / 3 - 9px),
+        rgb(64 38 120 / 0.13) calc(200% / 3 - 1px),
+        white calc(200% / 3),
+        transparent calc(200% / 3 + 7px)
+      ),
+      linear-gradient(160deg, #ffffff, #f1ebff);
+  }
+  .layer {
+    padding: 12px 18px;
+    display: grid;
+    align-content: center;
     gap: 8px;
-    box-shadow: 0 18px 36px -14px rgb(12 5 25 / 0.55);
-  }
-  .back {
-    --fill: var(--wash);
-    position: absolute;
-    inset: 0;
-    transform: rotateX(180deg);
-  }
-  /* The fold catches the light as the panel comes down */
-  .front::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--mint), transparent);
-    opacity: calc(var(--swing) * (1 - var(--out)) * 2.8);
   }
   .layer h3 {
     font: 600 17px/1.25 var(--font-body);
@@ -348,52 +336,89 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    perspective: 500px;
     font-size: 14px;
     line-height: 1.3;
-    text-align: center;
   }
-  /* Once the panel is down, its items open sideways, one after another */
   .layer li {
-    --turn: clamp(0, (var(--out) - 0.5 - var(--item) * 0.08) / 0.26, 1);
-    flex: 1 1 auto;
-    padding: 5px 8px;
+    padding: 4px 9px;
     border: 1px solid var(--line);
     border-radius: 8px 2px 8px 2px;
-    background: var(--ground);
-    transform-origin: 0 50%;
-    transform: rotateY(calc((1 - var(--turn)) * -90deg));
-    opacity: min(1, var(--turn) * 5);
   }
   .layer .code {
     font-family: var(--font-mono);
     font-size: 13px;
     color: var(--action);
   }
+
+  /* The folded sheet, in strips. The script makes and moves them. */
+  .folded {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .folded[hidden] {
+    display: none;
+  }
+  .folded :global(.strip) {
+    position: absolute;
+    inset: 0 0 auto;
+    transform-origin: 50% 0;
+    transform-style: preserve-3d;
+  }
+  .folded :global(.strip > *) {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+  .folded :global(.strip-front > .sheet) {
+    position: absolute;
+    opacity: 1;
+  }
+  .folded :global(.strip-back) {
+    border-inline: 1px solid var(--line);
+    background: linear-gradient(90deg, #e9e0fb, #f3eeff 40%, #e6dcfa);
+    transform: rotateX(180deg);
+    /* The back is the strip turned over, so its upper edge is at the bottom */
+    --shade-way: to top;
+  }
+  .folded :global(.strip > *::after) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      var(--shade-way, to bottom),
+      rgb(38 16 84 / var(--shade-upper, 0)),
+      rgb(38 16 84 / var(--shade-lower, 0))
+    );
+  }
+  .folded :global(.sheet-shadow) {
+    position: absolute;
+    inset-inline: 6px;
+    background: rgb(6 2 14 / 0.5);
+    filter: blur(16px);
+    transform: translate3d(0, 14px, -12px);
+  }
   @media (max-width: 560px) {
-    .layers {
-      padding-inline: 10px;
+    .paper {
+      inset-inline: 10px;
     }
-    .front {
-      padding: 10px 12px 12px;
+    .layer {
+      padding: 10px 12px;
     }
     .layer ul {
       font-size: 13px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .stack form,
-    .layers,
-    .layer,
-    .layer li {
+    .stack form {
       transform: none;
     }
-    .front {
-      opacity: var(--out);
-    }
-    .back,
-    .front::before {
+    .folded {
       display: none;
+    }
+    .sheet {
+      opacity: min(1, var(--open)) !important;
     }
   }
   form {
