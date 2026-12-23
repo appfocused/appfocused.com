@@ -6,7 +6,7 @@ const invoices = [
   { name: 'Oakley Dental', days: 36, amount: 920, ticked: false }
 ];
 
-// What sits behind the screen, in the order it flies out
+// What sits behind the screen, from the top panel of the sheet down
 const layers = [
   {
     name: 'The agent’s plan',
@@ -26,8 +26,8 @@ const layers = [
     name: 'The limits it works within',
     items: [
       'Reads invoices',
-      'Sends only what you approve',
-      'Never moves money'
+      'Never moves money',
+      'Sends only what you approve'
     ]
   }
 ];
@@ -49,18 +49,26 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
       </p>
     </div>
     <div class="example">
-      <label class="inside" for="look-inside">
-        <span>Look inside this screen</span>
+      <div class="inside">
+        <button
+          class="button button--second"
+          type="button"
+          aria-expanded="false"
+          aria-controls="inside-layers"
+        >
+          Look inside this screen
+        </button>
         <input
           id="look-inside"
           type="range"
+          aria-label="Layers shown"
           min="0"
           max={layers.length}
-          step="0.02"
+          step="0.01"
           value="0"
           autocomplete="off"
         />
-      </label>
+      </div>
       <div class="stack">
         <form class="box" id="approval-example" autocomplete="off">
           <div class="row">
@@ -84,15 +92,18 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
             </button>
           </div>
         </form>
-        <div class="layers">
+        <div class="layers" id="inside-layers">
           {layers.map(({ name, items, code }, i) => (
-            <div class="box layer" style={{ '--layer': i + 1 }}>
-              <h3>{name}</h3>
-              <ul class:list={{ code }}>
-                {items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
+            <div class="layer" style={{ '--layer': i }}>
+              <div class="box front">
+                <h3>{name}</h3>
+                <ul class:list={{ code }}>
+                  {items.map((item, j) => (
+                    <li style={{ '--item': j }}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="box back" />
             </div>
           ))}
         </div>
@@ -109,29 +120,66 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     (heading) => heading.textContent
   );
 
-  const separate = () => {
-    const open = Number(slider.value);
+  const layerCount = Number(slider.max);
+  const inside = document.querySelector<HTMLButtonElement>('.inside button')!;
+  const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const MS_PER_LAYER = 850;
+  let frame = 0;
+  let target = 0;
+
+  // Shows the sheet unfolded this far, from 0 to the number of layers
+  const unfoldTo = (open: number) => {
     const shown = Math.round(open);
-    stack.style.setProperty('--open', String(open));
-    // The layers cover the screen, so its controls wait until they are back
-    form.inert = open > 0;
+    slider.value = String(open);
     slider.setAttribute(
       'aria-valuetext',
       shown ? `Showing ${names.slice(0, shown).join(', ')}` : 'Screen only'
     );
+    stack.style.setProperty('--open', String(open));
+    // The layers cover the screen, so its controls wait until they are back
+    form.inert = open > 0;
   };
-  slider.addEventListener('input', separate);
+  const setTarget = (open: number) => {
+    target = open;
+    inside.setAttribute('aria-expanded', String(open > 0));
+    inside.textContent = open > 0 ? 'Fold it away' : 'Look inside this screen';
+  };
+
+  const play = (open: number) => {
+    cancelAnimationFrame(frame);
+    setTarget(open);
+    const from = Number(slider.value);
+    // Folding away is quicker than unfolding
+    const speed = open > from ? 1 : 0.5;
+    const duration = Math.abs(open - from) * MS_PER_LAYER * speed;
+    if (lessMotion.matches || duration === 0) return unfoldTo(open);
+
+    let start = 0;
+    const tick = (now: number) => {
+      start ||= now;
+      const progress = Math.min(1, (now - start) / duration);
+      unfoldTo(from + (open - from) * progress);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  };
+
+  inside.addEventListener('click', () => play(target > 0 ? 0 : layerCount));
+  slider.addEventListener('input', () => {
+    cancelAnimationFrame(frame);
+    const open = Number(slider.value);
+    setTarget(open);
+    unfoldTo(open);
+  });
   // The arrow keys go one whole layer at a time
   slider.addEventListener('keydown', (event) => {
     const up = ['ArrowUp', 'ArrowRight'].includes(event.key);
     const down = ['ArrowDown', 'ArrowLeft'].includes(event.key);
     if (!up && !down) return;
     event.preventDefault();
-    const open = Number(slider.value);
-    slider.value = String(up ? Math.floor(open + 1) : Math.ceil(open - 1));
-    separate();
+    const next = up ? Math.floor(target + 1) : Math.ceil(target - 1);
+    play(Math.min(layerCount, Math.max(0, next)));
   });
-  separate();
 
   // Nothing is sent anywhere. Approving only changes what the example shows.
   const boxes = [
@@ -192,7 +240,11 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     flex-wrap: wrap;
     align-items: center;
     gap: 4px var(--space-3);
-    font-weight: 600;
+  }
+  .inside .button {
+    min-height: var(--tap-min);
+    padding: 0 16px;
+    font-size: 16px;
   }
   .inside input {
     flex: 1 1 200px;
@@ -209,17 +261,14 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     }
   }
 
-  /* The screen, with three layers that fly out of it and land in front, one
-     above the other. --open runs from 0 to 3, and each layer takes its own
-     third. All of it happens within the height of the screen. */
+  /* The screen, and a sheet that unfolds in front of it. --open runs from 0 to
+     3, and each panel of the sheet takes its own third. All of it happens
+     within the height of the screen. */
   .stack {
+    --open: 0;
     position: relative;
-    perspective: 1400px;
-    transition: --open 0.45s cubic-bezier(0.3, 0, 0.1, 1);
-  }
-  /* While dragged, the layers move with the slider itself */
-  .inside:has(:active) + .stack {
-    transition: none;
+    perspective: 900px;
+    perspective-origin: 50% 20%;
   }
   .stack form {
     --back: min(var(--open), 1);
@@ -232,68 +281,117 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     opacity: calc(1 - var(--open) / 3);
   }
   .layers {
-    --step: 14px;
     position: absolute;
     inset: 0;
-    padding: 0 28px 16px;
+    padding: 0 20px 14px;
     display: grid;
     align-content: end;
-    gap: 10px;
     pointer-events: none;
+    /* Held at an angle at first, and square to the visitor once unfolded */
+    --turned: calc(1 - var(--open) / 3);
     transform-style: preserve-3d;
+    transform: rotateY(calc(var(--turned) * -11deg))
+      rotateZ(calc(var(--turned) * -1.5deg));
   }
+  /* One panel. It starts folded up over the panel above, face down, and swings
+     towards the visitor on its top edge until it lies flat. */
   .layer {
-    --out: clamp(0, var(--open) - var(--layer) + 1, 1);
-    --in: calc(1 - var(--out));
-    /* 0 at both ends of the flight and 1 halfway */
-    --arc: calc(var(--out) * var(--in) * 4);
-    --fill: var(--panel);
+    --out: clamp(0, var(--open) - var(--layer), 1);
+    --swing: clamp(0, var(--out) / 0.65, 1);
+    --eased: calc(var(--swing) * var(--swing) * (3 - 2 * var(--swing)));
+    position: relative;
+    transform-origin: 50% 0;
+    transform-style: preserve-3d;
+    transform: rotateX(calc((1 - var(--eased)) * 180deg));
+  }
+  .front,
+  .back {
+    border-radius: 0;
+    backface-visibility: hidden;
+    opacity: min(1, var(--out) * 14);
+  }
+  .layer:first-child > * {
+    border-radius: 32px 8px 0 0;
+  }
+  .layer:last-child > * {
+    border-radius: 0 0 32px 8px;
+  }
+  .front {
     --wash-at: 100% 100%;
-    padding: 14px 20px;
+    padding: 13px 18px 14px;
     display: grid;
-    gap: 6px;
+    gap: 8px;
     box-shadow: 0 18px 36px -14px rgb(12 5 25 / 0.55);
-    opacity: min(1, var(--out) * 3);
-    transform: translate3d(
-        calc((var(--layer) - 2) * var(--step) * var(--out)),
-        calc((1.5 - var(--layer)) * 60px * var(--in)),
-        calc(var(--layer) * 14px * var(--out) + var(--arc) * 170px)
-      )
-      rotateX(calc(var(--in) * -65deg)) rotateY(calc(var(--arc) * -14deg));
+  }
+  .back {
+    --fill: var(--wash);
+    position: absolute;
+    inset: 0;
+    transform: rotateX(180deg);
+  }
+  /* The fold catches the light as the panel comes down */
+  .front::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--mint), transparent);
+    opacity: calc(var(--swing) * (1 - var(--out)) * 2.8);
   }
   .layer h3 {
-    font: 600 18px/1.25 var(--font-body);
+    font: 600 17px/1.25 var(--font-body);
     letter-spacing: 0;
   }
   .layer ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 18px;
-    font-size: 15px;
-    line-height: 1.4;
-    color: var(--muted);
+    gap: 6px;
+    perspective: 500px;
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  /* Once the panel is down, its items open sideways, one after another */
+  .layer li {
+    --turn: clamp(0, (var(--out) - 0.5 - var(--item) * 0.08) / 0.26, 1);
+    flex: 1 1 auto;
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px 2px 8px 2px;
+    background: var(--ground);
+    transform-origin: 0 50%;
+    transform: rotateY(calc((1 - var(--turn)) * -90deg));
+    opacity: min(1, var(--turn) * 5);
   }
   .layer .code {
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: 13px;
     color: var(--action);
   }
   @media (max-width: 560px) {
     .layers {
-      --step: 4px;
-      padding-inline: 14px;
+      padding-inline: 10px;
     }
-    .layer {
-      padding: 12px 16px;
+    .front {
+      padding: 10px 12px 12px;
+    }
+    .layer ul {
+      font-size: 13px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .stack {
-      transition: none;
-    }
     .stack form,
-    .layer {
+    .layers,
+    .layer,
+    .layer li {
       transform: none;
+    }
+    .front {
+      opacity: var(--out);
+    }
+    .back,
+    .front::before {
+      display: none;
     }
   }
   form {

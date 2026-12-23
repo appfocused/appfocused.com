@@ -126,14 +126,6 @@ main:focus-visible {
   initial-value: transparent;
 }
 
-/* How far apart the layers of the approval example are. Registered as a number
-   so that it can animate. */
-@property --open {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
-}
-
 /* Box: a one-pixel edge that runs violet to mint, over a soft corner wash.
    Set --angle, --wash-at or --fill to vary it. */
 .box {
