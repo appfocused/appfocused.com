@@ -242,6 +242,8 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     gap: 4px var(--space-3);
   }
   .inside .button {
+    /* Fits either label, so the slider does not shift while it is dragged */
+    min-width: 216px;
     min-height: var(--tap-min);
     padding: 0 16px;
     font-size: 16px;
