@@ -8,7 +8,14 @@ const sizes = '(min-width: 1240px) 376px, (min-width: 700px) 46vw, 92vw';
 
 <section class="section" id="projects">
   <div class="wrap grid">
-    <h2 class="heading-1">Featured projects</h2>
+    <div class="intro">
+      <h2 class="heading-1">Featured projects</h2>
+      <p>
+        <strong>Bring your own AI agent.</strong> Both apps open their data and
+        tools to the assistant you already use, such as ChatGPT, Claude or
+        Gemini.
+      </p>
+    </div>
     <figure>
       <BrowserWindow
         {sizes}
@@ -20,9 +27,10 @@ const sizes = '(min-width: 1240px) 376px, (min-width: 700px) 46vw, 92vw';
       <figcaption>
         <h3 class="heading-3">RetroSpawn</h3>
         <p class="muted">
-          Team retrospectives styled like an arcade game. Teams write cards
-          anonymously, group them, vote, and leave with actions that have
-          owners. <a href="https://retrospawn.app">Try it at retrospawn.app</a>
+          Team retrospectives where AI agents take part. Through the app’s MCP
+          tools, an agent can group cards into themes, log the actions and sum
+          up the meeting.{' '}
+          <a href="https://retrospawn.app">Try it at retrospawn.app</a>
         </p>
       </figcaption>
     </figure>
@@ -32,13 +40,14 @@ const sizes = '(min-width: 1240px) 376px, (min-width: 700px) 46vw, 92vw';
         src={portfolioInsights}
         morph="portfolio-insights"
         address="Portfolio insights"
-        alt="Portfolio insights screen: a glowing chart of money put in against what it is worth, what moved it this month, and a chat answering questions about it"
+        alt="Portfolio insights screen: key figures, a chart of money put in against worth, a map of holdings, what moved this month, and a chat answering questions about it"
       />
       <figcaption>
         <h3 class="heading-3">Portfolio insights</h3>
         <p class="muted">
-          Several investment accounts on one page, showing what moved and what
-          needs a look. The AI can read the accounts but never trade.
+          Several investment accounts that AI can read but never trade. It
+          explains price moves, picks out the news that matters and sets out
+          options to weigh up.
         </p>
       </figcaption>
     </figure>
@@ -60,7 +69,7 @@ const sizes = '(min-width: 1240px) 376px, (min-width: 700px) 46vw, 92vw';
     .grid {
       grid-template-columns: 1fr 1fr;
     }
-    h2,
+    .intro,
     .more {
       grid-column: 1 / -1;
     }
@@ -72,7 +81,7 @@ const sizes = '(min-width: 1240px) 376px, (min-width: 700px) 46vw, 92vw';
       grid-template-rows: auto 1fr;
       row-gap: var(--space-4);
     }
-    h2,
+    .intro,
     .more {
       grid-column: 1;
     }
@@ -87,6 +96,15 @@ const sizes = '(min-width: 1240px) 376px, (min-width: 700px) 46vw, 92vw';
     display: grid;
     gap: 18px;
     align-content: start;
+  }
+  .intro {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    max-width: 560px;
+  }
+  strong {
+    font-weight: 600;
   }
   figcaption {
     display: grid;
