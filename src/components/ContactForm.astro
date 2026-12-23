@@ -23,6 +23,16 @@
       required
     ></textarea>
   </div>
+  <!-- Bots fill this in. The service marks their messages as possible spam. -->
+  <div class="trap" aria-hidden="true">
+    <label for="contact-website">Leave this empty</label>
+    <input
+      id="contact-website"
+      name="website"
+      autocomplete="off"
+      tabindex="-1"
+    />
+  </div>
   <div class="send">
     <button class="button" type="submit">
       Send
@@ -32,7 +42,7 @@
 </form>
 
 <script>
-  // The same service and fields as the form on the previous site
+  // https://github.com/vitkon/contact-form-service
   const ENDPOINT = '/api/email/send';
   const TIMEOUT_MS = 20_000;
 
@@ -43,7 +53,11 @@
   // The browser checks the fields first, so this only runs when they are valid
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const message = Object.fromEntries(new FormData(form));
+    const message = {
+      ...Object.fromEntries(new FormData(form)),
+      // Since the page opened. Bots tend to send at once.
+      seconds: Math.round(event.timeStamp / 1000)
+    };
 
     button.disabled = true;
     button.textContent = 'Sending';
@@ -114,6 +128,14 @@
   ::placeholder {
     color: var(--muted);
     opacity: 1;
+  }
+  /* Out of sight but not `display: none`, which some bots look for */
+  .trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .send {
     display: flex;
