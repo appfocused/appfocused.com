@@ -75,7 +75,7 @@ article img {
 .prose :not(pre) > code {
   padding: 2px 6px;
   border-radius: 4px;
-  background: var(--panel);
+  background: var(--code);
 }
 .prose pre {
   /* The highlighter sets its own colour inline */

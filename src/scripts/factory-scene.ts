@@ -15,13 +15,13 @@ const THEMES = {
     ground: '#0c0519'
   },
   light: {
-    sheet: '#7a45f0',
-    approved: '#006b55',
-    followed: '#1a0d33',
-    frame: '#6a45c8',
-    glass: '#a98bff',
+    sheet: '#7a35e0',
+    approved: '#00a37d',
+    followed: '#1d0a3a',
+    frame: '#3a0f7a',
+    glass: '#a88bea',
     ink: '#ffffff',
-    ground: '#fbf9ff'
+    ground: '#f7f5fd'
   }
 };
 
