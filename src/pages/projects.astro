@@ -1,13 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import portfolioInsights from '../assets/screens/portfolio-insights.png';
 import retrospawn from '../assets/screens/retrospawn.png';
+import BrowserWindow from '../components/BrowserWindow.astro';
 import Layout from '../layouts/Layout.astro';
 
-const image = {
-  widths: [480, 768, 1200, 1600, 2400],
-  sizes: '(min-width: 1240px) 1192px, 94vw'
-};
+const sizes = '(min-width: 560px) 520px, 92vw';
 ---
 
 <Layout
@@ -23,15 +20,15 @@ const image = {
   </div>
 
   <section class="section wrap project" id="retrospawn">
-    <Image
-      {...image}
-      class="box"
+    <BrowserWindow
+      {sizes}
       src={retrospawn}
-      data-morph="retrospawn"
+      morph="retrospawn"
+      address="retrospawn.app"
       loading="eager"
       alt="RetroSpawn voting screen: three groups of coloured notes, pixel hearts for votes left, and a countdown"
     />
-    <div class="columns">
+    <div class="text">
       <div>
         <p class="small">RetroSpawn</p>
         <h2 class="heading-2">
@@ -58,14 +55,14 @@ const image = {
 
   <section class="section section--band" id="portfolio-insights">
     <div class="wrap project">
-      <Image
-        {...image}
-        class="box"
+      <BrowserWindow
+        {sizes}
         src={portfolioInsights}
-        data-morph="portfolio-insights"
+        morph="portfolio-insights"
+        address="Portfolio insights"
         alt="Portfolio insights screen: a glowing chart of money put in against what it is worth, what moved it this month, and a chat answering questions about it"
       />
-      <div class="columns">
+      <div class="text">
         <div>
           <p class="small">Portfolio insights</p>
           <h2 class="heading-2">Several investment accounts on one page</h2>
@@ -93,18 +90,14 @@ const image = {
 <style>
   .project {
     display: grid;
-    gap: var(--space-5);
-  }
-  .project :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .columns {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+    grid-template-columns: minmax(0, 520px);
     align-items: start;
-    gap: var(--space-4) var(--space-7);
+    gap: var(--space-5) var(--space-7);
+  }
+  @media (min-width: 920px) {
+    .project {
+      grid-template-columns: minmax(0, 520px) 1fr;
+    }
   }
   .text {
     display: grid;

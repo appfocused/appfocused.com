@@ -1,0 +1,78 @@
+---
+// A screenshot in a small Mac browser window. It gives an idea of an app rather
+// than showing its details. The bar shows the address of an app that is public,
+// or else its name.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  address: string;
+  /** Same name on two pages: the window travels between them (page-morph.js) */
+  morph: string;
+  /** Width of the window on the page, for the image's `sizes` */
+  sizes: string;
+  loading?: 'lazy' | 'eager';
+}
+const { src, alt, address, morph, sizes, loading = 'lazy' } = Astro.props;
+---
+
+<div class="box window" data-morph={morph}>
+  <div class="bar" aria-hidden="true">
+    <span class="lights">
+      <i></i>
+      <i></i>
+      <i></i>
+    </span>
+    <span class="address">{address}</span>
+  </div>
+  <Image {src} {alt} {sizes} {loading} widths={[380, 520, 760, 1040, 1440]} />
+</div>
+
+<style>
+  .window {
+    overflow: hidden;
+    border-radius: 11px;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 50%) 1fr;
+    align-items: center;
+    height: 34px;
+    padding: 0 12px;
+  }
+  .lights {
+    display: flex;
+    gap: 7px;
+  }
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  i:nth-child(2) {
+    background: #febc2e;
+  }
+  i:nth-child(3) {
+    background: #28c840;
+  }
+  .address {
+    overflow: hidden;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: var(--ground);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 21px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
