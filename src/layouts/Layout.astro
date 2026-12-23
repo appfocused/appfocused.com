@@ -4,6 +4,7 @@ import '../styles/global.css';
 import AgentActivity from '../components/AgentActivity.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Header from '../components/Header.astro';
+import ThemeScript from '../components/ThemeScript.astro';
 import pageMorph from '../scripts/page-morph.js?raw';
 import { site, webMcpToken } from '../site';
 import { organization } from '../structured-data';
@@ -49,6 +50,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0c0519" />
+    <ThemeScript />
     <meta http-equiv="origin-trial" content={webMcpToken} />
     <link rel="canonical" href={url} />
     <meta property="og:type" content={type} />

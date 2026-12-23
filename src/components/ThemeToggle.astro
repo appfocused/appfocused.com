@@ -1,0 +1,68 @@
+---
+// The button names the theme it switches to. ThemeScript.astro sets data-theme
+// and handles the press.
+---
+
+<button class="theme-toggle" type="button">
+  <span class="to-light">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.5"></circle>
+      <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+    </svg>
+    <span class="label">Switch to light theme</span>
+  </span>
+  <span class="to-dark">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+    </svg>
+    <span class="label">Switch to dark theme</span>
+  </span>
+</button>
+
+<style>
+  button {
+    position: relative;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    padding: 0;
+    border: 1px solid var(--control);
+    border-radius: var(--corners-button);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--wash);
+  }
+  /* Without scripts there is no data-theme, and the button could do nothing */
+  :global(:root:not([data-theme])) button,
+  :global([data-theme='light']) .to-light,
+  :global([data-theme='dark']) .to-dark {
+    display: none;
+  }
+  /* These browsers only get the dark theme. See tokens.css. */
+  @supports not (color: light-dark(#000, #fff)) {
+    button {
+      display: none;
+    }
+  }
+  svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

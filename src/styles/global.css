@@ -18,6 +18,10 @@ html {
   color-scheme: dark;
   scroll-padding-top: var(--space-4);
 }
+/* Set by ThemeScript.astro when the visitor chooses light */
+html[data-theme='light'] {
+  color-scheme: light;
+}
 body {
   font: 400 17px/1.5 var(--font-body);
   color: var(--text);

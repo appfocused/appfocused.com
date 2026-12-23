@@ -30,7 +30,15 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [sitemap({ serialize: addLastChange })],
   // The default theme's comments are too faint on our code boxes
-  markdown: { shikiConfig: { theme: 'github-dark-high-contrast' } },
+  markdown: {
+    shikiConfig: {
+      themes: {
+        light: 'github-light-high-contrast',
+        dark: 'github-dark-high-contrast'
+      },
+      defaultColor: 'light-dark()'
+    }
+  },
   redirects: {
     // Pages on the previous site
     '/front-end-development': '/services/',

@@ -1,18 +1,41 @@
-/* Values from the Appfocused design system. Dark is the only theme. */
+/* Values from the Appfocused design system. Dark is the default theme. Each
+   colour is light-dark(light theme, dark theme). The ground colours are also in
+   Layout.astro and ThemeScript.astro, for the theme-color tag. */
 :root {
-  --ground: #0c0519; /* page background */
-  --band: #160b2d; /* full-width section that stands apart */
-  --panel: #190d33; /* fill of every box */
-  --wash: #2c1560; /* soft glow in one corner of a box, never a flat fill */
-  --text: #f6f1ff;
-  --muted: #bfb0dc;
-  --mint: #5ef7ce; /* approved, positive, or "press this" */
-  --on-mint: #0c0519;
-  --violet: #8f5bff; /* work in progress: shapes and lines, not small text */
-  --lilac: #a47bff; /* violet end of a box's gradient edge */
-  --line: #3d2b66; /* decorative hairlines */
-  --control: #8a6fc6; /* borders of fields and secondary buttons */
-  --loss: #ff8fb8; /* errors and negative values, always with words or a sign */
+  --ground: light-dark(#fbf9ff, #0c0519); /* page background */
+  --band: light-dark(
+    #f0eaff,
+    #160b2d
+  ); /* full-width section that stands apart */
+  --panel: light-dark(#f5f0ff, #190d33); /* fill of every box */
+  --wash: light-dark(
+    #ded0ff,
+    #2c1560
+  ); /* soft glow in one corner of a box, never a flat fill */
+  --text: light-dark(#1a0d33, #f6f1ff);
+  --muted: light-dark(#594a78, #bfb0dc);
+  --mint: light-dark(
+    #006b55,
+    #5ef7ce
+  ); /* approved, positive, or "press this" */
+  --on-mint: light-dark(#ffffff, #0c0519);
+  --violet: light-dark(
+    #7a45f0,
+    #8f5bff
+  ); /* work in progress: shapes and lines, not small text */
+  --lilac: light-dark(
+    #8a5cf0,
+    #a47bff
+  ); /* violet end of a box's gradient edge */
+  --line: light-dark(#d5c8ee, #3d2b66); /* decorative hairlines */
+  --control: light-dark(
+    #7d62b8,
+    #8a6fc6
+  ); /* borders of fields and secondary buttons */
+  --loss: light-dark(
+    #b3145a,
+    #ff8fb8
+  ); /* errors and negative values, always with words or a sign */
 
   --space-1: 4px;
   --space-2: 8px;
@@ -28,4 +51,24 @@
   /* Two large corners (top left, bottom right) and two small ones */
   --corners-box: 32px 8px 32px 8px;
   --corners-button: 14px 4px 14px 4px;
+}
+
+/* Browsers from before 2024 do not know light-dark(). They get the dark theme,
+   and ThemeToggle.astro hides the button. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --ground: #0c0519;
+    --band: #160b2d;
+    --panel: #190d33;
+    --wash: #2c1560;
+    --text: #f6f1ff;
+    --muted: #bfb0dc;
+    --mint: #5ef7ce;
+    --on-mint: #0c0519;
+    --violet: #8f5bff;
+    --lilac: #a47bff;
+    --line: #3d2b66;
+    --control: #8a6fc6;
+    --loss: #ff8fb8;
+  }
 }

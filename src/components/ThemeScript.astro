@@ -1,0 +1,40 @@
+---
+// Runs in the head before anything is drawn, so the wrong theme never shows.
+// Dark unless the visitor has chosen light. Must come after the theme-color tag.
+---
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    let theme = 'dark';
+
+    // Storage throws when the browser blocks it. A choice then lasts until the
+    // visitor leaves the page.
+    const read = () => {
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch {}
+      show();
+    };
+    const show = () => {
+      root.dataset.theme = theme;
+      themeColor.content = theme === 'light' ? '#fbf9ff' : '#0c0519';
+    };
+
+    read();
+    // Changed in another tab, or on a page the visitor then went back from
+    addEventListener('storage', read);
+    addEventListener('pageshow', read);
+
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.theme-toggle')) return;
+      theme = theme === 'light' ? 'dark' : 'light';
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {}
+      show();
+    });
+  })();
+</script>

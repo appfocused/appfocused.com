@@ -1,5 +1,6 @@
 ---
 import { menu } from '../site';
+import ThemeToggle from './ThemeToggle.astro';
 ---
 
 <header class="header wrap">
@@ -23,6 +24,7 @@ import { menu } from '../site';
       ))}
     </ul>
   </nav>
+  <ThemeToggle />
 </header>
 
 <style>
@@ -31,8 +33,10 @@ import { menu } from '../site';
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 4px 32px;
+  }
+  nav {
+    margin-left: auto;
   }
   .wordmark {
     font: 400 20px/1.2 var(--font-mono);
@@ -82,5 +86,17 @@ import { menu } from '../site';
     inset: auto 0 4px;
     height: 2px;
     background: var(--mint);
+  }
+  /* On phones the menu gets its own row, under the name and theme button */
+  @media (max-width: 640px) {
+    .header {
+      justify-content: space-between;
+      padding-top: 12px;
+    }
+    nav {
+      order: 1;
+      flex-basis: 100%;
+      margin-left: 0;
+    }
   }
 </style>
