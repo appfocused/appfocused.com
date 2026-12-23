@@ -1,11 +1,12 @@
 ---
 title: 'How to design AI approval screens that people actually read'
-date: '2026-12-22T16:00:00.000Z'
+date: '2026-08-13'
+updated: '2026-12-22'
 description: "People approve nearly everything an AI agent asks for. How to show less, show the right details, and keep a person's yes worth something."
 tags: ['ux', 'ai agents', 'approvals', 'how-to']
 ---
 
-_Looking back at 2025, written in December 2026._
+_Looking back at 2025._
 
 "There's always a person in the loop" was the standard reassurance of 2025. It's a good principle, and it can fail in a quiet way. The person is there, the screen is there, and they press Approve without reading.
 
@@ -68,4 +69,6 @@ Watch the time as well. If a batch of forty gets approved in three seconds, then
 
 ## Where to start
 
-Take the approval you have today and count last month's answers. If nobody ever said no, find out why. We design these screens and the rules behind them as part of our [AI factories](/services/#ai-factories) work. You can see the idea in our example of [an approval screen inside an AI chat](/blog/mcp-apps-interface-inside-ai-chat/), or [show us yours](/#contact).
+Take the approval you have today and count last month's answers. If nobody ever said no, find out why. We design these screens and the rules behind them as part of our [AI factories](/services/#ai-factories) work. [Show us yours](/#contact).
+
+Related: [an approval screen inside an AI chat](/blog/mcp-apps-interface-inside-ai-chat/).

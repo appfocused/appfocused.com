@@ -1,11 +1,12 @@
 ---
 title: 'What does an AI agent cost to run? A worked example'
-date: '2026-12-22T16:15:00.000Z'
+date: '2026-01-22'
+updated: '2026-12-22'
 description: "Why a ten-step agent costs far more than one question, how to estimate the bill before you build, and the cost that's usually bigger than the AI itself."
 tags: ['ai agents', 'costs', 'ai strategy']
 ---
 
-_Looking back at 2025, written in December 2026._
+_Looking back at 2025._
 
 In 2025 companies moved from trying agents to paying for them, and some of the bills were a surprise. One question to a model costs a fraction of a penny, so how expensive can an agent be?
 
@@ -21,7 +22,7 @@ Anthropic [reported in 2025](https://www.anthropic.com/engineering/multi-agent-r
 
 ## A worked example
 
-Say an agent starts with 5,000 tokens of instructions and tools. Each step adds 1,000 tokens, of which 300 are written by the model. It takes ten steps. We've used the [December 2026 prices](https://platform.claude.com/docs/en/about-claude/pricing) for Claude Sonnet 5.6: 2 dollars per million tokens read and 10 dollars per million written.
+Say an agent starts with 5,000 tokens of instructions and tools. Each step adds 1,000 tokens, of which 300 are written by the model. It takes ten steps. To keep the sum simple, let's say the model costs 2 dollars per million tokens read and 10 dollars per million written. Prices change often, so put in the ones from your provider's page, such as [Anthropic's](https://platform.claude.com/docs/en/about-claude/pricing).
 
 |                             | Tokens read                     | Tokens written | Cost per job |
 | --------------------------- | ------------------------------- | -------------- | ------------ |
@@ -31,7 +32,7 @@ Say an agent starts with 5,000 tokens of instructions and tools. Each step adds 
 
 The agent did ten steps and cost seventeen times as much as one question. Reading made up most of that.
 
-Caching means that the service remembers the part that hasn't changed since the last step, and charges much less to read it again. It cut this example by about two thirds. It's often a small change to the code, so ask whether it's switched on.
+Caching means that the service remembers the part that hasn't changed since the last step, and charges much less to read it again. If storing a million tokens costs $2.50 and reading them again costs 10 cents, it cuts this example by about two thirds. It's often a small change to the code, so ask whether it's switched on.
 
 At 1,000 jobs a month, that's between 70 and 220 dollars. Your own numbers will differ, so measure ten real jobs before you trust any estimate, including this one.
 

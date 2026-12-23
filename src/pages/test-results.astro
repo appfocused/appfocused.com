@@ -1,0 +1,22 @@
+---
+import { Content } from '../data/test-results.md';
+import Layout from '../layouts/Layout.astro';
+import '../styles/article.css';
+---
+
+<Layout
+  title="Test results behind our articles | Appfocused"
+  description="Timings and checks behind our articles, run on 22 December 2026: React, Canvas and egui, WebMCP in Chrome, MCP Apps, MCP without sessions and more."
+>
+  <article class="wrap">
+    <header>
+      <h1 class="heading-1">Test results</h1>
+      <p class="small">
+        Run on <time datetime="2026-12-22">22 December 2026</time>
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Layout>

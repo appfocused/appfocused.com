@@ -1,11 +1,12 @@
 ---
-title: "Why AI gets your company’s facts wrong, and how to fix it"
-date: '2026-12-22T15:00:00.000Z'
+title: 'Why AI gets your company’s facts wrong, and how to fix it'
+date: '2025-09-09'
+updated: '2026-12-22'
 description: 'A model has never read your price list. How retrieval (RAG) gives AI your own documents, why it still fails, and how to test whether an answer came from them.'
 tags: ['rag', 'ai assistants', 'data quality', 'how-to']
 ---
 
-_Looking back at 2023, written in December 2026._
+_Looking back at 2023._
 
 In 2023 many businesses gave a chatbot its first try, asked about their own company, and got a confident answer that was wrong. The model had a good idea of what a returns policy usually says. It had never seen theirs.
 
@@ -49,7 +50,7 @@ When an answer is wrong, look at what the search returned before you change anyt
 
 ## Some facts shouldn't come from documents
 
-Stock levels, order status and account balances change all day. Don't put them in a document at all. Give the assistant a tool that looks up the live figure, and make the tool say when the figure was updated. Our post on [MCP server mistakes](/blog/mcp-server-mistakes/) covers that side.
+Stock levels, order status and account balances change all day. Don't put them in a document at all. Give the assistant a tool that looks up the live figure, and make the tool say when the figure was updated. Related: [MCP server mistakes to avoid](/blog/mcp-server-mistakes/).
 
 Permissions matter too. If the assistant can search the HR folder, then so can everyone who uses it. Filter the search by who is asking, before the model sees anything.
 
