@@ -6,14 +6,14 @@ const invoices = [
   { name: 'Oakley Dental', days: 36, amount: 920, ticked: false }
 ];
 
-// What sits behind the screen, front to back
+// What sits behind the screen, in the order it flies out
 const layers = [
   {
     name: 'The agent’s plan',
     items: [
-      'Find invoices over 30 days late',
-      'Check for new payments',
-      'Write the reminders',
+      'Find late invoices',
+      'Check payments',
+      'Write reminders',
       'Ask a person'
     ]
   },
@@ -25,7 +25,7 @@ const layers = [
   {
     name: 'The limits it works within',
     items: [
-      'Reads invoices and payments',
+      'Reads invoices',
       'Sends only what you approve',
       'Never moves money'
     ]
@@ -84,16 +84,18 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
             </button>
           </div>
         </form>
-        {layers.map(({ name, items, code }, i) => (
-          <div class="box layer" style={{ '--layer': i + 1 }}>
-            <h3>{name}</h3>
-            <ul class:list={{ code }}>
-              {items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div class="layers">
+          {layers.map(({ name, items, code }, i) => (
+            <div class="box layer" style={{ '--layer': i + 1 }}>
+              <h3>{name}</h3>
+              <ul class:list={{ code }}>
+                {items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </div>
@@ -102,6 +104,7 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
 <script>
   const slider = document.querySelector<HTMLInputElement>('#look-inside')!;
   const stack = document.querySelector<HTMLElement>('.stack')!;
+  const form = document.querySelector<HTMLFormElement>('#approval-example')!;
   const names = [...stack.querySelectorAll('.layer h3')].map(
     (heading) => heading.textContent
   );
@@ -110,6 +113,8 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     const open = Number(slider.value);
     const shown = Math.round(open);
     stack.style.setProperty('--open', String(open));
+    // The layers cover the screen, so its controls wait until they are back
+    form.inert = open > 0;
     slider.setAttribute(
       'aria-valuetext',
       shown ? `Showing ${names.slice(0, shown).join(', ')}` : 'Screen only'
@@ -129,7 +134,6 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
   separate();
 
   // Nothing is sent anywhere. Approving only changes what the example shows.
-  const form = document.querySelector<HTMLFormElement>('#approval-example')!;
   const boxes = [
     ...form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')
   ];
@@ -205,38 +209,57 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     }
   }
 
-  /* The screen with three layers behind it. --open runs from 0 to 3, and each
-     layer slides out from under the one in front during its own third. */
+  /* The screen, with three layers that fly out of it and land in front, one
+     above the other. --open runs from 0 to 3, and each layer takes its own
+     third. All of it happens within the height of the screen. */
   .stack {
-    --height: 128px;
-    --tilt: calc(min(var(--open), 1) * 1deg);
-    transform: perspective(1500px) rotateX(calc(var(--tilt) * 9))
-      rotateY(calc(var(--tilt) * -9));
-    transform-origin: 50% 0;
-    transform-style: preserve-3d;
-    transition: --open 0.25s ease-out;
+    position: relative;
+    perspective: 1400px;
+    transition: --open 0.45s cubic-bezier(0.3, 0, 0.1, 1);
   }
   /* While dragged, the layers move with the slider itself */
   .inside:has(:active) + .stack {
     transition: none;
   }
-  /* On its own plane in front, so that hidden layers never cover its buttons */
   .stack form {
-    transform: translateZ(0);
+    --back: min(var(--open), 1);
+    transform: translateZ(calc(var(--back) * -70px))
+      rotateX(calc(var(--back) * 7deg));
+    opacity: calc(1 - var(--back) * 0.5);
   }
-  .layer {
-    pointer-events: none;
-    --out: clamp(0, var(--open) - var(--layer) + 1, 1);
-    --fill: var(--panel);
-    --wash-at: 100% 100%;
-    height: var(--height);
-    margin-top: calc((var(--out) - 1) * var(--height));
-    padding: 0 clamp(18px, 2.4vw, 32px) 16px;
+  /* Its rows fade as the layers cover them. The title stays in view. */
+  .stack form > :not(:first-child) {
+    opacity: calc(1 - var(--open) / 3);
+  }
+  .layers {
+    --step: 14px;
+    position: absolute;
+    inset: 0;
+    padding: 0 28px 16px;
     display: grid;
     align-content: end;
-    gap: 8px;
-    transform: translateZ(calc(var(--layer) * (-1px - var(--open) * 12px)));
-    opacity: min(1, var(--out) * 4);
+    gap: 10px;
+    pointer-events: none;
+    transform-style: preserve-3d;
+  }
+  .layer {
+    --out: clamp(0, var(--open) - var(--layer) + 1, 1);
+    --in: calc(1 - var(--out));
+    /* 0 at both ends of the flight and 1 halfway */
+    --arc: calc(var(--out) * var(--in) * 4);
+    --fill: var(--panel);
+    --wash-at: 100% 100%;
+    padding: 14px 20px;
+    display: grid;
+    gap: 6px;
+    box-shadow: 0 18px 36px -14px rgb(12 5 25 / 0.55);
+    opacity: min(1, var(--out) * 3);
+    transform: translate3d(
+        calc((var(--layer) - 2) * var(--step) * var(--out)),
+        calc((1.5 - var(--layer)) * 60px * var(--in)),
+        calc(var(--layer) * 14px * var(--out) + var(--arc) * 170px)
+      )
+      rotateX(calc(var(--in) * -65deg)) rotateY(calc(var(--arc) * -14deg));
   }
   .layer h3 {
     font: 600 18px/1.25 var(--font-body);
@@ -256,14 +279,21 @@ const total = invoices.reduce((sum, i) => sum + (i.ticked ? i.amount : 0), 0);
     color: var(--action);
   }
   @media (max-width: 560px) {
-    .stack {
-      --height: 168px;
+    .layers {
+      --step: 4px;
+      padding-inline: 14px;
+    }
+    .layer {
+      padding: 12px 16px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .stack {
-      transform: none;
       transition: none;
+    }
+    .stack form,
+    .layer {
+      transform: none;
     }
   }
   form {
