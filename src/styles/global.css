@@ -29,13 +29,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a {
-  color: var(--mint);
+  color: var(--action);
 }
 a:hover {
   color: var(--text);
 }
 :focus-visible {
-  outline: 3px solid var(--text);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 /* The skip link moves focus here. A ring around the whole page says nothing. */
@@ -178,27 +178,27 @@ main:focus-visible {
   padding: 0 28px;
   border: 1px solid transparent;
   border-radius: var(--corners-button);
-  background: var(--mint);
-  color: var(--on-mint);
+  background: var(--action);
+  color: var(--on-action);
   font: 600 17px/1.2 var(--font-body);
   text-decoration: none;
   cursor: pointer;
 }
 .button:hover {
   background: var(--text);
-  color: var(--on-mint);
+  color: var(--on-action);
 }
 .button--second {
   background: transparent;
   border-color: var(--control);
   color: var(--text);
 }
-.button--on-mint {
-  background: var(--on-mint);
+.button--on-action {
+  background: var(--on-action);
   color: var(--text);
 }
 .button--second:hover,
-.button--on-mint:hover {
+.button--on-action:hover {
   background: var(--wash);
   color: var(--text);
 }

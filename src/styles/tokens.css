@@ -2,40 +2,31 @@
    colour is light-dark(light theme, dark theme). The ground colours are also in
    Layout.astro and ThemeScript.astro, for the theme-color tag. */
 :root {
-  --ground: light-dark(#fbf9ff, #0c0519); /* page background */
-  --band: light-dark(
-    #f0eaff,
-    #160b2d
-  ); /* full-width section that stands apart */
-  --panel: light-dark(#f5f0ff, #190d33); /* fill of every box */
-  --wash: light-dark(
-    #ded0ff,
-    #2c1560
-  ); /* soft glow in one corner of a box, never a flat fill */
-  --text: light-dark(#1a0d33, #f6f1ff);
-  --muted: light-dark(#594a78, #bfb0dc);
-  --mint: light-dark(
-    #006b55,
-    #5ef7ce
-  ); /* approved, positive, or "press this" */
-  --on-mint: light-dark(#ffffff, #0c0519);
-  --violet: light-dark(
-    #7a45f0,
-    #8f5bff
-  ); /* work in progress: shapes and lines, not small text */
-  --lilac: light-dark(
-    #8a5cf0,
-    #a47bff
-  ); /* violet end of a box's gradient edge */
-  --line: light-dark(#d5c8ee, #3d2b66); /* decorative hairlines */
-  --control: light-dark(
-    #7d62b8,
-    #8a6fc6
-  ); /* borders of fields and secondary buttons */
-  --loss: light-dark(
-    #b3145a,
-    #ff8fb8
-  ); /* errors and negative values, always with words or a sign */
+  --ground: light-dark(#f7f5fd, #0c0519); /* page background */
+  /* full-width section that stands apart */
+  --band: light-dark(#ebe5fa, #160b2d);
+  --panel: light-dark(#ffffff, #190d33); /* fill of every box */
+  /* soft glow in one corner of a box, never a flat fill */
+  --wash: light-dark(#ece2ff, #2c1560);
+  --code: light-dark(#ebe5fa, #190d33); /* behind code within a sentence */
+  --text: light-dark(#1d0a3a, #f6f1ff);
+  --muted: light-dark(#5a4a78, #bfb0dc);
+  /* "press this": buttons, links and the contact section. Violet in the light
+     theme, and the same mint as approvals in the dark one. */
+  --action: light-dark(#5a00c2, #5ef7ce);
+  --on-action: light-dark(#ffffff, #0c0519);
+  --focus: light-dark(#7a35e0, #f6f1ff);
+  --mint: light-dark(#00a37d, #5ef7ce); /* approved: shapes and lines */
+  --mint-text: light-dark(#00755a, #5ef7ce); /* approved: small text */
+  /* work in progress: shapes and lines, not small text */
+  --violet: light-dark(#7a35e0, #8f5bff);
+  /* violet end of a box's gradient edge */
+  --lilac: light-dark(#7a35e0, #a47bff);
+  --line: light-dark(#d3c8ea, #3d2b66); /* decorative hairlines */
+  /* borders of fields and secondary buttons */
+  --control: light-dark(#7d62b8, #8a6fc6);
+  /* errors and negative values, always with words or a sign */
+  --loss: light-dark(#b3145a, #ff8fb8);
 
   --space-1: 4px;
   --space-2: 8px;
@@ -63,8 +54,12 @@
     --wash: #2c1560;
     --text: #f6f1ff;
     --muted: #bfb0dc;
+    --code: #190d33;
+    --action: #5ef7ce;
+    --on-action: #0c0519;
+    --focus: #f6f1ff;
     --mint: #5ef7ce;
-    --on-mint: #0c0519;
+    --mint-text: #5ef7ce;
     --violet: #8f5bff;
     --lilac: #a47bff;
     --line: #3d2b66;
