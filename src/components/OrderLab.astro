@@ -1,0 +1,715 @@
+---
+import { Code } from 'astro:components';
+import source from '../scripts/order-run.ts?raw';
+
+// `x` and `y` are percentages of the map: on wide screens, then on phones
+const places = [
+  { id: 'inbox', name: 'Email', at: [5, 50, 15.5, 9] },
+  { id: 'reader', name: 'Read', kind: 'agent', at: [19, 50, 50, 9] },
+  { id: 'aside', name: 'Set aside', kind: 'person', at: [19, 86, 84.5, 9] },
+  { id: 'planner', name: 'Plan', kind: 'agent', at: [33.5, 50, 50, 29.5] },
+  { id: 'stock', name: 'Stock', at: [50, 14, 16, 50] },
+  { id: 'prices', name: 'Price', kind: 'agent', at: [50, 50, 50, 50] },
+  { id: 'credit', name: 'Credit', at: [50, 86, 84, 50] },
+  {
+    id: 'checker',
+    name: 'Double-check',
+    kind: 'agent',
+    at: [66.5, 50, 50, 70.5]
+  },
+  { id: 'person', name: 'You approve', kind: 'person', at: [81, 50, 26, 91] },
+  { id: 'orders', name: 'Order placed', at: [95, 50, 74, 91] }
+];
+const routes = [
+  'inbox-reader',
+  'reader-aside',
+  'reader-planner',
+  'planner-stock',
+  'planner-prices',
+  'planner-credit',
+  'stock-checker',
+  'prices-checker',
+  'credit-checker',
+  'checker-person',
+  'person-orders'
+];
+const rows = [
+  { place: 'reader', name: 'Read the email' },
+  { place: 'planner', name: 'Plan the work' },
+  { place: 'stock', name: 'Check stock' },
+  { place: 'prices', name: 'Write the price' },
+  { place: 'credit', name: 'Check credit' },
+  { place: 'checker', name: 'Check the draft' },
+  { place: 'person', name: 'Person approves' },
+  { place: 'orders', name: 'Create the order' }
+];
+// The order as its customer's supplier would see it
+const checks = [
+  { place: 'reader', name: 'Order' },
+  { place: 'stock', name: 'Stock' },
+  { place: 'prices', name: 'Price' },
+  { place: 'credit', name: 'Credit' },
+  { place: 'checker', name: 'Double-check' },
+  { place: 'person', name: 'Your team' }
+];
+const faults = [
+  { id: 'stock', name: 'The stock system goes down' },
+  { id: 'price', name: 'The AI gets a price wrong' },
+  { id: 'email', name: 'A scam email arrives' },
+  { id: 'crash', name: 'A computer crashes' }
+];
+
+// The functions are cut from the script that runs, so they are always the same
+const functionNamed = (name: string) => {
+  const start = source.indexOf(`export async function ${name}`);
+  return source
+    .slice(start, source.indexOf('\n}\n', start) + 2)
+    .replace('export ', '');
+};
+const code = [
+  { id: 'none', name: 'processOrder' },
+  { id: 'stock', name: 'readStock' },
+  { id: 'price', name: 'checkDraft' },
+  { id: 'email', name: 'readEmail' },
+  { id: 'crash', name: 'step' }
+];
+---
+
+<section class="section section--band" id="break-it">
+  <div class="wrap">
+    <div class="copy">
+      <h2 class="heading-1">Go on, try to break it</h2>
+      <p class="lead">
+        AI makes mistakes, systems go down and scam emails arrive. We plan for
+        that before your business depends on it. Pick a problem and see what
+        happens to the order.
+      </p>
+    </div>
+
+    <div class="lab box">
+      <div class="bar">
+        <div class="faults" role="group" aria-label="Ways to break it">
+          {faults.map(({ id, name }) => (
+            <button type="button" data-fault={id} aria-pressed="false">
+              {name}
+            </button>
+          ))}
+        </div>
+        <div class="tools">
+          <button
+            type="button"
+            class="engineers"
+            aria-expanded="false"
+            aria-controls="lab-evidence"
+          >
+            For engineers
+          </button>
+          <button type="button" class="pause">
+            Pause
+          </button>
+        </div>
+      </div>
+
+      <div class="map" aria-hidden="true">
+        <svg>
+          {routes.map((route) => (
+            <path data-route={route} />
+          ))}
+          <g class="packets" />
+        </svg>
+        {places.map(({ id, name, kind, at }) => (
+          <div
+            class:list={['place', kind]}
+            data-place={id}
+            style={`--x:${at[0]}%;--y:${at[1]}%;--px:${at[2]}%;--py:${at[3]}%`}
+          >
+            <strong>{name}</strong>
+            <span />
+          </div>
+        ))}
+      </div>
+
+      <div class="story">
+        <p role="status">
+          Orders arrive by email. AI agents prepare them, and a person approves.
+        </p>
+        <dl>
+          <div>
+            <dt>Orders placed</dt>
+            <dd data-count="done">0</dd>
+          </div>
+          <div>
+            <dt>Set aside</dt>
+            <dd data-count="aside">0</dd>
+          </div>
+          <div>
+            <dt>Mistakes sent out</dt>
+            <dd data-count="wrong">0</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="business">
+        <div class="order" aria-hidden="true">
+          <div class="order-head">
+            <h3></h3>
+            <span class="order-total"></span>
+          </div>
+          <ul>
+            {checks.map(({ place, name }) => (
+              <li data-check={place}>
+                <i />
+                <span>{name}</span>
+                <b />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="stakes">
+          <div>
+            <h3 data-stake="without-title"></h3>
+            <p data-stake="without"></p>
+          </div>
+          <div>
+            <h3 data-stake="instead-title"></h3>
+            <p data-stake="instead"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="evidence" id="lab-evidence" hidden>
+        <div class="trace" aria-hidden="true">
+          <p class="title">
+            <b></b> <span></span>
+          </p>
+          <div class="rows">
+            {rows.map(({ place, name }) => (
+              <div class="line" data-row={place}>
+                <span>{name}</span>
+                <div class="time" />
+              </div>
+            ))}
+            <div class="cuts" />
+          </div>
+        </div>
+        <div class="code">
+          <p class="title">
+            <b></b>
+            <a href="https://github.com/appfocused/appfocused.com/blob/master/src/scripts/order-run.ts">
+              Source on GitHub
+            </a>
+          </p>
+          {code.map(({ id, name }) => (
+            <div data-code={id} data-name={name} hidden={id !== 'none'}>
+              <Code
+                code={functionNamed(name)}
+                lang="ts"
+                themes={{
+                  light: 'github-light-high-contrast',
+                  dark: 'github-dark-high-contrast'
+                }}
+                defaultColor="light-dark()"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/order-lab';
+</script>
+
+<style>
+  .section {
+    padding-block: clamp(40px, 4.5vw, 64px);
+  }
+  .copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 64px;
+    margin-bottom: 26px;
+  }
+  h2 {
+    flex: 1 1 380px;
+  }
+  .lead {
+    flex: 1.25 1 420px;
+    font-size: 18px;
+  }
+  .lab {
+    --fill: var(--ground);
+    --gap: 22px;
+    overflow: hidden;
+  }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 14px var(--gap);
+  }
+  .faults {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  button {
+    min-height: var(--tap-min);
+    padding: 6px 15px;
+    border: 1px solid var(--control);
+    border-radius: 10px 3px 10px 3px;
+    background: none;
+    color: var(--text);
+    font: 500 15px/1.2 var(--font-body);
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--wash);
+  }
+  .faults [aria-pressed='true'] {
+    border-color: var(--loss);
+    background: color-mix(in srgb, var(--loss) 16%, transparent);
+  }
+
+  /* The map */
+  .map {
+    position: relative;
+    height: 212px;
+    background: radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 18px
+      18px;
+    border-block: 1px solid var(--line);
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  path {
+    fill: none;
+    stroke: var(--control);
+    stroke-width: 1.5;
+    opacity: 0.55;
+  }
+  path[data-open] {
+    stroke: var(--loss);
+    stroke-dasharray: 3 7;
+    opacity: 1;
+  }
+  .packets :global(path) {
+    fill: none;
+    stroke: var(--packet);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 34 2000;
+    opacity: 0.8;
+  }
+  .packets :global(rect) {
+    fill: var(--packet);
+  }
+  .packets :global(g) {
+    --packet: var(--violet);
+  }
+  .packets :global(g[data-watched]) {
+    --packet: var(--text);
+  }
+  .packets :global(g[data-good]) {
+    --packet: var(--mint);
+  }
+  .packets :global(g[data-bad]) {
+    --packet: var(--loss);
+  }
+  .place {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 116px;
+    height: 50px;
+    margin: -25px -58px;
+    display: grid;
+    align-content: center;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 14px 4px 14px 4px;
+    background: var(--panel);
+    font-size: 15px;
+    line-height: 1.25;
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+  .place strong {
+    font-weight: 600;
+  }
+  .place span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .place span:empty {
+    display: none;
+  }
+  .place[data-busy] {
+    border-color: var(--lit, var(--control));
+    box-shadow: 0 0 26px -4px var(--lit, var(--control));
+  }
+  .agent {
+    --lit: var(--violet);
+  }
+  .person {
+    --lit: var(--mint);
+  }
+  .place[data-trouble] {
+    --lit: var(--loss);
+    border-color: var(--loss);
+    box-shadow: 0 0 26px -4px var(--loss);
+  }
+  .place[data-trouble] span {
+    color: var(--loss);
+  }
+  /* The boxes at the two ends stay inside the map */
+  [data-place='inbox'] {
+    width: 84px;
+    margin-inline: -42px;
+  }
+  [data-place='orders'] {
+    width: 106px;
+    margin-inline: -62px -44px;
+  }
+
+  .story {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 32px;
+    min-height: 74px;
+    padding: 10px var(--gap);
+    border-bottom: 1px solid var(--line);
+  }
+  .story p {
+    flex: 1 1 420px;
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+  dl {
+    margin: 0;
+    display: flex;
+    gap: 24px;
+  }
+  dt {
+    white-space: nowrap;
+  }
+  dl div {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  dt {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    font: 400 24px/1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .evidence {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .evidence > * {
+    min-width: 0;
+    height: 268px;
+    padding: 14px var(--gap) 0;
+  }
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 14px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .title b {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .code {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--line);
+    padding-right: 0;
+  }
+  .code .title {
+    padding-right: var(--gap);
+  }
+  .code .title b {
+    font-family: var(--font-mono);
+    font-weight: 400;
+  }
+  .code > div {
+    min-height: 0;
+    flex: 1;
+  }
+  .code [hidden] {
+    display: none;
+  }
+  .code :global(pre) {
+    height: 100%;
+    margin: 0;
+    padding-bottom: 14px;
+    overflow: auto;
+    background: none !important;
+    font: 13px/1.55 var(--font-mono);
+    scrollbar-width: thin;
+    scrollbar-color: var(--control) transparent;
+  }
+  .code :global(.line) {
+    display: inline-block;
+    min-width: 100%;
+    padding-right: 12px;
+  }
+  .code :global(.line[data-hot]) {
+    background: color-mix(in srgb, var(--mint) 20%, transparent);
+  }
+
+  .evidence[hidden],
+  .business[hidden] {
+    display: none;
+  }
+  .tools {
+    display: flex;
+    margin-left: auto;
+  }
+  .tools button {
+    padding-inline: 10px;
+    border-color: transparent;
+    color: var(--muted);
+  }
+
+  /* The order, and what is at stake */
+  .business {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .business > * {
+    min-width: 0;
+    min-height: 268px;
+    padding: 18px var(--gap);
+  }
+  .business h3 {
+    font: 400 24px/1.2 var(--font-display);
+    letter-spacing: -0.04em;
+  }
+  .order-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 16px;
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .order li {
+    display: grid;
+    grid-template-columns: 20px 116px 1fr;
+    align-items: center;
+    min-height: 32px;
+    color: var(--muted);
+  }
+  .order li b {
+    font-weight: 500;
+    color: var(--text);
+  }
+  .order li i {
+    width: 10px;
+    height: 13px;
+    border: 1px solid var(--control);
+    border-radius: 4px 1px 4px 1px;
+    transition: background-color 0.3s;
+  }
+  .order [data-state='busy'] i {
+    border-color: var(--violet);
+    background: var(--violet);
+  }
+  .order [data-state='busy'] b {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .order [data-state='done'] i {
+    border-color: var(--mint);
+    background: var(--mint);
+  }
+  .order [data-state='bad'] i {
+    border-color: var(--loss);
+    background: var(--loss);
+  }
+  .order [data-state='bad'] b {
+    color: var(--loss);
+  }
+  .stakes {
+    border-left: 1px solid var(--line);
+    display: grid;
+    gap: 14px;
+    align-content: space-evenly;
+  }
+  .stakes p {
+    margin-top: 4px;
+    font-size: 18px;
+    line-height: 1.45;
+    max-width: 30em;
+    color: var(--muted);
+  }
+  .stakes[data-problem] div:first-child h3 {
+    color: var(--loss);
+  }
+  .stakes div:last-child h3 {
+    color: var(--mint-text);
+  }
+  .stakes div:last-child p {
+    color: var(--text);
+  }
+
+  /* The record of one order */
+  .rows {
+    position: relative;
+  }
+  .rows .line {
+    display: grid;
+    grid-template-columns: 126px 1fr;
+    align-items: center;
+    height: 27px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .time {
+    position: relative;
+    height: 100%;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
+  }
+  .time :global(i) {
+    position: absolute;
+    inset-block: 6px;
+    min-width: 3px;
+    border-radius: 5px 2px 5px 2px;
+    background: var(--violet);
+  }
+  [data-row='person'] .time :global(i) {
+    background: var(--mint);
+  }
+  .time :global(i[data-failed]) {
+    background: var(--loss);
+  }
+  .time :global(b) {
+    position: absolute;
+    inset-block: 0;
+    padding-left: 7px;
+    font: 500 13px/27px var(--font-body);
+    white-space: nowrap;
+    color: var(--text);
+  }
+  .cuts {
+    position: absolute;
+    inset: 0 0 0 126px;
+    pointer-events: none;
+  }
+  .cuts :global(i) {
+    position: absolute;
+    inset-block: 0;
+    border-left: 2px dashed var(--loss);
+  }
+
+  @media (scripting: none) {
+    .lab {
+      display: none;
+    }
+  }
+  @media (max-width: 1020px) {
+    .place {
+      width: 88px;
+      margin-inline: -44px;
+      font-size: 14px;
+    }
+    .place span {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 760px) {
+    .lab {
+      --gap: 14px;
+    }
+    .faults {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+    }
+    .faults button {
+      padding-inline: 8px;
+    }
+    .bar {
+      flex-wrap: wrap;
+    }
+    .map {
+      height: 340px;
+    }
+    .place {
+      left: var(--px);
+      top: var(--py);
+      width: 96px;
+      margin: -25px -48px;
+    }
+    [data-place='orders'] {
+      width: 104px;
+      margin-inline: -52px;
+    }
+    .story {
+      min-height: 164px;
+      align-content: center;
+    }
+    .story p {
+      flex-basis: 100%;
+      font-size: 17px;
+    }
+    dl {
+      gap: 20px;
+    }
+    dl div {
+      flex-direction: column-reverse;
+      gap: 2px;
+    }
+    dt {
+      font-size: 13px;
+    }
+    .evidence > .trace {
+      height: auto;
+      padding-bottom: 10px;
+    }
+    .evidence,
+    .business {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .order li {
+      grid-template-columns: 20px 114px 1fr;
+      font-size: 16px;
+    }
+    .stakes {
+      min-height: 290px;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+    .code {
+      border: 0;
+      border-top: 1px solid var(--line);
+      height: 290px;
+    }
+  }
+</style>
