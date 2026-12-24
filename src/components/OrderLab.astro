@@ -4,16 +4,21 @@ import source from '../scripts/order-run.ts?raw';
 
 // `x` and `y` are percentages of the map: on wide screens, then on phones
 const places = [
-  { id: 'inbox', name: 'Inbox', at: [5, 50, 14, 9] },
-  { id: 'reader', name: 'Reader', kind: 'agent', at: [19, 50, 50, 9] },
-  { id: 'aside', name: 'Set aside', kind: 'person', at: [19, 86, 86, 9] },
-  { id: 'planner', name: 'Planner', kind: 'agent', at: [33.5, 50, 50, 29.5] },
+  { id: 'inbox', name: 'Email', at: [5, 50, 15.5, 9] },
+  { id: 'reader', name: 'Read', kind: 'agent', at: [19, 50, 50, 9] },
+  { id: 'aside', name: 'Set aside', kind: 'person', at: [19, 86, 84.5, 9] },
+  { id: 'planner', name: 'Plan', kind: 'agent', at: [33.5, 50, 50, 29.5] },
   { id: 'stock', name: 'Stock', at: [50, 14, 16, 50] },
-  { id: 'prices', name: 'Pricing', kind: 'agent', at: [50, 50, 50, 50] },
+  { id: 'prices', name: 'Price', kind: 'agent', at: [50, 50, 50, 50] },
   { id: 'credit', name: 'Credit', at: [50, 86, 84, 50] },
-  { id: 'checker', name: 'Checker', kind: 'agent', at: [66.5, 50, 50, 70.5] },
-  { id: 'person', name: 'Person', kind: 'person', at: [81, 50, 26, 91] },
-  { id: 'orders', name: 'Order system', at: [95, 50, 74, 91] }
+  {
+    id: 'checker',
+    name: 'Double-check',
+    kind: 'agent',
+    at: [66.5, 50, 50, 70.5]
+  },
+  { id: 'person', name: 'You approve', kind: 'person', at: [81, 50, 26, 91] },
+  { id: 'orders', name: 'Order placed', at: [95, 50, 74, 91] }
 ];
 const routes = [
   'inbox-reader',
@@ -38,11 +43,20 @@ const rows = [
   { place: 'person', name: 'Person approves' },
   { place: 'orders', name: 'Create the order' }
 ];
+// The order as its customer's supplier would see it
+const checks = [
+  { place: 'reader', name: 'Order' },
+  { place: 'stock', name: 'Stock' },
+  { place: 'prices', name: 'Price' },
+  { place: 'credit', name: 'Credit' },
+  { place: 'checker', name: 'Double-check' },
+  { place: 'person', name: 'Your team' }
+];
 const faults = [
-  { id: 'stock', name: 'Take stock offline' },
-  { id: 'price', name: 'Get a price wrong' },
-  { id: 'email', name: 'Send a hostile email' },
-  { id: 'crash', name: 'Crash the worker' }
+  { id: 'stock', name: 'The stock system goes down' },
+  { id: 'price', name: 'The AI gets a price wrong' },
+  { id: 'email', name: 'A scam email arrives' },
+  { id: 'crash', name: 'A computer crashes' }
 ];
 
 // The functions are cut from the script that runs, so they are always the same
@@ -66,9 +80,9 @@ const code = [
     <div class="copy">
       <h2 class="heading-1">Go on, try to break it</h2>
       <p class="lead">
-        Agents are easy to start and hard to trust. This is how we build them:
-        every order is checked, recorded and able to recover. Pick a way to
-        break it, and see the code that catches the problem.
+        AI makes mistakes, systems go down and scam emails arrive. We plan for
+        that before your business depends on it. Pick a problem and see what
+        happens to the order.
       </p>
     </div>
 
@@ -81,9 +95,19 @@ const code = [
             </button>
           ))}
         </div>
-        <button type="button" class="pause">
-          Pause
-        </button>
+        <div class="tools">
+          <button
+            type="button"
+            class="engineers"
+            aria-expanded="false"
+            aria-controls="lab-evidence"
+          >
+            For engineers
+          </button>
+          <button type="button" class="pause">
+            Pause
+          </button>
+        </div>
       </div>
 
       <div class="map" aria-hidden="true">
@@ -106,10 +130,12 @@ const code = [
       </div>
 
       <div class="story">
-        <p role="status">Orders arrive by email. Agents do the work.</p>
+        <p role="status">
+          Orders arrive by email. AI agents prepare them, and a person approves.
+        </p>
         <dl>
           <div>
-            <dt>Completed</dt>
+            <dt>Orders placed</dt>
             <dd data-count="done">0</dd>
           </div>
           <div>
@@ -117,13 +143,41 @@ const code = [
             <dd data-count="aside">0</dd>
           </div>
           <div>
-            <dt>Wrong orders</dt>
+            <dt>Mistakes sent out</dt>
             <dd data-count="wrong">0</dd>
           </div>
         </dl>
       </div>
 
-      <div class="evidence">
+      <div class="business">
+        <div class="order" aria-hidden="true">
+          <div class="order-head">
+            <h3></h3>
+            <span class="order-total"></span>
+          </div>
+          <ul>
+            {checks.map(({ place, name }) => (
+              <li data-check={place}>
+                <i />
+                <span>{name}</span>
+                <b />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="stakes">
+          <div>
+            <h3 data-stake="without-title"></h3>
+            <p data-stake="without"></p>
+          </div>
+          <div>
+            <h3 data-stake="instead-title"></h3>
+            <p data-stake="instead"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="evidence" id="lab-evidence" hidden>
         <div class="trace" aria-hidden="true">
           <p class="title">
             <b></b> <span></span>
@@ -219,10 +273,6 @@ const code = [
   .faults [aria-pressed='true'] {
     border-color: var(--loss);
     background: color-mix(in srgb, var(--loss) 16%, transparent);
-  }
-  .pause {
-    border-color: transparent;
-    color: var(--muted);
   }
 
   /* The map */
@@ -432,6 +482,103 @@ const code = [
     background: color-mix(in srgb, var(--mint) 20%, transparent);
   }
 
+  .evidence[hidden],
+  .business[hidden] {
+    display: none;
+  }
+  .tools {
+    display: flex;
+    margin-left: auto;
+  }
+  .tools button {
+    padding-inline: 10px;
+    border-color: transparent;
+    color: var(--muted);
+  }
+
+  /* The order, and what is at stake */
+  .business {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .business > * {
+    min-width: 0;
+    min-height: 268px;
+    padding: 18px var(--gap);
+  }
+  .business h3 {
+    font: 400 24px/1.2 var(--font-display);
+    letter-spacing: -0.04em;
+  }
+  .order-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 16px;
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .order li {
+    display: grid;
+    grid-template-columns: 20px 116px 1fr;
+    align-items: center;
+    min-height: 32px;
+    color: var(--muted);
+  }
+  .order li b {
+    font-weight: 500;
+    color: var(--text);
+  }
+  .order li i {
+    width: 10px;
+    height: 13px;
+    border: 1px solid var(--control);
+    border-radius: 4px 1px 4px 1px;
+    transition: background-color 0.3s;
+  }
+  .order [data-state='busy'] i {
+    border-color: var(--violet);
+    background: var(--violet);
+  }
+  .order [data-state='busy'] b {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .order [data-state='done'] i {
+    border-color: var(--mint);
+    background: var(--mint);
+  }
+  .order [data-state='bad'] i {
+    border-color: var(--loss);
+    background: var(--loss);
+  }
+  .order [data-state='bad'] b {
+    color: var(--loss);
+  }
+  .stakes {
+    border-left: 1px solid var(--line);
+    display: grid;
+    gap: 14px;
+    align-content: space-evenly;
+  }
+  .stakes p {
+    margin-top: 4px;
+    font-size: 18px;
+    line-height: 1.45;
+    max-width: 30em;
+    color: var(--muted);
+  }
+  .stakes[data-problem] div:first-child h3 {
+    color: var(--loss);
+  }
+  .stakes div:last-child h3 {
+    color: var(--mint-text);
+  }
+  .stakes div:last-child p {
+    color: var(--text);
+  }
+
   /* The record of one order */
   .rows {
     position: relative;
@@ -511,30 +658,21 @@ const code = [
     .bar {
       flex-wrap: wrap;
     }
-    .pause {
-      position: absolute;
-      z-index: 1;
-      right: 4px;
-      bottom: 0;
-    }
-    .lab {
-      position: relative;
-    }
     .map {
       height: 340px;
     }
     .place {
       left: var(--px);
       top: var(--py);
-      width: 88px;
-      margin: -25px -44px;
+      width: 96px;
+      margin: -25px -48px;
     }
     [data-place='orders'] {
       width: 104px;
       margin-inline: -52px;
     }
     .story {
-      min-height: 146px;
+      min-height: 164px;
       align-content: center;
     }
     .story p {
@@ -542,10 +680,11 @@ const code = [
       font-size: 17px;
     }
     dl {
-      gap: 14px;
+      gap: 20px;
     }
     dl div {
-      gap: 6px;
+      flex-direction: column-reverse;
+      gap: 2px;
     }
     dt {
       font-size: 13px;
@@ -554,13 +693,22 @@ const code = [
       height: auto;
       padding-bottom: 10px;
     }
-    .evidence {
+    .evidence,
+    .business {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .order li {
+      grid-template-columns: 20px 114px 1fr;
+      font-size: 16px;
+    }
+    .stakes {
+      min-height: 290px;
+      border: 0;
+      border-top: 1px solid var(--line);
     }
     .code {
       border: 0;
       border-top: 1px solid var(--line);
-      padding-bottom: 44px;
       height: 290px;
     }
   }
