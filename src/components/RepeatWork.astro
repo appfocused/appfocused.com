@@ -1,0 +1,213 @@
+---
+const YEARS = 4;
+const WEEKS = 46;
+const sliders = [
+  { id: 'people', label: 'People who do it', min: 1, max: 10, step: 1, value: 4 },
+  { id: 'hours', label: 'Hours a week, each', min: 1, max: 15, step: 1, value: 6 },
+  { id: 'rate', label: 'Cost of an hour', min: 12, max: 60, step: 1, value: 22 }
+];
+---
+
+<section class="section section--band" id="repeat-work">
+  <div class="wrap">
+    <div class="copy">
+      <h2 class="heading-1">What is repeat work costing you?</h2>
+      <p class="lead">
+        Copying orders between systems, chasing payments, answering the same
+        email again. Put in your own numbers. We help you work out which part of
+        it AI should take on, and which part it should not.
+      </p>
+    </div>
+    <form class="box" autocomplete="off">
+      <div class="inputs">
+        {sliders.map(({ id, label, ...range }) => (
+          <label>
+            <span>{label}</span>
+            <output for={id} data-for={id}>
+              {id === 'rate' ? '£' : ''}{range.value}
+            </output>
+            <input id={id} type="range" {...range} />
+          </label>
+        ))}
+        <a class="button" href="#contact">Talk through your number</a>
+      </div>
+      <div class="result">
+        <p class="sum">
+          <output data-cost>£24,288</output>
+          <span class="small">
+            a year, or <strong data-days>147 working days</strong>
+          </span>
+        </p>
+        <div class="years" aria-hidden="true">
+          {Array.from({ length: YEARS }, () => (
+            <svg viewBox={`0 0 ${WEEKS * 10 - 2} 48`}>
+              {Array.from({ length: WEEKS * 5 }, (_, day) => (
+                <rect
+                  x={Math.floor(day / 5) * 10}
+                  y={(day % 5) * 10}
+                  width="8"
+                  height="8"
+                  rx="1.5"
+                />
+              ))}
+            </svg>
+          ))}
+        </div>
+        <p class="small">
+          Each square is a day of 7.5 hours. Each block is one person’s working
+          year of {WEEKS} weeks.
+        </p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  const WEEKS = 46;
+  const HOURS_PER_DAY = 7.5;
+  const form = document.querySelector<HTMLFormElement>('#repeat-work form')!;
+  const squares = [...form.querySelectorAll<SVGRectElement>('rect')];
+  const cost = form.querySelector('[data-cost]')!;
+  const days = form.querySelector('[data-days]')!;
+  const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const read = (id: string) =>
+    Number(form.querySelector<HTMLInputElement>(`#${id}`)!.value);
+  const now = { cost: 0, days: 0 };
+  let frame = 0;
+
+  const draw = () => {
+    const whole = Math.round(now.days);
+    cost.textContent = `£${Math.round(now.cost).toLocaleString('en-GB')}`;
+    days.textContent = `${whole.toLocaleString('en-GB')} working days`;
+    squares.forEach((square, i) =>
+      square.toggleAttribute('data-spent', i < whole)
+    );
+  };
+  // Runs towards the answer, quickly at first
+  const update = () => {
+    for (const id of ['people', 'hours', 'rate']) {
+      form.querySelector(`[data-for="${id}"]`)!.textContent =
+        `${id === 'rate' ? '£' : ''}${read(id)}`;
+    }
+    const hours = read('people') * read('hours') * WEEKS;
+    const target = { cost: hours * read('rate'), days: hours / HOURS_PER_DAY };
+    cancelAnimationFrame(frame);
+    const step = () => {
+      const near = Math.abs(target.cost - now.cost) < 20;
+      const part = lessMotion.matches || near ? 1 : 0.14;
+      now.cost += (target.cost - now.cost) * part;
+      now.days += (target.days - now.days) * part;
+      draw();
+      if (part < 1) frame = requestAnimationFrame(step);
+    };
+    step();
+  };
+  form.addEventListener('input', update);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  now.cost = 24288;
+  now.days = 147.2;
+  update();
+</script>
+
+<style>
+  .copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 64px;
+    margin-bottom: var(--space-6);
+  }
+  h2 {
+    flex: 1 1 480px;
+    max-width: 11em;
+  }
+  .lead {
+    flex: 1 1 380px;
+  }
+  form {
+    --fill: var(--ground);
+    padding: clamp(18px, 2.6vw, 36px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 56px;
+  }
+  .inputs {
+    flex: 1 1 260px;
+    min-width: 0;
+    display: grid;
+    gap: 18px;
+    align-content: space-between;
+  }
+  label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+  }
+  label output {
+    font: 400 26px/1.1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+  input {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: var(--tap-min);
+    margin: 0;
+    accent-color: var(--lilac);
+  }
+  .button {
+    justify-self: start;
+  }
+  .result {
+    flex: 2.4 1 520px;
+    min-width: 0;
+    display: grid;
+    gap: 20px;
+  }
+  .sum {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 18px;
+  }
+  .sum output {
+    font: 400 clamp(48px, 6.4vw, 88px)/1 var(--font-display);
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  .sum .small {
+    font-size: 20px;
+  }
+  strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .years {
+    display: grid;
+    gap: 12px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+  rect {
+    fill: var(--line);
+    opacity: 0.55;
+    transition:
+      fill 0.3s,
+      opacity 0.3s;
+  }
+  rect[data-spent] {
+    fill: var(--violet);
+    opacity: 1;
+  }
+  @media (max-width: 700px) {
+    .result {
+      flex-basis: 100%;
+      order: -1;
+    }
+    .inputs {
+      flex-basis: 100%;
+    }
+  }
+</style>

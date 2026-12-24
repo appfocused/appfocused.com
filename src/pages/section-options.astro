@@ -1,0 +1,82 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import AskForScreen from '../components/AskForScreen.astro';
+import HandOver from '../components/HandOver.astro';
+import RepeatWork from '../components/RepeatWork.astro';
+---
+
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Section options</title>
+    <meta name="claude:search" content="Three working options for one section of a website home page: ask a question and get a working screen, hand over one job at a time, and a calculator for the cost of repeat work. Each can be tried in dark or light." />
+    <Font cssVariable="--font-display" />
+    <Font cssVariable="--font-body" />
+  </head>
+  <body>
+    <nav class="bar">
+      <a href="#option-1">1. Ask, get a screen</a>
+      <a href="#option-2">2. Hand over jobs</a>
+      <a href="#option-3">3. Cost of repeat work</a>
+      <button type="button" id="theme">Light or dark</button>
+    </nav>
+    <main>
+      <div id="option-1"><AskForScreen /></div>
+      <div id="option-2"><HandOver /></div>
+      <div id="option-3"><RepeatWork /></div>
+    </main>
+    <script>
+      import '../scripts/edge-light';
+      document.querySelector('#theme')!.addEventListener('click', () => {
+        const root = document.documentElement;
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      });
+      // The contact section is not in this preview
+      document
+        .querySelector('[href="#contact"]')!
+        .addEventListener('click', (event) => event.preventDefault());
+    </script>
+  </body>
+</html>
+
+<style>
+  .bar {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    display: flex;
+    gap: 6px 22px;
+    align-items: center;
+    padding: 6px 24px;
+    overflow-x: auto;
+    white-space: nowrap;
+    background: var(--ground);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar a,
+  .bar button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font: 500 15px/1.2 var(--font-body);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .bar button {
+    margin-left: auto;
+    padding: 0 14px;
+    background: none;
+    border: 1px solid var(--control);
+    border-radius: 10px 3px 10px 3px;
+    cursor: pointer;
+  }
+  main > div {
+    scroll-margin-top: 57px;
+  }
+  main > div + div {
+    border-top: 28px solid var(--ground);
+  }
+</style>
