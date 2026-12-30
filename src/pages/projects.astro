@@ -8,8 +8,8 @@ const sizes = '(min-width: 560px) 520px, 92vw';
 ---
 
 <Layout
-  title="Projects: RetroSpawn and Portfolio insights | Appfocused"
-  description="RetroSpawn, a team retrospective app that AI agents can take part in, and a portfolio app that AI can read but not trade from. Both are our own projects."
+  title="Projects: RetroSpawn, Portfolio insights and lidsomnia | Appfocused"
+  description="RetroSpawn, a team retrospective app that AI agents can take part in, a portfolio app that AI can read but not trade from, and lidsomnia, a free tool that keeps a Mac awake for coding agents."
 >
   <div class="wrap page-intro">
     <h1 class="heading-1">Featured projects</h1>
@@ -18,9 +18,14 @@ const sizes = '(min-width: 560px) 520px, 92vw';
       These are not client work, and the screens show sample data.
     </p>
     <p class="principle">
-      <strong>One principle runs through both: bring your own AI agent.</strong>{' '}
-      The apps open their data and tools to the assistant you already use, such
-      as ChatGPT, Claude or Gemini.
+      <strong>
+        One principle runs through both apps: bring your own AI agent.
+      </strong>{' '}
+      They open their data and tools to the assistant you already use, such as
+      ChatGPT, Claude or Gemini.
+    </p>
+    <p class="principle">
+      We also make <a href="#lidsomnia">a free tool for developers</a>.
     </p>
   </div>
 
@@ -103,6 +108,54 @@ const sizes = '(min-width: 560px) 520px, 92vw';
       </div>
     </div>
   </section>
+
+  <section class="section wrap project" id="lidsomnia">
+    <pre
+      class="box box--pad terminal"
+      tabindex="0"
+      role="region"
+      aria-label="Commands to install and use lidsomnia"
+    ><code><span># install, then set up once</span>
+brew install vitkon/tap/lidsomnia
+lidsomnia setup
+
+<span># close the lid, carry on from your phone</span>
+lidsomnia claude --remote-control
+
+<span># Codex and long builds work too</span>
+lidsomnia codex
+lidsomnia --sleep-after npm run build</code></pre>
+    <div class="text">
+      <div>
+        <p class="small">lidsomnia, open source</p>
+        <h2 class="heading-2">
+          Close the lid and let your coding agent finish
+        </h2>
+      </div>
+      <div class="text">
+        <p>
+          A MacBook on battery goes to sleep when you close it, and whatever
+          your agent was doing stops. lidsomnia is a command-line tool that
+          keeps the Mac awake while a job runs, and lets it sleep again:
+        </p>
+        <ul>
+          <li>when the job ends, or your agent has sat idle for a while</li>
+          <li>before the battery runs out</li>
+          <li>if the Mac gets too hot, for example in a bag</li>
+        </ul>
+        <p>It can also send alerts to your phone.</p>
+        <p class="muted">
+          <strong>What it shows:</strong> an agent can work unattended when the
+          limits are set before it starts.
+        </p>
+        <p>
+          <a href="https://github.com/vitkon/lidsomnia">
+            See lidsomnia on GitHub
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
 </Layout>
 
 <style>
@@ -123,6 +176,14 @@ const sizes = '(min-width: 560px) 520px, 92vw';
   }
   .principle {
     max-width: 640px;
+  }
+  .terminal {
+    margin: 0;
+    overflow-x: auto;
+    font: 15px/1.7 var(--font-mono);
+  }
+  .terminal span {
+    color: var(--muted);
   }
   ul {
     display: grid;
